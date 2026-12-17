@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Draf SKP Final &amp; Bukti Dukung e-Kinerja BKN | Garuda NusaOps Digital</title>
+<style>
+  :root {
+    --primary: #0b2545;
+    --secondary: #134074;
+    --accent: #10b981;
+    --gold: #f59e0b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; padding: 18px 24px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.2rem; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+  .badge { background: var(--gold); color: #0b2545; font-weight: 700; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; }
+  .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+  @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .panel h2 { margin-top: 0; font-size: 1.05rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  label { display: block; font-weight: 600; font-size: 0.85rem; margin: 12px 0 4px; }
+  input[type="text"], select {
+    width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
+  }
+  .check-group { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .check-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; font-weight: 400; margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+  }
+  .btn-primary { background: var(--accent); color: #fff; width: 100%; margin-top: 16px; }
+  .btn-print { background: var(--primary); color: #fff; }
+  .btn-copy { background: #e2e8f0; color: var(--primary); padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+  .btn-copy:hover { background: #cbd5e1; }
+  .rhk-card {
+    border: 1px solid #e2e8f0; border-left: 5px solid var(--secondary); border-radius: 10px;
+    padding: 16px; margin-bottom: 16px; background: #fff;
+  }
+  .rhk-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rhk-tag { background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; }
+  .field-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .field-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .field-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .field-text { font-size: 0.9rem; color: var(--text); margin: 0; white-space: pre-line; }
+  .gdrive-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 16px; margin-top: 20px; }
+  .gdrive-box h3 { margin: 0 0 8px; color: #065f46; font-size: 1rem; }
+  .gdrive-box ul { margin: 0; padding-left: 20px; font-size: 0.88rem; color: #064e3b; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #065f46; color: #fff;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 999;
+  }
+  @media print {
+    header, .no-print, .btn-copy { display: none !important; }
+    .container { display: block; max-width: 100%; }
+    .panel { box-shadow: none; padding: 0; }
+    .rhk-card { break-inside: avoid; border: 1px solid #94a3b8; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📋 Generator Draf SKP Final &amp; Bukti Dukung e-Kinerja BKN</h1>
+    <p>Garuda NusaOps Digital • Bantu Guru &amp; Kepala Sekolah Susun RHK, Realisasi &amp; Folder Google Drive</p>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <span class="badge">GRATIS • SIAP SALIN 1 KLIK</span>
+    <a href="index.html" style="color:#fff;font-size:0.85rem;text-decoration:none;background:rgba(255,255,255,0.15);padding:7px 12px;border-radius:8px;">← Beranda</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="panel no-print">
+    <h2>1. Identitas &amp; Peran Pegawai</h2>
+    <label>Nama Lengkap &amp; Gelar</label>
+    <input type="text" id="nama" value="Siti Aminah, S.Pd." oninput="renderSKP()">
+
+    <label>NIP / NI PPPK</label>
+    <input type="text" id="nip" value="19850412 201903 2 008" oninput="renderSKP()">
+
+    <label>Unit Kerja / Sekolah</label>
+    <input type="text" id="sekolah" value="SDN Karyasari I" oninput="renderSKP()">
+
+    <label>Periode Penilaian</label>
+    <select id="periode" onchange="renderSKP()">
+      <option value="Tahun 2026 (Final)">Tahun 2026 (Final)</option>
+      <option value="Triwulan IV Tahun 2026">Triwulan IV Tahun 2026</option>
+      <option value="Semester Genap / Tahunan">Semester Genap / Tahunan</option>
+    </select>
+
+    <label>Jabatan Utama</label>
+    <select id="jabatan" onchange="renderSKP()">
+      <option value="guru_kelas">Guru Kelas SD</option>
+      <option value="guru_mapel">Guru Mata Pelajaran (PAI / PJOK)</option>
+      <option value="kepsek">Kepala Sekolah</option>
+    </select>
+
+    <label>Tugas Tambahan (Centang yang Sesuai)</label>
+    <div class="check-group">
+      <label class="check-item"><input type="checkbox" id="t_walas" checked onchange="renderSKP()"> Wali Kelas</label>
+      <label class="check-item"><input type="checkbox" id="t_ekskul" onchange="renderSKP()"> Pembina Ekstrakurikuler / Pramuka</label>
+      <label class="check-item"><input type="checkbox" id="t_kokurikuler" checked onchange="renderSKP()"> Koordinator / Fasilitator Kokurikuler &amp; P5</label>
+      <label class="check-item"><input type="checkbox" id="t_tpmps" onchange="renderSKP()"> Tim Pengembang Sekolah / Operator Pendamping</label>
+    </div>
+
+    <button class="btn btn-primary" onclick="renderSKP()">🔄 Perbarui Draf SKP</button>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:16px;">
+      <div>
+        <h2 style="border:none;margin:0;padding:0;">2. Draf Siap Salin ke e-Kinerja BKN</h2>
+        <small id="subHeader" style="color:var(--muted);"></small>
+      </div>
+      <button class="btn btn-print no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div id="outputRHK"></div>
+
+    <div class="gdrive-box">
+      <h3>📁 Checklist Susunan Folder Google Drive Bukti Dukung (Setel Akses: Siapa Saja Memiliki Link)</h3>
+      <ul id="gdriveList"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Teks berhasil disalin ke clipboard!</div>
+
+<script>
+const dataRHK = {
+  guru_kelas: [
+    {
+      kategori: "RHK UTAMA 1 • PERENCANAAN PEMBELAJARAN",
+      rhk: "Tersusunnya perangkat perencanaan pembelajaran (Modul Ajar/RPP, ATP, Prota, Promes) yang berpusat pada peserta didik sesuai Kurikulum Merdeka.",
+      indikator: "Kuantitas: 2 Dokumen Perangkat Ajar (Semester 1 & 2)\nKualitas: 100% sesuai capaian pembelajaran & karakteristik siswa\nWaktu: 12 Bulan (Januari - Desember 2026)",
+      realisasi: "Terlaksana 2 dokumen lengkap perangkat perencanaan pembelajaran (Prota, Promes, ATP, dan Modul Ajar) yang telah diverifikasi Kepala Sekolah.",
+      bukti: "PDF Dokumen Perangkat Ajar Semester Ganjil & Genap bertanda tangan Kepala Sekolah"
+    },
+    {
+      kategori: "RHK UTAMA 2 • PELAKSANAAN PEMBELAJARAN",
+      rhk: "Terlaksananya kegiatan pembelajaran aktif, aman, nyaman, dan menyenangkan di kelas sesuai jadwal pelajaran yang ditetapkan.",
+      indikator: "Kuantitas: 2 Laporan Pelaksanaan Pembelajaran & Jurnal Mengajar\nKualitas: 100% keterlaksanaan tatap muka dan diferensiasi belajar\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana 100% kegiatan pembelajaran tatap muka disertai jurnal harian kelas, daftar hadir siswa, dan dokumentasi foto pembelajaran.",
+      bukti: "PDF Jurnal Mengajar Harian, Rekap Presensi Siswa, dan Foto Dokumentasi Kelas"
+    },
+    {
+      kategori: "RHK UTAMA 3 • ASESMEN & PENGOLAHAN NILAI RAPOR",
+      rhk: "Terlaksananya asesmen formatif, sumatif, analisis hasil belajar, serta penginputan nilai rapor peserta didik secara tepat waktu dan akuntabel.",
+      indikator: "Kuantitas: 2 Laporan Hasil Asesmen & Leger Nilai e-Rapor\nKualitas: 100% nilai terinput akurat sebelum batas penetapan rapor\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana asesmen sumatif akhir semester, analisis ketercapaian tujuan pembelajaran, dan pencetakan rapor semester 1 & 2 melalui aplikasi e-Rapor SD.",
+      bukti: "PDF Kisi-kisi Soal, Daftar Nilai, Analisis Hasil Evaluasi, dan Leger e-Rapor SD"
+    }
+  ],
+  guru_mapel: [
+    {
+      kategori: "RHK UTAMA 1 • PERENCANAAN PEMBELAJARAN MAPEL",
+      rhk: "Tersusunnya perangkat perencanaan pembelajaran mata pelajaran (ATP, Prota, Promes, dan Modul Ajar) pada seluruh rombongan belajar yang diampu.",
+      indikator: "Kuantitas: 2 Paket Perangkat Ajar Mapel\nKualitas: 100% selaras dengan Capaian Pembelajaran fase A, B, dan C\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana penyusunan lengkap perangkat ajar mata pelajaran untuk seluruh kelas yang diampu dan disahkan oleh Kepala Sekolah.",
+      bukti: "PDF Perangkat Pembelajaran Mata Pelajaran (Prota, Promes, ATP, Modul Ajar)"
+    },
+    {
+      kategori: "RHK UTAMA 2 • PELAKSANAAN PRAKTIK & PEMBELAJARAN MAPEL",
+      rhk: "Terlaksananya pembelajaran teori dan praktik mata pelajaran yang mendorong penguatan karakter dan keterampilan peserta didik.",
+      indikator: "Kuantitas: 2 Laporan Pelaksanaan Pembelajaran & Jurnal Mengajar\nKualitas: 100% keterlaksanaan sesuai alokasi jam mengajar (JTM)\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana seluruh kegiatan pembelajaran mata pelajaran di kelas maupun lapangan sesuai SK Pembagian Tugas Mengajar.",
+      bukti: "PDF Jurnal Mengajar Guru Mapel, Daftar Hadir, dan Foto Kegiatan Praktik"
+    },
+    {
+      kategori: "RHK UTAMA 3 • EVALUASI & PENGINPUTAN NILAI MAPEL",
+      rhk: "Terlaksananya penilaian keterampilan dan pengetahuan serta penginputan nilai mata pelajaran ke dalam aplikasi e-Rapor SD.",
+      indikator: "Kuantitas: 2 Laporan Penilaian & Rekap Nilai e-Rapor\nKualitas: 100% tuntas dan tepat waktu sesuai kalender akademik\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana penilaian harian, sumatif akhir semester, serta pengiriman nilai akhir mata pelajaran ke sistem e-Rapor SD.",
+      bukti: "PDF Daftar Nilai Pengetahuan/Keterampilan dan Bukti Input e-Rapor"
+    }
+  ],
+  kepsek: [
+    {
+      kategori: "RHK UTAMA 1 • MANAJERIAL & PERENCANAAN BERBASIS DATA (ARKAS)",
+      rhk: "Terlaksananya perencanaan, pengelolaan, dan pelaporan program sekolah serta anggaran BOSP berbasis Rapor Pendidikan secara transparan dan akuntabel.",
+      indikator: "Kuantitas: 1 Dokumen KOSP, RKAS & Laporan SPJ BOSP\nKualitas: 100% sesuai Juknis BOSP dan indikator prioritas Rapor Pendidikan\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana penyusunan KOSP, RKAS pada aplikasi ARKAS, serta pelaporan realisasi anggaran BOSP tepat waktu tanpa temuan.",
+      bukti: "PDF Dokumen KOSP, RKAS ARKAS, dan Rekap Laporan Realisasi BOSP"
+    },
+    {
+      kategori: "RHK UTAMA 2 • SUPERVISI AKADEMIK GURU & TENDIK",
+      rhk: "Terlaksananya supervisi perencanaan, pelaksanaan pembelajaran, dan tindak lanjut peningkatan kompetensi guru serta tenaga kependidikan.",
+      indikator: "Kuantitas: 2 Laporan Supervisi Akademik (Semester 1 & 2)\nKualitas: 100% guru mendapatkan supervisi dan umpan balik pembinaan\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana supervisi kelas dan telaah perangkat ajar seluruh guru disertai instrumen penilaian dan rencana tindak lanjut.",
+      bukti: "PDF SK Tim Supervisi, Jadwal, Instrumen Observasi Kelas, dan Laporan Tindak Lanjut"
+    },
+    {
+      kategori: "RHK UTAMA 3 • PENGEMBANGAN KEWIRAUSAHAAN & LINGKUNGAN BELAJAR",
+      rhk: "Terwujudnya iklim satuan pendidikan yang aman, inklusif, bersih, dan mendukung penguatan karakter serta prestasi peserta didik.",
+      indikator: "Kuantitas: 2 Laporan Program Budaya Sekolah & Kemitraan\nKualitas: 100% terlaksana bersama komite sekolah dan orang tua\nWaktu: 12 Bulan",
+      realisasi: "Terlaksana program pembiasaan karakter, sekolah sehat/bersih, serta kemitraan aktif dengan orang tua dan masyarakat sekitar.",
+      bukti: "PDF Program Kerja Sekolah, SK Tim Pencegahan Kekerasan (TPPK), dan Dokumentasi"
+    }
+  ]
+};
+
+const tugasTambahanData = {
+  t_walas: {
+    kategori: "RHK TAMBAHAN • TUGAS SEBAGAI WALI KELAS",
+    rhk: "Terlaksananya pengelolaan administrasi kelas, bimbingan peserta didik, komunikasi dengan orang tua, dan penerbitan rapor kelas binaan.",
+    indikator: "Kuantitas: 2 Laporan Administrasi Wali Kelas (Semester 1 & 2)\nKualitas: 100% tertib buku induk/kelas, presensi, dan pembagian rapor\nWaktu: 12 Bulan",
+    realisasi: "Terlaksana pengelolaan administrasi kelas, pembinaan karakter siswa, dan pembagian rapor semester 1 & 2 kepada orang tua murid.",
+    bukti: "PDF SK Pembagian Tugas Wali Kelas, Rekap Absensi Bulanan, dan Berita Acara Rapor"
+  },
+  t_ekskul: {
+    kategori: "RHK TAMBAHAN • PEMBINA EKSTRAKURIKULER / PRAMUKA",
+    rhk: "Terlaksananya kegiatan pembinaan ekstrakurikuler untuk mengembangkan minat, bakat, dan kedisiplinan peserta didik.",
+    indikator: "Kuantitas: 2 Laporan Pelaksanaan Ekstrakurikuler\nKualitas: 100% sesuai jadwal latihan dan daftar hadir peserta\nWaktu: 12 Bulan",
+    realisasi: "Terlaksana pembinaan rutin kegiatan ekstrakurikuler beserta daftar hadir peserta didik dan dokumentasi latihan.",
+    bukti: "PDF SK Pembina Ekskul, Program Latihan, Daftar Hadir Siswa, dan Foto Kegiatan"
+  },
+  t_kokurikuler: {
+    kategori: "RHK TAMBAHAN • KOORDINATOR / FASILITATOR KOKURIKULER & P5",
+    rhk: "Terlaksananya kegiatan kokurikuler penguatan dimensi profil lulusan (pembiasaan karakter dan kepedulian lingkungan sekolah).",
+    indikator: "Kuantitas: 2 Laporan Kegiatan Kokurikuler\nKualitas: 100% terlaksana dan terinput pada rapor kokurikuler\nWaktu: 12 Bulan",
+    realisasi: "Terlaksana proyek kokurikuler siswa beserta asesmen capaian dimensi profil lulusan di e-Rapor SD.",
+    bukti: "PDF Modul Proyek Kokurikuler, Jurnal Kegiatan, dan Rekap Nilai Kokurikuler"
+  },
+  t_tpmps: {
+    kategori: "RHK TAMBAHAN • TIM PENGEMBANG SEKOLAH / PENDAMPING DATA",
+    rhk: "Terlaksananya dukungan penyusunan program mutu sekolah, pendataan pendidikan, dan kelancaran administrasi digital sekolah.",
+    indikator: "Kuantitas: 2 Laporan Kegiatan Tim Pengembang Sekolah\nKualitas: 100% akurat dan tepat waktu\nWaktu: 12 Bulan",
+    realisasi: "Terlaksana koordinasi penyusunan dokumen mutu sekolah dan validasi data akademik/administrasi sekolah.",
+    bukti: "PDF SK Tim Pengembang Sekolah, Notulen Rapat, dan Dokumentasi Kegiatan"
+  }
+};
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText);
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 1800);
+}
+
+function renderSKP() {
+  const nama = document.getElementById('nama').value;
+  const nip = document.getElementById('nip').value;
+  const sekolah = document.getElementById('sekolah').value;
+  const periode = document.getElementById('periode').value;
+  const jab = document.getElementById('jabatan').value;
+
+  document.getElementById('subHeader').innerText = `${nama} (${nip}) • ${sekolah} • Periode: ${periode}`;
+
+  let list = [...dataRHK[jab]];
+  if (document.getElementById('t_walas').checked) list.push(tugasTambahanData.t_walas);
+  if (document.getElementById('t_ekskul').checked) list.push(tugasTambahanData.t_ekskul);
+  if (document.getElementById('t_kokurikuler').checked) list.push(tugasTambahanData.t_kokurikuler);
+  if (document.getElementById('t_tpmps').checked) list.push(tugasTambahanData.t_tpmps);
+
+  const container = document.getElementById('outputRHK');
+  container.innerHTML = '';
+
+  const gdrive = document.getElementById('gdriveList');
+  gdrive.innerHTML = '';
+
+  list.forEach((item, idx) => {
+    const n = idx + 1;
+    container.innerHTML += `
+      <div class="rhk-card">
+        <div class="rhk-header">
+          <span class="rhk-tag">${item.kategori}</span>
+          <strong>RHK #${n}</strong>
+        </div>
+
+        <div class="field-box">
+          <div class="field-top">
+            <span class="field-label">Rencana Hasil Kerja (RHK)</span>
+            <button class="btn btn-copy" onclick="copyText('rhk_${n}')">📋 Salin</button>
+          </div>
+          <p class="field-text" id="rhk_${n}">${item.rhk}</p>
+        </div>
+
+        <div class="field-box">
+          <div class="field-top">
+            <span class="field-label">Indikator Kinerja Individu (Kuantitas, Kualitas, Waktu)</span>
+            <button class="btn btn-copy" onclick="copyText('ind_${n}')">📋 Salin</button>
+          </div>
+          <p class="field-text" id="ind_${n}">${item.indikator}</p>
+        </div>
+
+        <div class="field-box">
+          <div class="field-top">
+            <span class="field-label">Realisasi Capaian (${periode})</span>
+            <button class="btn btn-copy" onclick="copyText('real_${n}')">📋 Salin</button>
+          </div>
+          <p class="field-text" id="real_${n}">${item.realisasi}</p>
+        </div>
+
+        <div class="field-box">
+          <div class="field-top">
+            <span class="field-label">Nama Bukti Dukung (Untuk Kolom Link e-Kinerja)</span>
+            <button class="btn btn-copy" onclick="copyText('buk_${n}')">📋 Salin</button>
+          </div>
+          <p class="field-text" id="buk_${n}">${item.bukti}</p>
+        </div>
+      </div>
+    `;
+
+    gdrive.innerHTML += `<li><strong>Folder 0${n}:</strong> ${item.bukti}</li>`;
+  });
+}
+
+renderSKP();
+</script>
+</body>
+</html>
