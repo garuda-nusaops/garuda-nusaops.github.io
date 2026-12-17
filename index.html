@@ -337,6 +337,30 @@
     </div>
 </section>
 
+<section class="section" id="afiliator" style="padding-top:10px;">
+    <div style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:white; border-radius:18px; padding:30px; box-shadow:0 12px 28px rgba(15,23,42,0.12);">
+        <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:24px; align-items:center;">
+            <div>
+                <div style="display:inline-block; background:rgba(234,179,8,0.2); border:1px solid #eab308; color:#fde047; font-size:0.74rem; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:10px;">🤝 PROGRAM KEMITRAAN &amp; AFILIATOR</div>
+                <h2 style="margin:0 0 10px; font-size:1.45rem;">Rekan Kerja Pemasaran (Operator Sekolah &amp; Guru)</h2>
+                <p style="margin:0 0 14px; font-size:0.88rem; color:#cbd5e1; line-height:1.6;">Bantu rekomendasikan <strong>Garuda NusaOps Digital</strong> ke sekolah lain atau rekan guru di kecamatan/kabupaten Anda dan dapatkan <strong>Komisi Kemitraan hingga 20%</strong> dari setiap aktivasi lisensi yang berhasil!</p>
+                <div style="font-size:0.84rem; color:#fde047; font-weight:700;">💰 Komisi Rp 30.000 s.d. Rp 500.000 / Transaksi &bull; Langsung Cair Setelah Aktivasi</div>
+            </div>
+            <div style="background:white; color:var(--text); border-radius:14px; padding:20px;">
+                <div style="font-weight:800; font-size:0.9rem; color:var(--dark); margin-bottom:8px;">🔗 Buat Link Referral Anda Sekarang</div>
+                <div class="fg" style="margin-bottom:8px;">
+                    <input type="text" id="inputNamaRef" placeholder="Ketik Nama / Kode Anda (Misal: BUDI01)" style="font-size:0.84rem; padding:8px 10px;">
+                </div>
+                <button type="button" onclick="buatLinkAfiliasi()" class="btn btn-gold" style="width:100%; justify-content:center; padding:9px; font-size:0.84rem;">⚡ Buat &amp; Salin Link Referral</button>
+                <div id="hasilLinkRef" style="margin-top:8px; font-size:0.75rem; color:#16a34a; font-weight:700; word-break:break-all;"></div>
+               <a href="https://wa.me/6285888915557" target="_blank"
+style="display:block; text-align:center; margin-top:10px; font-size:0.78rem; color:var(--primary); font-weight:700; text-decoration:none;">📲 Daftar Resmi Mitra Afiliator via WA &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 <section class="section" id="pesan" style="padding-top:10px;">
     <div class="checkout-box">
         <div style="text-align:center; margin-bottom:18px;">
@@ -357,6 +381,8 @@
         <div class="fg"><label>NPSN Sekolah</label><input type="text" id="pNpsn" placeholder="Contoh: 20236363"></div>
         <div class="fg"><label>Nama Pemesan &amp; Jabatan (Kepsek / Bendahara / Guru / Operator)</label><input type="text" id="pNama" placeholder="Contoh: Budi Santoso (Operator Sekolah)"></div>
         <div class="fg"><label>Nomor WhatsApp Aktif</label><input type="text" id="pWa" placeholder="Contoh: 081234567890"></div>
+
+<div class="fg"><label>Kode Referral Afiliator (Opsional)</label><input type="text" id="pRef" placeholder="Otomatis terisi jika membuka dari link rekan pemasaran"></div>
 
         <div class="pay-info">
             <div style="font-size:0.84rem; color:#334155; font-weight:700;">Total Pembayaran (Termasuk Kode Unik 3 Digit):</div>
@@ -444,6 +470,19 @@ function kirimPesananWa() {
         'Mohon info langkah aktivasi selanjutnya. Terima kasih 🙏';
 
     window.open('https://wa.me/6285888915557?text=' + encodeURIComponent(pesan), '_blank');
+}
+
+function buatLinkAfiliasi() {
+    const kode = document.getElementById('inputNamaRef').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!kode) return alert('Ketik nama atau kode singkat Anda terlebih dahulu!');
+    const link = 'https://' + 'garuda-nusaops.github.io/?ref=' + kode;
+    navigator.clipboard.writeText(link);
+    document.getElementById('hasilLinkRef').innerText = '✅ Link tersalin: ' + link;
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('ref') && document.getElementById('pRef')) {
+    document.getElementById('pRef').value = urlParams.get('ref').toUpperCase();
 }
 
 window.onload = updateTotalBayar;
