@@ -47,17 +47,24 @@
     <div class="grid2">
       <div>
         <h2 style="color:var(--navy);margin-bottom:6px">Simulasi &amp; Evaluasi PR TKA SD/MI</h2>
-        <p style="font-size:.88rem;color:#475569;margin-bottom:12px">Dilengkapi <b>Deteksi Percobaan Ke-1 (Nilai Murni)</b>, acak soal otomatis, laporan WA ke Wali Kelas, serta fitur <b>Import Bank Soal Guru</b> agar soal bisa berganti setiap minggu.</p>
-        <details style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.84rem">
-          <summary style="font-weight:800;color:var(--blue);cursor:pointer">👩‍🏫 Panel Guru: Ganti / Tambah Bank Soal Mingguan</summary>
-          <p style="margin:8px 0;color:#475569">Format tiap baris: <code>MAPEL|TIPE(PG/MCMA/KAT)|SOAL|OPSI_A;OPSI_B;OPSI_C;OPSI_D|KUNCI_INDEX(0=A,1=B,atau 0,2)|PEMBAHASAN</code></p>
-          <textarea id="csvSoal" rows="4" placeholder="Contoh: matematika|PG|Hasil dari 1/2 + 0,25 adalah...|0,50;0,75;1,00;1,25|1|1/2 = 0,50 + 0,25 = 0,75 (B)."></textarea>
-          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <button class="btn b-blue" onclick="muatSoalGuru()">📥 Terapkan Soal Guru</button>
-            <button class="btn b-out" onclick="resetSoalBawaan()">🔄 Kembalikan Soal Standar</button>
+        <p style="font-size:.88rem;color:#475569;margin-bottom:12px">Dilengkapi <b>Deteksi Percobaan Ke-1 (Nilai Murni)</b>, acak soal otomatis, laporan WA ke Wali Kelas, serta <b>Panel Guru Terkunci PIN</b> untuk mengganti bank soal mingguan.</p>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.84rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span style="font-weight:800;color:var(--navy)">🔒 Panel Guru (Terkunci PIN)</span>
+            <button type="button" class="btn b-out" style="padding:5px 11px;font-size:.8rem" onclick="bukaPanelGuru()">🔑 Masukkan PIN Guru</button>
           </div>
-          <div id="infoBank" style="margin-top:6px;font-weight:700;color:var(--green)">Status: Menggunakan 10 Soal Standar Pusmendik.</div>
-        </details>
+          <div id="boxGuru" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
+            <p style="margin-bottom:6px;color:#475569">Format tiap baris: <code>MAPEL|TIPE(PG/MCMA)|SOAL|OPSI_A;OPSI_B;OPSI_C;OPSI_D|KUNCI_INDEX(0=A,1=B,atau 0,2)|PEMBAHASAN</code></p>
+            <textarea id="csvSoal" rows="4" placeholder="Contoh: matematika|PG|Hasil dari 1/2 + 0,25 adalah...|0,50;0,75;1,00;1,25|1|1/2 = 0,50 + 0,25 = 0,75 (B)."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button type="button" class="btn b-blue" onclick="muatSoalGuru()">📥 Terapkan Soal Guru</button>
+              <button type="button" class="btn b-out" onclick="resetSoalBawaan()">🔄 Kembalikan Soal Standar</button>
+              <button type="button" class="btn b-gold" onclick="gantiPinGuru()">⚙️ Ubah PIN</button>
+              <button type="button" class="btn b-out" onclick="document.getElementById('boxGuru').style.display='none'">🔒 Kunci Kembali</button>
+            </div>
+            <div id="infoBank" style="margin-top:6px;font-weight:700;color:var(--green)">Status: Menggunakan 10 Soal Standar Pusmendik.</div>
+          </div>
+        </div>
       </div>
       <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
         <div class="fg"><label>Nama Lengkap Siswa</label><input id="pNama" placeholder="Ketik Nama Siswa"></div>
@@ -125,16 +132,19 @@
 const DEFAULT_SOAL=[
 {id:'M1',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Harga buku X adalah 1/2 harga Y, dan buku Z adalah 0,75 kali harga Y. Jika harga Y = Rp24.000,00, berapakah harga X + Z setelah diskon 10%?',o:['Rp18.000,00','Rp24.000,00','Rp27.000,00','Rp30.000,00'],k:2,b:'X=12.000, Z=18.000, Total=30.000. Diskon 10% (3.000) → Rp27.000,00 (C).'},
 {id:'M2',m:'matematika',l:'Matematika • PGK MCMA',t:'mcma',s:'',q:'Paket berisi 3 kg beras, 2 bungkus gula @5 hg, dan 5 bungkus mi @85 g. <b>Pilih semua pernyataan benar!</b>',o:['Total berat paket 4.425 gram.','Berat semua mi lebih dari 0,5 kg.','Satu gula lebih berat dari semua mi.'],k:[0,2],b:'Beras 3000g + Gula 1000g + Mi 425g = 4.425g. Satu gula (500g) > semua mi (425g).'},
-
 {id:'M3',m:'matematika',l:'Matematika • PGK Kategori',t:'kat',s:'Data pengunjung perpus: Senin 15, Selasa 18, Rabu 20, Kamis 24, Jumat 20.',q:'Tentukan <b>Benar</b> atau <b>Salah</b>!',kol:['Benar','Salah'],p:['Pengunjung Senin 3/4 dari hari Rabu.','Total pengunjung Senin-Jumat 100 orang.','Selisih harian tidak lebih dari 5 orang.'],k:[0,1,0],b:'Senin 15 = 3/4×20 (Benar); Total = 97 (Salah); Selisih maks 4 ≤ 5 (Benar).'},
 {id:'M4',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Jumlah titik dua sisi berlawanan pada dadu adalah 7. Jika sisi atas 4 titik, sisi bawah adalah ....',o:['2 titik','3 titik','4 titik','5 titik'],k:1,b:'7 - 4 = 3 titik (B).'},
 {id:'M5',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Lampu merah menyala tiap 6 detik, kuning tiap 8 detik. Jika menyala bersama pukul 19.00.00, menyala bersama lagi pukul ....',o:['19.00.14','19.00.24','19.00.36','19.00.48'],k:1,b:'KPK 6 dan 8 = 24 detik → 19.00.24 (B).'},
 {id:'B1',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'<b>Bacaan:</b> Air danau kotor karena Rino si badak berendam. Binatang lain diam seribu bahasa. Hari si harimau mengusulkan meminta bantuan Ucil si kancil.',q:'Siapa yang mengusulkan meminta bantuan hewan cerdik?',o:['Bani','Ucil','Rino','Hari'],k:3,b:'Hari si harimau (D).'},
 {id:'B2',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'"Mereka takut menegur Rino sehingga mereka <b>diam seribu bahasa</b>."',q:'Arti ungkapan "diam seribu bahasa" adalah ....',o:['Tidak mampu berbuat','Menahan diri tidak berkomentar','Tidak mau mendengar','Tidak tahu masalah'],k:1,b:'Menahan diri tidak berkomentar (B).'},
-{id:'B3',m:'indonesia',l:'B. Indonesia • PGK Kategori',t:'kat',s:'Ucil menghargai kepercayaan teman-temannya dan bertanggung jawab.',q:'Tentukan <b>Sesuai</b> atau **Tidak Sesuai** dengan sikap Ucil!',kol:['Sesuai','Tidak Sesuai'],p:['Menyembunyikan buku teman agar tidak belajar.','Menghargai kepercayaan teman sekelas.','Bertanggung jawab menjalankan tugas piket.'],k:[1,0,0],b:'Tidak Sesuai, Sesuai, Sesuai.'},
+{id:'B3',m:'indonesia',l:'B. Indonesia • PGK Kategori',t:'kat',s:'Ucil menghargai kepercayaan teman-temannya dan bertanggung jawab.',q:'Tentukan <b>Sesuai</b> atau <b>Tidak Sesuai</b> dengan sikap Ucil!',kol:['Sesuai','Tidak Sesuai'],p:['Menyembunyikan buku teman agar tidak belajar.','Menghargai kepercayaan teman sekelas.','Bertanggung jawab menjalankan tugas piket.'],k:[1,0,0],b:'Tidak Sesuai, Sesuai, Sesuai.'},
 {id:'B4',m:'indonesia',l:'B. Indonesia • PGK MCMA',t:'mcma',s:'Hewan pemakan daun disebut <i>folivora</i>, contohnya panda dan koala. Sapi memakan tumbuhan umum.',q:'Contoh hewan folivora pada teks adalah .... (Jawaban > 1)',o:['Sapi','Koala','Panda'],k:[1,2],b:'Koala dan Panda.'},
 {id:'B5',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'"Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus seperti usus panjang dan bakteri baik."',q:'Gagasan utama paragraf tersebut adalah ....',o:['Jenis daun muda','Kelompok hewan','Cara khusus tubuh folivora mencerna daun','Pelestarian hutan'],k:2,b:'Cara khusus tubuh folivora mencerna daun (C).'}
 ];
+let PIN_GURU=localStorage.getItem('gno_pin_guru')||'2027';
+function bukaPanelGuru(){const p=prompt('Masukkan PIN Akses Guru (Default: 2027):');if(p===PIN_GURU){document.getElementById('boxGuru').style.display='block';}else if(p!==null){alert('❌ PIN Guru salah! Akses ditolak.');}}
+function gantiPinGuru(){const p=prompt('Masukkan PIN Baru Guru (minimal 4 angka):');if(p&&p.trim().length>=4){PIN_GURU=p.trim();localStorage.setItem('gno_pin_guru',PIN_GURU);alert('✅ PIN Guru berhasil diubah menjadi: '+PIN_GURU);}}
+
 let BANK=JSON.parse(localStorage.getItem('gno_bank_tka'))||[...DEFAULT_SOAL];
 if(localStorage.getItem('gno_bank_tka'))document.getElementById('infoBank').textContent='Status: Menggunakan '+BANK.length+' Soal Kustom Guru.';
 
@@ -198,6 +208,7 @@ function sz(d){fs=Math.min(22,Math.max(13,fs+d*2));document.getElementById('qBod
 function selesai(){
   let ok=0,salah=[];const md=document.getElementById('pMode').value,rl=document.getElementById('rList');rl.innerHTML='';
   aktif.forEach((s,i)=>{
+
     const j=jwb[i],b=s.t==='pg'?(j===s.k):(Array.isArray(j)&&j.length===s.k.length&&j.every((v,x)=>v===s.k[x]));
     if(b)ok++;else salah.push(s.id);
     const bh=md==='latihan'?'<div class="bhs"><b>Pembahasan:</b> '+s.b+'</div>':'<div style="font-size:.8rem;color:#64748b;margin-top:5px">🔒 Mode PR Evaluasi: Pembahasan dikunci hingga siswa menyetor nilai murni ke guru.</div>';
@@ -214,7 +225,7 @@ function selesai(){
   const num=wa.startsWith('0')?'62'+wa.slice(1):wa;
   const txt=`*HASIL PR SIMULASI TKA SD*\nNama: ${document.getElementById('rNama').textContent}\nKelas/Sekolah: ${document.getElementById('rSek').textContent}\nStatus: *${stAtt}*\nDurasi: ±${mn} Menit\nNilai: *${sk}* (${pr})\nBenar: ${ok}/${aktif.length}\nEvaluasi Nomor: ${salah.length?salah.join(', '):'Tuntas Semua'}`;
   document.getElementById('btnWa').href='https://wa.'+'me/'+(num||'')+'?text='+encodeURIComponent(txt);
-document.getElementById('vEx').style.display='none';document.getElementById('tBox').style.display='none';document.getElementById('vRes').style.display='block';
+  document.getElementById('vEx').style.display='none';document.getElementById('tBox').style.display='none';document.getElementById('vRes').style.display='block';
 }
 </script>
 </body>
