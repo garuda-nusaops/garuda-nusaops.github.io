@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penyusun Jadwal Pelajaran &amp; Rekap JTM Guru Otomatis | Garuda NusaOps Digital</title>
+<style>
+  :root{--navy:#0b2545;--blue:#1d4ed8;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.5}
+  .topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .wrap{max-width:1180px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.05);border:1px solid #e2e8f0;margin-bottom:18px}
+  .grid-top{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+  @media(max-width:850px){.grid-top{grid-template-columns:1fr}}
+  h2{font-size:1.05rem;color:var(--navy);margin-bottom:10px;border-bottom:2px solid #eff6ff;padding-bottom:6px}
+  .row-in{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  input,select{padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem}
+  .btn{padding:8px 14px;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.86rem}
+  .btn-blue{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}.btn-green{background:var(--green);color:#fff}.btn-red{background:var(--red);color:#fff;padding:4px 8px;font-size:.76rem}
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th,td{border:1px solid var(--border);padding:7px 8px;text-align:left}
+  th{background:#eff6ff;color:var(--navy)}
+  .badge-ok{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:99px;font-weight:700;font-size:.76rem}
+  .badge-warn{background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-weight:700;font-size:.76rem}
+  .badge-err{background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-weight:700;font-size:.76rem}
+  .sched-tbl select{width:100%;padding:5px;font-size:.8rem}
+  @media print{.topbar,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc;padding:12px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><b>🗓️ PENYUSUN JADWAL MENGAJAR &amp; REKAP JTM GURU (KURIKULUM MERDEKA)</b> • Garuda NusaOps Digital</div>
+  <button class="btn btn-gold" onclick="window.print()">🖨️ Cetak Jadwal &amp; SK JTM (PDF)</button>
+</div>
+
+<div class="wrap">
+  <div class="card noprint">
+    <div class="row-in" style="align-items:center">
+      <b>Identitas Sekolah:</b>
+      <input id="sekNama" value="SD Negeri Karyasari I" style="min-width:220px">
+      <input id="sekSem" value="Semester Genap TA 2026/2027" style="min-width:210px">
+      <select id="pilihKelas" onchange="renderJadwal()">
+        <option value="1A">Kelas 1A</option><option value="2A">Kelas 2A</option><option value="3A">Kelas 3A</option>
+        <option value="4A">Kelas 4A</option><option value="5A">Kelas 5A</option><option value="6A" selected>Kelas 6A</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-top">
+    <div class="card noprint">
+      <h2>1. Data Guru &amp; Mata Pelajaran</h2>
+      <div class="row-in">
+        <input id="gNama" placeholder="Nama Guru & Gelar" style="flex:1">
+        <input id="gMapel" placeholder="Mapel / Wali Kelas" style="width:150px">
+        <input id="gTarget" type="number" value="24" style="width:75px" title="Target JTM/Minggu">
+        <button class="btn btn-blue" onclick="tambahGuru()">+ Tambah</button>
+      </div>
+      <table>
+        <thead><tr><th>Nama Guru</th><th>Tugas / Mapel</th><th>JTM</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tblGuru"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Rekap Otomatis Beban Jam Mengajar (JTM) &amp; Validasi Dapodik</h2>
+      <p style="font-size:.82rem;color:#64748b;margin-bottom:8px">Otomatis menghitung total jam mengajar guru di seluruh kelas (1 JP = 35 menit SD) beserta peringatan jika jadwal bentrok di hari &amp; jam ke- yang sama.</p>
+      <div id="alertBentrok" style="margin-bottom:8px"></div>
+      <table>
+        <thead><tr><th>Nama Guru</th><th>Tugas / Mapel</th><th>Target</th><th>Terjadwal</th><th>Keterangan</th></tr></thead>
+        <tbody id="tblRekap"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+      <h2 style="border:none;margin:0">3. Matriks Jadwal Pelajaran — <span id="lblKelas">Kelas 6A</span> (<span id="lblSem">Semester Genap TA 2026/2027</span>)</h2>
+      <button class="btn btn-green noprint" onclick="isiContoh()">✨ Isi Contoh Jadwal Otomatis</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sched-tbl">
+        <thead><tr><th style="width:65px">Jam Ke-</th><th style="width:95px">Waktu</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th></tr></thead>
+        <tbody id="tblJadwal"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const HARI=['Senin','Selasa','Rabu','Kamis','Jumat'];
+const JAM=[['1','07.00-07.35'],['2','07.35-08.10'],['3','08.10-08.45'],['4','09.00-09.35'],['5','09.35-10.10'],['6','10.25-11.00'],['7','11.00-11.35']];
+let gurus=[
+  {id:'g1',nama:'Yanti Yochefa, S.Pd.',mapel:'Kepala Sekolah',target:6},
+  {id:'g2',nama:'Wali Kelas 6A, S.Pd.',mapel:'Guru Kelas (Tematik/Mapel)',target:24},
+  {id:'g3',nama:'Guru PAI, S.Pd.I.',mapel:'Pendidikan Agama Islam',target:24},
+  {id:'g4',nama:'Guru PJOK, S.Pd.',mapel:'PJOK',target:24}
+];
+let jadwal={};
+
+function simpanLokal(){localStorage.setItem('gno_jadwal',JSON.stringify({gurus,jadwal}));}
+function muatLokal(){
+  const d=localStorage.getItem('gno_jadwal');
+  if(d){const p=JSON.parse(d);gurus=p.gurus||gurus;jadwal=p.jadwal||{};}
+}
+function tambahGuru(){
+  const n=document.getElementById('gNama').value.trim();
+  const m=document.getElementById('gMapel').value.trim();
+  const t=parseInt(document.getElementById('gTarget').value)||24;
+  if(!n||!m){alert('Isi Nama Guru dan Mata Pelajaran.');return;}
+  gurus.push({id:'g'+Date.now(),nama:n,mapel:m,target:t});
+  document.getElementById('gNama').value='';document.getElementById('gMapel').value='';
+  simpanLokal();renderAll();
+}
+function hapusGuru(id){
+  if(confirm('Hapus data guru ini?')){gurus=gurus.filter(g=>g.id!==id);simpanLokal();renderAll();}
+}
+function setSlot(kls,hari,jamIdx,gid){
+  if(!jadwal[kls])jadwal[kls]={};
+  if(!jadwal[kls][hari])jadwal[kls][hari]={};
+  jadwal[kls][hari][jamIdx]=gid;
+  simpanLokal();hitungJTM();
+}
+function isiContoh(){
+  const k=document.getElementById('pilihKelas').value;
+  jadwal[k]={
+    Senin:{0:'g2',1:'g2',2:'g2',3:'g2',4:'g3',5:'g3',6:'g3'},
+    Selasa:{0:'g4',1:'g4',2:'g4',3:'g2',4:'g2',5:'g2',6:'g2'},
+    Rabu:{0:'g2',1:'g2',2:'g2',3:'g2',4:'g2',5:'g2',6:''},
+    Kamis:{0:'g2',1:'g2',2:'g2',3:'g2',4:'g2',5:'g2',6:''},
+    Jumat:{0:'g2',1:'g2',2:'g2',3:'g2',4:'',5:'',6:''}
+  };
+  simpanLokal();renderAll();
+}
+function renderJadwal(){
+  const k=document.getElementById('pilihKelas').value;
+  document.getElementById('lblKelas').textContent='Kelas '+k;
+  document.getElementById('lblSem').textContent=document.getElementById('sekSem').value;
+  const tb=document.getElementById('tblJadwal');tb.innerHTML='';
+  JAM.forEach((jm,ji)=>{
+    let tr='<tr><td style="text-align:center"><b>'+jm[0]+'</b></td><td>'+jm[1]+'</td>';
+    HARI.forEach(hr=>{
+      const val=(jadwal[k]&&jadwal[k][hr]&&jadwal[k][hr][ji])||'';
+      let opt='<option value="">-- Kosong --</option>';
+      gurus.forEach(g=>{opt+='<option value="'+g.id+'" '+(val===g.id?'selected':'')+'>'+g.mapel+' ('+g.nama.split(',')[0]+')</option>';});
+      tr+='<td><select onchange="setSlot(\''+k+'\',\''+hr+'\','+ji+',this.value)">'+opt+'</select></td>';
+    });
+    tb.innerHTML+=tr+'</tr>';
+  });
+  hitungJTM();
+}
+function hitungJTM(){
+  const cnt={};gurus.forEach(g=>cnt[g.id]=0);
+  const bentrok=[];
+  HARI.forEach(hr=>{
+    JAM.forEach((_,ji)=>{
+      const dipakai={};
+      Object.keys(jadwal).forEach(kls=>{
+        const gid=jadwal[kls]&&jadwal[kls][hr]&&jadwal[kls][hr][ji];
+        if(gid){
+          if(cnt[gid]!==undefined)cnt[gid]++;
+          if(dipakai[gid]){
+            const nm=(gurus.find(x=>x.id===gid)||{}).nama||gid;
+            bentrok.push(nm+' bentrok pada '+hr+' Jam ke-'+(ji+1)+' (Kelas '+dipakai[gid]+' & '+kls+')');
+          }else{dipakai[gid]=kls;}
+        }
+      });
+    });
+  });
+  const ab=document.getElementById('alertBentrok');
+  ab.innerHTML=bentrok.length?'<div class="badge-err" style="border-radius:8px;padding:8px 12px">⚠️ Peringatan Jadwal Bentrok: '+bentrok.join(' | ')+'</div>':'';
+  const tg=document.getElementById('tblGuru');const tr=document.getElementById('tblRekap');
+  tg.innerHTML='';tr.innerHTML='';
+  gurus.forEach(g=>{
+    const j=cnt[g.id]||0;
+    const st=j>=g.target?'<span class="badge-ok">✅ Terpenuhi ('+j+' JP)</span>':'<span class="badge-warn">Kurang '+(g.target-j)+' JP</span>';
+    tg.innerHTML+='<tr><td><b>'+g.nama+'</b></td><td>'+g.mapel+'</td><td><b>'+j+'</b></td><td>'+st+'</td><td><button class="btn btn-red" onclick="hapusGuru(\''+g.id+'\')">Hapus</button></td></tr>';
+    tr.innerHTML+='<tr><td><b>'+g.nama+'</b></td><td>'+g.mapel+'</td><td>'+g.target+' JP</td><td><b>'+j+' JP</b></td><td>'+st+'</td></tr>';
+  });
+}
+function renderAll(){renderJadwal();}
+muatLokal();renderAll();
+</script>
+</body>
+</html>
+
