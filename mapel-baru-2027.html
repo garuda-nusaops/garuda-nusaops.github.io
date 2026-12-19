@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Bahasa Inggris (Kelas 1-6: Listening, Reading, Writing) &amp; Coding/AI SD | Garuda NusaOps Digital</title>
+<style>
+  :root{--navy:#0b2545;--blue:#1d4ed8;--sky:#0284c7;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.5}
+  .topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .tabs{display:flex;gap:8px}
+  .tab-btn{padding:8px 14px;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.86rem;background:rgba(255,255,255,.15);color:#fff}
+  .tab-btn.active{background:var(--gold);color:var(--navy)}
+  .wrap{max-width:1040px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.05);border:1px solid #e2e8f0;margin-bottom:18px}
+  h2{font-size:1.08rem;color:var(--navy);margin-bottom:6px}
+  .btn{padding:9px 15px;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.86rem}
+  .btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}.btn-out{background:#f8fafc;border:1.5px solid var(--border);color:var(--navy)}
+  .fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+  .fc{background:#f8fafc;border:2px solid #bfdbfe;border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:.2s}
+  .fc:hover{transform:translateY(-3px);border-color:var(--blue);background:#eff6ff}
+  .fc-icon{font-size:2.3rem;margin-bottom:4px}
+  .fc-en{font-size:1.02rem;font-weight:800;color:var(--navy)}
+  .fc-id{font-size:.82rem;color:#475569;margin-top:2px}
+  .fc-spk{margin-top:7px;font-size:.72rem;background:var(--blue);color:#fff;padding:3px 10px;border-radius:99px;display:inline-block}
+  .write-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:16px;margin-top:10px}
+  .write-in{padding:10px 14px;border:2px solid var(--blue);border-radius:9px;font-size:1rem;font-weight:700;width:100%;max-width:340px}
+  .code-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:768px){.code-layout{grid-template-columns:1fr}}
+  .maze{display:grid;grid-template-columns:repeat(5,54px);gap:4px;justify-content:center;margin:10px 0}
+  .cell{width:54px;height:54px;border:1.5px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:#f8fafc}
+  .cell.wall{background:#334155;color:#fff}
+  .cell.goal{background:#dcfce7;border-color:var(--green)}
+  .cmd-list{min-height:48px;background:#f8fafc;border:1.5px dashed var(--border);border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .cmd-chip{background:var(--navy);color:#fde68a;padding:4px 10px;border-radius:6px;font-size:.82rem;font-weight:700}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><b>🚀 MODUL INTERAKTIF BAHASA INGGRIS (KELAS 1–6) &amp; CODING/AI SD</b> • Garuda NusaOps Digital</div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tEng" onclick="sw('eng')">🇬🇧 Bahasa Inggris (Kelas 1–6)</button>
+    <button class="tab-btn" id="tCod" onclick="sw('cod')">🤖 Unplugged Coding &amp; AI (Fase C)</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="secEng">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2>🇬🇧 1. Flashcard &amp; Pelafalan Suara (Listening &amp; Speaking)</h2>
+          <p style="font-size:.85rem;color:#64748b">Pilih tingkatan kelas untuk menyesuaikan materi kosakata dan kalimat fungsional.</p>
+        </div>
+        <select id="engLevel" onchange="renderCards()" style="padding:9px 12px;border-radius:8px;border:1.5px solid var(--blue);font-weight:700;color:var(--navy)">
+          <option value="faseA">Fase A (Kelas 1–2): Colors, Numbers &amp; Animals</option>
+          <option value="faseB">Fase B (Kelas 3–4): Classroom &amp; Daily Activities</option>
+          <option value="faseC">Fase C (Kelas 5–6): Professions, Places &amp; Sentences</option>
+        </select>
+      </div>
+      <div class="fc-grid" id="fcGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 2. Tes Pilihan Ganda (<span id="lblKuisLevel">Fase A • Kelas 1–2</span>)</h2>
+      <p id="qEng" style="font-weight:700;font-size:1rem;margin:8px 0"></p>
+      <div id="optEng" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div id="resEng" style="margin-top:10px;font-weight:700;font-size:.9rem"></div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ 3. Tes Tulis &amp; Dikte Ejaan (<span id="lblWriteLevel">Fase A • Kelas 1–2</span>)</h2>
+      <p style="font-size:.85rem;color:#64748b">Ketik jawaban Bahasa Inggris dengan ejaan yang tepat pada kotak di bawah ini (tidak terpengaruh huruf besar/kecil).</p>
+      <div class="write-box">
+        <div id="qWrite" style="font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="inWrite" class="write-in" placeholder="Ketik jawaban di sini..." onkeydown="if(event.key==='Enter')cekTulis()">
+          <button class="btn btn-blue" onclick="cekTulis()">✅ Periksa Jawaban</button>
+          <button class="btn btn-gold" onclick="soalTulisBaru()">🔄 Soal Tulis Berikutnya</button>
+        </div>
+        <div id="resWrite" style="margin-top:10px;font-weight:700;font-size:.92rem"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="secCod" style="display:none">
+    <div class="card">
+      <h2>🤖 Simulasi Berpikir Komputasional (Algoritma &amp; Logika Coding SD Fase C / Kelas 5–6)</h2>
+      <p style="font-size:.86rem;color:#64748b;margin-bottom:14px">Susun urutan blok perintah (Algoritma) agar <b>Robot 🤖</b> berjalan menuju <b>Bendera Finish 🏁</b> tanpa menabrak tembok batu 🧱!</p>
+      <div class="code-layout">
+        <div>
+          <div class="maze" id="mazeGrid"></div>
+          <div id="codStatus" style="text-align:center;font-weight:700;margin-top:8px;color:var(--navy)">Susun langkah perintah di sebelah kanan, lalu klik Jalankan!</div>
+        </div>
+        <div style="background:#f8fafc;padding:16px;border-radius:12px;border:1px solid var(--border)">
+          <b style="color:var(--navy)">1. Pilih Blok Perintah:</b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px">
+            <button class="btn btn-out" onclick="addCmd('KANAN')">➡️ Maju Kanan</button>
+            <button class="btn btn-out" onclick="addCmd('KIRI')">⬅️ Maju Kiri</button>
+            <button class="btn btn-out" onclick="addCmd('ATAS')">⬆️ Naik Atas</button>
+            <button class="btn btn-out" onclick="addCmd('BAWAH')">⬇️ Turun Bawah</button>
+          </div>
+          <b style="color:var(--navy)">2. Susunan Algoritma Kamu (<span id="cmdCount">0</span> langkah):</b>
+          <div class="cmd-list" id="cmdBox"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-green" onclick="runCode()">▶️ Jalankan Robot</button>
+            <button class="btn btn-gold" onclick="resetCode()">🔄 Ulangi / Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Pengenalan Kecerdasan Artifisial (AI) untuk Siswa SD</h2>
+      <p style="font-size:.88rem;color:#334155"><b>Apa itu AI (Artificial Intelligence)?</b> AI adalah program komputer yang dilatih menggunakan banyak contoh data agar bisa mengenali gambar, suara, atau membantu menjawab pertanyaan manusia. Contoh AI di sekitar kita: <i>Asisten Suara di HP, filter kamera wajah, dan penerjemah bahasa otomatis.</i></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const MATERI={
+  faseA:{
+    label:'Fase A • Kelas 1–2',
+    cards:[
+      {i:'🔴',en:'Red',id:'Merah'},{i:'🔵',en:'Blue',id:'Biru'},{i:'🟡',en:'Yellow',id:'Kuning'},
+      {i:'🐱',en:'Cat',id:'Kucing'},{i:'🐟',en:'Fish',id:'Ikan'},{i:'🍎',en:'Apple',id:'Apel'},
+      {i:'1️⃣',en:'One',id:'Satu'},{i:'5️⃣',en:'Five',id:'Lima'}
+    ],
+    quiz:[
+      {q:'What is "Kucing" in English? 🐱',o:['Fish','Cat','Apple','Blue'],a:'Cat'},
+      {q:'What color is a banana? 🍌',o:['Red','Blue','Yellow','One'],a:'Yellow'},
+      {q:'How do you say "Merah" in English? 🔴',o:['Red','Yellow','Five','Cat'],a:'Red'}
+    ],
+    write:[
+      {q:'Tuliskan bahasa Inggris dari gambar ini: 🐱 (Kucing)',a:'cat'},
+      {q:'Tuliskan bahasa Inggris dari warna ini: 🔵 (Biru)',a:'blue'},
+      {q:'Tuliskan bahasa Inggris dari buah ini: 🍎 (Apel)',a:'apple'},
+      {q:'Tuliskan angka 5 dalam bahasa Inggris: 5️⃣',a:'five'}
+    ]
+  },
+  faseB:{
+    label:'Fase B • Kelas 3–4',
+    cards:[
+      {i:'📘',en:'Book',id:'Buku'},{i:'🎒',en:'School Bag',id:'Tas Sekolah'},{i:'📏',en:'Ruler',id:'Penggaris'},
+      {i:'👩‍🏫',en:'Teacher',id:'Guru'},{i:'📖',en:'Read',id:'Membaca'},{i:'✍️',en:'Write',id:'Menulis'},
+      {i:'⚽',en:'Football',id:'Sepak bola'},{i:'🥛',en:'Milk',id:'Susu'}
+    ],
+    quiz:[
+      {q:'"Siti is reading a book in the library." What is Siti doing? 📖',o:['Menulis','Membaca buku','Minum susu','Bermain bola'],a:'Membaca buku'},
+      {q:'We use a ______ to measure a straight line. 📏',o:['School Bag','Milk','Ruler','Football'],a:'Ruler'},
+      {q:'What is "Tas Sekolah" in English? 🎒',o:['Book','Ruler','School Bag','Teacher'],a:'School Bag'}
+    ],
+    write:[
+      {q:'Lengkapilah kalimat: "I read a ______ in the library." (Buku 📘)',a:'book'},
+      {q:'Lengkapilah kalimat: "We use a ______ to draw a straight line." (Penggaris 📏)',a:'ruler'},
+      {q:'Terjemahkan ke bahasa Inggris: "Guru" 👩‍🏫',a:'teacher'},
+      {q:'Lengkapilah kalimat: "Budi likes to drink ______ every morning." (Susu 🥛)',a:'milk'}
+    ]
+  },
+  faseC:{
+    label:'Fase C • Kelas 5–6',
+    cards:[
+      {i:'🏥',en:'Hospital',id:'Rumah Sakit'},{i:'🏫',en:'Elementary School',id:'Sekolah Dasar'},
+      {i:'👨‍⚕️',en:'Doctor',id:'Dokter'},{i:'👨‍🌾',en:'Farmer',id:'Petani'},
+      {i:'🧭',en:'Turn left',id:'Belok kiri'},{i:'🌅',en:'Yesterday',id:'Kemarin'},
+      {i:'🩺',en:'Patient',id:'Pasien'},{i:'🌾',en:'Rice field',id:'Sawah'}
+    ],
+    quiz:[
+      {q:'My uncle works in a hospital and takes care of sick people. He is a ______. 👨‍⚕️',o:['Farmer','Teacher','Doctor','Student'],a:'Doctor'},
+      {q:'Where does a farmer plant rice? 🌾',o:['In the hospital','In the rice field','In the library','In the market'],a:'In the rice field'},
+      {q:'"Belok kiri" in English direction is ______. 🧭',o:['Turn right','Go straight','Turn left','Stop here'],a:'Turn left'}
+    ],
+    write:[
+      {q:'Lengkapilah kalimat: "A ______ works in a hospital and helps sick people." 👨‍⚕️',a:'doctor'},
+      {q:'Terjemahkan ke bahasa Inggris: "Rumah Sakit" 🏥',a:'hospital'},
+      {q:'Terjemahkan petunjuk arah ini ke bahasa Inggris: "Belok kiri" 🧭',a:'turn left'},
+      {q:'Lengkapilah kalimat lampau (Past): "I visited my grandmother ______." (Kemarin)',a:'yesterday'}
+    ]
+  }
+};
+
+let soalTulisAktif=null;
+function sw(m){
+  document.getElementById('secEng').style.display=m==='eng'?'block':'none';
+  document.getElementById('secCod').style.display=m==='cod'?'block':'none';
+  document.getElementById('tEng').className='tab-btn'+(m==='eng'?' active':'');
+  document.getElementById('tCod').className='tab-btn'+(m==='cod'?' active':'');
+  if(m==='cod')drawMaze();
+}
+function speak(txt){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=0.9;window.speechSynthesis.speak(u);
+  }
+}
+function renderCards(){
+  const lv=document.getElementById('engLevel').value;
+  const data=MATERI[lv];
+  document.getElementById('lblKuisLevel').textContent=data.label;
+  document.getElementById('lblWriteLevel').textContent=data.label;
+  const g=document.getElementById('fcGrid');g.innerHTML='';
+  data.cards.forEach(v=>{
+    g.innerHTML+='<div class="fc" onclick="speak(\''+v.en+'\')"><div class="fc-icon">'+v.i+'</div><div class="fc-en">'+v.en+'</div><div class="fc-id">'+v.id+'</div><div class="fc-spk">🔊 Dengarkan</div></div>';
+  });
+  buatKuis(lv);
+  soalTulisBaru();
+}
+function buatKuis(lv){
+  const qList=MATERI[lv].quiz;
+  const item=qList[Math.floor(Math.random()*qList.length)];
+  document.getElementById('qEng').textContent=item.q;
+  document.getElementById('resEng').textContent='';
+  const ob=document.getElementById('optEng');ob.innerHTML='';
+  item.o.forEach(opt=>{
+    const b=document.createElement('button');b.className='btn btn-out';b.textContent=opt;
+    b.onclick=()=>{
+      speak(opt);
+      const r=document.getElementById('resEng');
+      if(opt===item.a){r.style.color='var(--green)';r.textContent='✅ Excellent! Jawaban benar: '+item.a;}
+      else{r.style.color='var(--red)';r.textContent='❌ Belum tepat, coba klik kartu di atas lalu pilih lagi!';}
+    };
+    ob.appendChild(b);
+  });
+}
+function soalTulisBaru(){
+  const lv=document.getElementById('engLevel').value;
+  const wList=MATERI[lv].write;
+  soalTulisAktif=wList[Math.floor(Math.random()*wList.length)];
+  document.getElementById('qWrite').textContent=soalTulisAktif.q;
+  document.getElementById('inWrite').value='';
+  document.getElementById('resWrite').textContent='';
+}
+function cekTulis(){
+  if(!soalTulisAktif)return;
+  const ans=document.getElementById('inWrite').value.trim().toLowerCase();
+  const r=document.getElementById('resWrite');
+  if(!ans){alert('Ketik jawaban terlebih dahulu pada kotak yang tersedia!');return;}
+  speak(soalTulisAktif.a);
+  if(ans===soalTulisAktif.a.toLowerCase()){
+    r.style.color='var(--green)';
+    r.textContent='✅ Hebat! Ejaan penulisan kamu benar: "'+soalTulisAktif.a+'"';
+  }else{
+    r.style.color='var(--red)';
+    r.textContent='❌ Ejaan masih kurang tepat. Jawaban yang benar adalah: "'+soalTulisAktif.a+'"';
+  }
+}
+
+const WALLS=['1,1','1,2','2,3','3,1'];
+let bot={r:0,c:0},cmds=[];
+function drawMaze(){
+  const mg=document.getElementById('mazeGrid');mg.innerHTML='';
+  for(let r=0;r<5;r++){
+    for(let c=0;c<5;c++){
+      let cls='cell',txt='';
+      if(WALLS.includes(r+','+c)){cls+=' wall';txt='🧱';}
+      else if(r===4&&c===4){cls+=' goal';txt='🏁';}
+      if(r===bot.r&&c===bot.c)txt='🤖';
+      mg.innerHTML+='<div class="'+cls+'">'+txt+'</div>';
+    }
+  }
+}
+function addCmd(dir){cmds.push(dir);renderCmd();}
+function renderCmd(){
+  document.getElementById('cmdCount').textContent=cmds.length;
+  document.getElementById('cmdBox').innerHTML=cmds.map((c,i)=>'<span class="cmd-chip">'+(i+1)+'. '+c+'</span>').join('');
+}
+function resetCode(){bot={r:0,c:0};cmds=[];renderCmd();drawMaze();document.getElementById('codStatus').textContent='Susun langkah perintah lalu klik Jalankan!';}
+function runCode(){
+  if(!cmds.length){alert('Pilih blok perintah terlebih dahulu!');return;}
+  bot={r:0,c:0};drawMaze();let step=0;
+  const iv=setInterval(()=>{
+    if(step>=cmds.length){
+      clearInterval(iv);
+      const st=document.getElementById('codStatus');
+      if(bot.r===4&&bot.c===4){st.style.color='var(--green)';st.textContent='🎉 BERHASIL! Algoritma kamu membawa Robot sampai ke Finish!';}
+      else{st.style.color='var(--red)';st.textContent='⚠️ Robot belum sampai Finish. Klik Ulangi & tambah/ubah langkah!';}
+      return;
+    }
+    const d=cmds[step];
+    let nr=bot.r+(d==='BAWAH'?1:(d==='ATAS'?-1:0));
+    let nc=bot.c+(d==='KANAN'?1:(d==='KIRI'?-1:0));
+    if(nr<0||nr>4||nc<0||nc>4||WALLS.includes(nr+','+nc)){
+
+      clearInterval(iv);
+      const st=document.getElementById('codStatus');
+      st.style.color='var(--red)';st.textContent='💥 Ups! Robot menabrak tembok/batas pada langkah ke-'+(step+1)+'!';
+      return;
+    }
+    bot={r:nr,c:nc};drawMaze();step++;
+  },450);
+}
+renderCards();
+</script>
+</body>
+</html>
