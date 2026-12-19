@@ -142,7 +142,7 @@ const DEFAULT_SOAL=[
 {id:'B5',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'"Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus seperti usus panjang dan bakteri baik."',q:'Gagasan utama paragraf tersebut adalah ....',o:['Jenis daun muda','Kelompok hewan','Cara khusus tubuh folivora mencerna daun','Pelestarian hutan'],k:2,b:'Cara khusus tubuh folivora mencerna daun (C).'}
 ];
 let PIN_GURU=localStorage.getItem('gno_pin_guru')||'2027';
-function bukaPanelGuru(){const p=prompt('Masukkan PIN Akses Guru (Default: 2027):');if(p===PIN_GURU){document.getElementById('boxGuru').style.display='block';}else if(p!==null){alert('❌ PIN Guru salah! Akses ditolak.');}}
+function bukaPanelGuru(){const p=prompt('Masukkan PIN Akses Guru:');if(p===PIN_GURU){document.getElementById('boxGuru').style.display='block';}else if(p!==null){alert('❌ PIN Guru salah! Akses ditolak.');}}
 function gantiPinGuru(){const p=prompt('Masukkan PIN Baru Guru (minimal 4 angka):');if(p&&p.trim().length>=4){PIN_GURU=p.trim();localStorage.setItem('gno_pin_guru',PIN_GURU);alert('✅ PIN Guru berhasil diubah menjadi: '+PIN_GURU);}}
 
 let BANK=JSON.parse(localStorage.getItem('gno_bank_tka'))||[...DEFAULT_SOAL];
