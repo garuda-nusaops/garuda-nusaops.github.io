@@ -5,282 +5,216 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulasi CBT TKA SD/MI 2026/2027 | Garuda NusaOps Digital</title>
 <style>
-  :root{--navy:#0b2545;--blue:#1d4ed8;--sky:#0284c7;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--muted:#64748b;--border:#cbd5e1}
+  :root{--navy:#0b2545;--blue:#1d4ed8;--sky:#0284c7;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-  body{background:var(--bg);color:var(--text);line-height:1.6}
-  .topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  .badge{background:var(--gold);color:var(--navy);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:6px}
-  .timer{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:8px;font-weight:800;color:#fde68a;display:none}
-  .container{max-width:1040px;margin:22px auto;padding:0 16px}
-  .card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid #e2e8f0}
-  .login-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
-  @media(max-width:768px){.login-grid{grid-template-columns:1fr}}
-  .fg{margin-bottom:12px}
-  .fg label{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:4px}
-  .fg input,.fg select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.94rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:9px;font-weight:700;font-size:.9rem;border:none;cursor:pointer}
-  .btn-blue{background:var(--blue);color:#fff}
-  .btn-gold{background:var(--gold);color:var(--navy)}
-  .btn-green{background:var(--green);color:#fff}
-  .btn-out{background:#f8fafc;color:var(--navy);border:1.5px solid var(--border)}
-  .exam-wrap{display:none;grid-template-columns:1fr 250px;gap:18px;align-items:start}
-  @media(max-width:820px){.exam-wrap{grid-template-columns:1fr}}
-  .q-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;margin-bottom:14px}
-  .q-tag{background:#eff6ff;color:var(--blue);font-weight:800;font-size:.76rem;padding:4px 10px;border-radius:99px}
-  .stim{background:#f8fafc;border-left:4px solid var(--sky);padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:14px;font-size:.93rem}
-  .q-text{font-weight:600;margin-bottom:14px}
-  .opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;margin-bottom:8px;cursor:pointer}
+  body{background:var(--bg);color:var(--text);line-height:1.5}
+  .top{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .tmr{background:rgba(255,255,255,.15);padding:5px 12px;border-radius:8px;font-weight:800;color:#fde68a;display:none}
+  .box{max-width:1020px;margin:20px auto;padding:0 14px}
+  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+  @media(max-width:768px){.grid2{grid-template-columns:1fr}}
+  .fg{margin-bottom:10px}
+  .fg label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+  .fg input,.fg select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.88rem;border:none;cursor:pointer;text-decoration:none}
+  .b-blue{background:var(--blue);color:#fff}.b-gold{background:var(--gold);color:var(--navy)}.b-green{background:var(--green);color:#fff}.b-out{background:#f8fafc;color:var(--navy);border:1.5px solid var(--border)}
+  .exam{display:none;grid-template-columns:1fr 240px;gap:16px;align-items:start}
+  @media(max-width:800px){.exam{grid-template-columns:1fr}}
+  .stim{background:#f8fafc;border-left:4px solid var(--sky);padding:10px 12px;margin-bottom:12px;font-size:.9rem}
+  .opt{display:flex;gap:9px;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;margin-bottom:7px;cursor:pointer}
   .opt:hover{background:#f8fafc;border-color:var(--blue)}
-  .opt input{margin-top:4px;transform:scale(1.15)}
-  .ktbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
-  .ktbl th,.ktbl td{border:1px solid var(--border);padding:9px}
-  .ktbl th{background:#eff6ff;color:var(--navy)}
-  .ktbl td.c{text-align:center;width:90px}
-  .ngrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
-  .nnum{padding:8px 0;border-radius:7px;border:1.5px solid var(--border);background:#fff;font-weight:700;cursor:pointer}
-  .nnum.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(29,78,216,.25)}
-  .nnum.ans{background:var(--green);color:#fff;border-color:var(--green)}
-  .nnum.ragu{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-  .efoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
-  .res-wrap{display:none}
-  .sban{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:14px;padding:24px;text-align:center;margin-bottom:20px}
-  .sbig{font-size:2.8rem;font-weight:900;color:#fde68a;margin:6px 0}
-  .pbadge{display:inline-block;padding:5px 16px;border-radius:99px;font-weight:800;font-size:.9rem}
-  .rev{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:#fff}
-  .rev.ok{border-left:5px solid var(--green)}.rev.no{border-left:5px solid var(--red)}
-  .bahas{background:#f0fdf4;border:1px solid #bbf7d0;padding:9px 12px;border-radius:7px;margin-top:8px;font-size:.86rem;color:#166534}
-  .chart{display:flex;align-items:flex-end;gap:14px;height:140px;padding:12px 16px 4px;border-bottom:2px solid #64748b;margin-top:8px}
-  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center}
-  .bar{width:34px;background:var(--blue);border-radius:5px 5px 0 0;color:#fff;font-size:.75rem;font-weight:700;display:flex;justify-content:center;padding-top:4px}
-  @media print{.topbar,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.88rem}
+  th,td{border:1px solid var(--border);padding:8px}th{background:#eff6ff;color:var(--navy)}td.c{text-align:center;width:85px}
+  .ng{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+  .nn{padding:7px 0;border-radius:6px;border:1.5px solid var(--border);background:#fff;font-weight:700;cursor:pointer}
+  .nn.act{border-color:var(--blue)}.nn.ans{background:var(--green);color:#fff;border-color:var(--green)}.nn.rag{background:var(--gold);color:var(--navy)}
+  .sban{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:12px;padding:22px;text-align:center;margin-bottom:16px}
+  .sbig{font-size:2.6rem;font-weight:900;color:#fde68a;margin:4px 0}
+  .rev{border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:10px}.rev.ok{border-left:5px solid var(--green)}.rev.no{border-left:5px solid var(--red)}
+  .bhs{background:#f0fdf4;border:1px solid #bbf7d0;padding:8px 10px;border-radius:6px;margin-top:6px;font-size:.84rem;color:#166534}
+  @media print{.top,.np{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:10px">
-    <span class="badge">CBT TKA SD/MI</span>
-    <div>
-      <div style="font-weight:800;font-size:.98rem">SIMULASI TES KEMAMPUAN AKADEMIK (TKA) SD/MI</div>
-      <div style="font-size:.74rem;color:#cbd5e1">Standar Kepmendikdasmen No. 56/2026 &amp; Perka BSKAP No. 047/2025 • Garuda NusaOps Digital</div>
-    </div>
-  </div>
-  <div class="timer" id="tBox">⏱️ Sisa Waktu: <span id="tTxt">75:00</span></div>
+<div class="top">
+  <div><b>SIMULASI CBT TKA SD/MI 2026/2027</b> <small style="opacity:.8">• Kepmendikdasmen 56/2026 &amp; Perka BSKAP 047/2025</small></div>
+  <div class="tmr" id="tBox">⏱️ <span id="tTxt">75:00</span></div>
 </div>
 
-<div class="container">
-  <div id="vLogin" class="card">
-    <div class="login-grid">
+<div class="box">
+  <div id="vLog" class="card">
+    <div class="grid2">
       <div>
-        <span style="background:#eff6ff;color:var(--blue);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:99px">UJIAN BERBASIS KOMPUTER</span>
-        <h2 style="color:var(--navy);margin:8px 0">Simulasi TKA SD/MI Kelas 6</h2>
-        <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">Latihan resmi berbasis kisi-kisi Pusmendik mencakup 3 bentuk soal standar: <b>Pilihan Ganda (PG)</b>, <b>PG Kompleks MCMA</b> (lebih dari 1 jawaban benar), dan <b>PGK Kategori</b> (Benar/Salah &amp; Sesuai/Tidak Sesuai).</p>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-size:.85rem">
-          <b style="color:var(--navy)">📋 Ketentuan Penilaian Resmi (Kepmendikdasmen 56/2026):</b>
-          <ul style="padding-left:18px;margin-top:5px;line-height:1.7">
-            <li>Rentang Nilai: <b>0,00 – 100,00</b> (2 angka di belakang koma).</li>
-            <li>Predikat <b>Istimewa</b> untuk nilai <b>≥ 95,00</b>.</li>
-            <li>Durasi waktu resmi tiap mata uji: <b>75 menit</b>.</li>
-          </ul>
-        </div>
+        <h2 style="color:var(--navy);margin-bottom:6px">Simulasi &amp; Evaluasi PR TKA SD/MI</h2>
+        <p style="font-size:.88rem;color:#475569;margin-bottom:12px">Dilengkapi <b>Deteksi Percobaan Ke-1 (Nilai Murni)</b>, acak soal otomatis, laporan WA ke Wali Kelas, serta fitur <b>Import Bank Soal Guru</b> agar soal bisa berganti setiap minggu.</p>
+        <details style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.84rem">
+          <summary style="font-weight:800;color:var(--blue);cursor:pointer">👩‍🏫 Panel Guru: Ganti / Tambah Bank Soal Mingguan</summary>
+          <p style="margin:8px 0;color:#475569">Format tiap baris: <code>MAPEL|TIPE(PG/MCMA/KAT)|SOAL|OPSI_A;OPSI_B;OPSI_C;OPSI_D|KUNCI_INDEX(0=A,1=B,atau 0,2)|PEMBAHASAN</code></p>
+          <textarea id="csvSoal" rows="4" placeholder="Contoh: matematika|PG|Hasil dari 1/2 + 0,25 adalah...|0,50;0,75;1,00;1,25|1|1/2 = 0,50 + 0,25 = 0,75 (B)."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn b-blue" onclick="muatSoalGuru()">📥 Terapkan Soal Guru</button>
+            <button class="btn b-out" onclick="resetSoalBawaan()">🔄 Kembalikan Soal Standar</button>
+          </div>
+          <div id="infoBank" style="margin-top:6px;font-weight:700;color:var(--green)">Status: Menggunakan 10 Soal Standar Pusmendik.</div>
+        </details>
       </div>
-      <div style="background:#f8fafc;padding:18px;border-radius:12px;border:1px solid var(--border)">
-        <h3 style="color:var(--navy);margin-bottom:12px">🧑‍🎓 Data Peserta</h3>
-        <div class="fg"><label>Nama Lengkap Siswa</label><input id="pNama" placeholder="Contoh: Muhammad Reyndra Azka Putra"></div>
-        <div class="fg"><label>NISN / Kelas</label><input id="pNisn" placeholder="Contoh: 3154752916 / Kelas 6A"></div>
+      <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
+        <div class="fg"><label>Nama Lengkap Siswa</label><input id="pNama" placeholder="Ketik Nama Siswa"></div>
+        <div class="fg"><label>Kelas &amp; No. Absen</label><input id="pNisn" placeholder="Contoh: Kelas 6A / Absen 05"></div>
         <div class="fg"><label>Asal Sekolah</label><input id="pSek" value="SD Negeri Karyasari I"></div>
-        <div class="fg"><label>Mata Uji TKA SD/MI</label>
-          <select id="pPaket">
-            <option value="semua">Gabungan Lengkap (10 Soal: Numerasi &amp; Literasi • 75 Menit)</option>
-            <option value="matematika">Hari I: Matematika &amp; Numerasi (5 Soal • 75 Menit)</option>
-            <option value="indonesia">Hari II: Bahasa Indonesia &amp; Literasi (5 Soal • 75 Menit)</option>
+        <div class="fg"><label>Paket Mata Uji</label>
+          <select id="pPkt">
+            <option value="semua">Semua Soal Aktif (Numerasi &amp; Literasi • 75 Menit)</option>
+            <option value="matematika">Matematika &amp; Numerasi (75 Menit)</option>
+            <option value="indonesia">Bahasa Indonesia &amp; Literasi (75 Menit)</option>
           </select>
         </div>
-        <button class="btn btn-blue" style="width:100%" onclick="mulai()">🚀 Mulai Simulasi Sekarang</button>
+        <div class="fg"><label>Mode Pengerjaan</label>
+          <select id="pMode">
+            <option value="pr">Mode PR Evaluasi (Kunci Disembunyikan • Setor Nilai Murni)</option>
+            <option value="latihan">Mode Latihan Mandiri (Tampilkan Pembahasan)</option>
+          </select>
+        </div>
+        <div class="fg"><label>No. WA Wali Kelas (Untuk Laporan Nilai)</label><input id="pWa" placeholder="Contoh: 0812xxxxxxxx"></div>
+        <button class="btn b-blue" style="width:100%" onclick="mulai()">🚀 Mulai Simulasi</button>
       </div>
     </div>
   </div>
 
-  <div id="vExam" class="exam-wrap">
+  <div id="vEx" class="exam">
     <div class="card">
-      <div class="q-head">
-        <div><b style="color:var(--navy);font-size:1.05rem">Soal No. <span id="qNo">1</span></b> <span class="q-tag" id="qLbl"></span></div>
-        <div style="display:flex;gap:4px">
-          <button class="btn-out" style="padding:3px 9px;border-radius:6px;cursor:pointer" onclick="sz(-1)">A-</button>
-          <button class="btn-out" style="padding:3px 9px;border-radius:6px;cursor:pointer" onclick="sz(0)">A</button>
-          <button class="btn-out" style="padding:3px 9px;border-radius:6px;cursor:pointer" onclick="sz(1)">A+</button>
-        </div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px">
+        <b>Soal No. <span id="qNo">1</span> <small id="qLbl" style="color:var(--blue)"></small></b>
+        <div><button class="b-out" style="padding:2px 8px" onclick="sz(-1)">A-</button> <button class="b-out" style="padding:2px 8px" onclick="sz(1)">A+</button></div>
       </div>
       <div id="qBody"></div>
-      <div class="efoot">
-        <button class="btn btn-out" id="bPrev" onclick="go(-1)">⬅️ Sebelumnya</button>
-        <button class="btn btn-gold" onclick="togRagu()">⚠️ Ragu-ragu</button>
-        <button class="btn btn-blue" id="bNext" onclick="go(1)">Selanjutnya ➡️</button>
-        <button class="btn btn-green" id="bEnd" style="display:none" onclick="cekSelesai()">✅ Selesai &amp; Nilai</button>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;flex-wrap:wrap;gap:6px">
+        <button class="btn b-out" id="bPrev" onclick="go(-1)">⬅️ Sebelumnya</button>
+        <button class="btn b-gold" onclick="ragu[idx]=!ragu[idx];nav()">⚠️ Ragu</button>
+        <button class="btn b-blue" id="bNext" onclick="go(1)">Selanjutnya ➡️</button>
+        <button class="btn b-green" id="bEnd" style="display:none" onclick="if(confirm('Kumpulkan jawaban?')){clearInterval(tmr);selesai()}">✅ Selesai</button>
       </div>
     </div>
     <div class="card">
-      <div style="font-size:.84rem;color:var(--muted);margin-bottom:6px">Peserta: <b id="iPes" style="color:var(--navy)">-</b></div>
-      <b style="font-size:.9rem;color:var(--navy)">Daftar Nomor Soal:</b>
-      <div class="ngrid" id="nGrid"></div>
-      <div style="font-size:.78rem;color:var(--muted);line-height:1.7">🟩 Sudah dijawab &nbsp; 🟨 Ragu-ragu &nbsp; ⬜ Belum</div>
-      <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="cekSelesai()">🏁 Kumpulkan Jawaban</button>
+      <div style="font-size:.82rem;margin-bottom:6px">Peserta: <b id="iPes">-</b></div>
+      <div class="ng" id="nGrid"></div>
+      <button class="btn b-green" style="width:100%;margin-top:10px" onclick="if(confirm('Kumpulkan jawaban?')){clearInterval(tmr);selesai()}">🏁 Kumpulkan</button>
     </div>
   </div>
 
-  <div id="vRes" class="res-wrap">
+  <div id="vRes" style="display:none">
     <div class="sban">
-      <div style="font-size:.82rem;letter-spacing:1px;opacity:.9">HASIL SIMULASI TKA SD/MI 2026/2027</div>
-      <h2 id="rNama" style="margin-top:4px">-</h2>
-      <div id="rSek" style="font-size:.88rem;opacity:.9">-</div>
+      <div style="font-size:.8rem;opacity:.9">BUKTI HASIL SIMULASI TKA SD/MI</div>
+      <h2 id="rNama">-</h2>
+      <div id="rSek" style="font-size:.86rem;opacity:.9">-</div>
       <div class="sbig" id="rSkor">0,00</div>
-      <div class="pbadge" id="rPred">Memadai</div>
-      <div class="noprint" style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-gold" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
-        <button class="btn btn-out" onclick="location.reload()">🔄 Ulangi Simulasi</button>
+      <span id="rPred" style="padding:4px 14px;border-radius:99px;font-weight:800;font-size:.88rem">Memadai</span>
+      <div id="rAtt" style="margin-top:8px;font-size:.82rem;font-weight:700;color:#fde68a"></div>
+      <div class="np" style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <a id="btnWa" target="_blank" class="btn b-green">📲 Kirim Nilai ke WA Guru</a>
+        <button class="btn b-gold" onclick="window.print()">🖨️ Cetak / PDF</button>
+        <button class="btn b-out" onclick="location.reload()">🔄 Ulangi</button>
       </div>
     </div>
-
-    <div class="card">
-      <h3 style="color:var(--navy);margin-bottom:14px">📖 Kunci Jawaban &amp; Pembahasan Lengkap</h3>
-      <div id="rList"></div>
-    </div>
+    <div class="card"><h3 style="color:var(--navy);margin-bottom:10px">📊 Analisis Butir Soal</h3><div id="rList"></div></div>
   </div>
 </div>
 
 <script>
-const SOAL=[
-{m:'matematika',l:'Matematika • Bilangan Rasional (PG)',t:'pg',s:'',
-q:'Toko Buku Karya Mandiri memberi diskon 10% untuk semua buku. Harga buku tulis X adalah 1/2 harga buku gambar Y, dan harga buku paket Z adalah 0,75 kali harga buku gambar Y. Jika harga buku gambar Y adalah Rp24.000,00, berapakah harga buku X + Z setelah diskon?',
-o:['Rp18.000,00','Rp24.000,00','Rp27.000,00','Rp30.000,00'],k:2,
-b:'Harga X = 1/2 × 24.000 = Rp12.000. Harga Z = 0,75 × 24.000 = Rp18.000. Total = Rp30.000. Diskon 10% (Rp3.000) → Rp27.000,00 (C).'},
-{m:'matematika',l:'Matematika • Pengukuran Berat (PGK MCMA)',t:'mcma',s:'',
-q:'Paket sembako bakti sosial berisi 3 kg beras, dua bungkus gula pasir masing-masing 5 hg, dan lima bungkus mi instan masing-masing 85 g.<br><b>Pilih semua pernyataan yang benar! (Jawaban benar lebih dari satu)</b>',
-o:['Total berat semua isi paket adalah 4.425 gram.','Berat seluruh mi instan lebih dari 0,5 kilogram.','Satu kemasan gula pasir lebih berat dari seluruh mi instan.'],k:[0,2],
-b:'Beras = 3.000 g, Gula = 2×500 g = 1.000 g, Mi = 5×85 g = 425 g (< 500 g). Total = 4.425 g (Benar). Satu gula (500 g) > semua mi (425 g) (Benar).'},
-{m:'matematika',l:'Matematika • Penyajian Data (PGK Kategori)',t:'kat',
-s:'<b>📊 Grafik Pengunjung Perpustakaan (5 Hari Pertama):</b><div class="chart"><div class="bar-col"><div class="bar" style="height:60px">15</div><small>Sen</small></div><div class="bar-col"><div class="bar" style="height:72px">18</div><small>Sel</small></div><div class="bar-col"><div class="bar" style="height:80px">20</div><small>Rab</small></div><div class="bar-col"><div class="bar" style="height:96px">24</div><small>Kam</small></div><div class="bar-col"><div class="bar" style="height:80px">20</div><small>Jum</small></div></div>',
-q:'Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berdasarkan grafik di atas!',kol:['Benar','Salah'],
-p:['Pengunjung hari Senin hanya 3/4 dari pengunjung hari Rabu.','Total pengunjung Senin hingga Jumat adalah 100 orang.','Selisih banyak pengunjung harian dengan hari sebelumnya tidak lebih dari 5 orang.'],k:[0,1,0],
-b:'Senin (15) = 3/4 × Rabu (20) [Benar]. Total = 15+18+20+24+20 = 97 orang [Salah]. Selisih harian: +3, +2, +4, -4 (semua ≤ 5) [Benar].'},
-{m:'matematika',l:'Matematika • Objek Geometri Dadu (PG)',t:'pg',s:'',
-q:'Jumlah titik pada setiap dua sisi dadu yang berlawanan selalu berjumlah 7. Jika sisi atas dadu menunjukkan 4 titik, berapakah banyak titik pada sisi bawah dadu?',
-o:['2 titik','3 titik','4 titik','5 titik'],k:1,
-b:'Sisi berlawanan berjumlah 7 → sisi bawah = 7 - 4 = 3 titik (B).'},
-{m:'matematika',l:'Matematika • KPK Bilangan (PG)',t:'pg',s:'',
-q:'Lampu merah menyala setiap 6 detik sekali dan lampu kuning menyala setiap 8 detik sekali. Jika pukul 19.00.00 menyala bersama, pukul berapa keduanya menyala bersama lagi?',
-o:['19.00.14','19.00.24','19.00.36','19.00.48'],k:1,
-b:'KPK dari 6 dan 8 adalah 24 detik → 19.00.24 (B).'},
-{m:'indonesia',l:'Bahasa Indonesia • Teks Fiksi (PG)',t:'pg',
-s:'<b>📖 Bacaan: Danau untuk Semua</b><br>Air danau menjadi kotor karena Rino si badak berendam di dalamnya. Binatang lain takut menegur Rino sehingga mereka diam seribu bahasa. Hari si harimau mengusulkan agar meminta bantuan Ucil si kancil. Ucil membujuk Rino dengan sopan untuk menjaga pohon nangka, sehingga binatang lain dapat minum air danau dengan lega.',
-q:'Siapakah tokoh yang mengusulkan untuk meminta bantuan hewan yang cerdik?',
-o:['Bani si kelinci','Ucil si kancil','Rino si badak','Hari si harimau'],k:3,
-b:'Hari si harimau yang mengusulkan meminta bantuan Ucil si kancil (D).'},
-{m:'indonesia',l:'Bahasa Indonesia • Makna Ungkapan (PG)',t:'pg',
-s:'<b>📖 Kutipan Teks:</b> "Mereka takut menegur Rino karena badannya besar dan bercula. Mereka <b>diam seribu bahasa</b>."',
-q:'Apa arti ungkapan "diam seribu bahasa" pada kutipan fabel tersebut?',
-o:['Tidak mampu melakukan sesuatu.','Menahan diri untuk tidak berkomentar.','Tidak mau mendengarkan pendapat orang lain.','Tidak mengetahui masalah yang terjadi.'],k:1,
-b:'"Diam seribu bahasa" berarti tidak berkata sepatah kata pun / menahan diri tidak berkomentar (B).'},
-{m:'indonesia',l:'Bahasa Indonesia • Evaluasi & Apresiasi (PGK Kategori)',t:'kat',
-s:'<b>📖 Konteks Cerita:</b> Ucil menghargai kepercayaan teman-temannya dan menyelesaikan masalah danau dengan penuh tanggung jawab tanpa pertengkaran.',
-q:'Tentukan <b>Sesuai</b> atau <b>Tidak Sesuai</b> untuk perilaku sehari-hari yang mencerminkan sikap Ucil!',kol:['Sesuai','Tidak Sesuai'],
-p:['Tita menyembunyikan buku milik temannya agar tidak bisa belajar.','Jani menghargai kepercayaan yang diberikan teman-teman sekelasnya.','Nina bertanggung jawab menjalankan tugas piket yang dipercayakan kepadanya.'],k:[1,0,0],
-b:'Menyembunyikan buku teman tidak sesuai (Tidak Sesuai). Menghargai kepercayaan & bertanggung jawab sesuai teladan Ucil (Sesuai, Sesuai).'},
-{m:'indonesia',l:'Bahasa Indonesia • Teks Informasi (PGK MCMA)',t:'mcma',
-s:'<b>📖 Bacaan: Hewan Pemakan Daun</b><br>Dari kelompok herbivora, ada hewan yang hanya makan daun saja yang disebut <b>folivora</b>. Contoh hewan folivora di alam misalnya panda yang makan daun bambu dan koala yang makan daun eukaliptus. Sedangkan sapi memakan tumbuhan secara umum.',
-q:'Apa saja contoh hewan folivora berdasarkan teks tersebut?<br><b>Pilih semua jawaban yang benar! (Jawaban benar lebih dari satu)</b>',
-o:['Sapi.','Koala.','Panda.'],k:[1,2],
-b:'Contoh hewan folivora pada teks adalah Koala dan Panda (Pernyataan 2 dan 3).'},
-{m:'indonesia',l:'Bahasa Indonesia • Gagasan Utama (PG)',t:'pg',
-s:'<b>📖 Kutipan Paragraf:</b> "Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus. Mereka punya usus panjang agar makanan diproses lebih lama dan memiliki bakteri baik di perut untuk membantu mencerna daun."',
-q:'Apa gagasan utama paragraf tersebut?',
-o:['Jenis daun muda untuk makanan folivora.','Pembagian kelompok hewan berdasarkan makanan.','Cara khusus tubuh hewan folivora mencerna daun.','Pentingnya pelestarian hutan bagi koala.'],k:2,
-b:'Gagasan utama terletak pada kalimat pertama: cara khusus tubuh hewan folivora mencerna daun (C).'}
-];
+const DEFAULT_SOAL=[
+{id:'M1',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Harga buku X adalah 1/2 harga Y, dan buku Z adalah 0,75 kali harga Y. Jika harga Y = Rp24.000,00, berapakah harga X + Z setelah diskon 10%?',o:['Rp18.000,00','Rp24.000,00','Rp27.000,00','Rp30.000,00'],k:2,b:'X=12.000, Z=18.000, Total=30.000. Diskon 10% (3.000) → Rp27.000,00 (C).'},
+{id:'M2',m:'matematika',l:'Matematika • PGK MCMA',t:'mcma',s:'',q:'Paket berisi 3 kg beras, 2 bungkus gula @5 hg, dan 5 bungkus mi @85 g. <b>Pilih semua pernyataan benar!</b>',o:['Total berat paket 4.425 gram.','Berat semua mi lebih dari 0,5 kg.','Satu gula lebih berat dari semua mi.'],k:[0,2],b:'Beras 3000g + Gula 1000g + Mi 425g = 4.425g. Satu gula (500g) > semua mi (425g).'},
 
-let aktif=[],jwb=[],ragu=[],idx=0,fs=16,detik=75*60,tmr=null;
+{id:'M3',m:'matematika',l:'Matematika • PGK Kategori',t:'kat',s:'Data pengunjung perpus: Senin 15, Selasa 18, Rabu 20, Kamis 24, Jumat 20.',q:'Tentukan <b>Benar</b> atau <b>Salah</b>!',kol:['Benar','Salah'],p:['Pengunjung Senin 3/4 dari hari Rabu.','Total pengunjung Senin-Jumat 100 orang.','Selisih harian tidak lebih dari 5 orang.'],k:[0,1,0],b:'Senin 15 = 3/4×20 (Benar); Total = 97 (Salah); Selisih maks 4 ≤ 5 (Benar).'},
+{id:'M4',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Jumlah titik dua sisi berlawanan pada dadu adalah 7. Jika sisi atas 4 titik, sisi bawah adalah ....',o:['2 titik','3 titik','4 titik','5 titik'],k:1,b:'7 - 4 = 3 titik (B).'},
+{id:'M5',m:'matematika',l:'Matematika • PG',t:'pg',s:'',q:'Lampu merah menyala tiap 6 detik, kuning tiap 8 detik. Jika menyala bersama pukul 19.00.00, menyala bersama lagi pukul ....',o:['19.00.14','19.00.24','19.00.36','19.00.48'],k:1,b:'KPK 6 dan 8 = 24 detik → 19.00.24 (B).'},
+{id:'B1',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'<b>Bacaan:</b> Air danau kotor karena Rino si badak berendam. Binatang lain diam seribu bahasa. Hari si harimau mengusulkan meminta bantuan Ucil si kancil.',q:'Siapa yang mengusulkan meminta bantuan hewan cerdik?',o:['Bani','Ucil','Rino','Hari'],k:3,b:'Hari si harimau (D).'},
+{id:'B2',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'"Mereka takut menegur Rino sehingga mereka <b>diam seribu bahasa</b>."',q:'Arti ungkapan "diam seribu bahasa" adalah ....',o:['Tidak mampu berbuat','Menahan diri tidak berkomentar','Tidak mau mendengar','Tidak tahu masalah'],k:1,b:'Menahan diri tidak berkomentar (B).'},
+{id:'B3',m:'indonesia',l:'B. Indonesia • PGK Kategori',t:'kat',s:'Ucil menghargai kepercayaan teman-temannya dan bertanggung jawab.',q:'Tentukan <b>Sesuai</b> atau **Tidak Sesuai** dengan sikap Ucil!',kol:['Sesuai','Tidak Sesuai'],p:['Menyembunyikan buku teman agar tidak belajar.','Menghargai kepercayaan teman sekelas.','Bertanggung jawab menjalankan tugas piket.'],k:[1,0,0],b:'Tidak Sesuai, Sesuai, Sesuai.'},
+{id:'B4',m:'indonesia',l:'B. Indonesia • PGK MCMA',t:'mcma',s:'Hewan pemakan daun disebut <i>folivora</i>, contohnya panda dan koala. Sapi memakan tumbuhan umum.',q:'Contoh hewan folivora pada teks adalah .... (Jawaban > 1)',o:['Sapi','Koala','Panda'],k:[1,2],b:'Koala dan Panda.'},
+{id:'B5',m:'indonesia',l:'B. Indonesia • PG',t:'pg',s:'"Agar bisa mencerna daun, tubuh hewan folivora punya cara khusus seperti usus panjang dan bakteri baik."',q:'Gagasan utama paragraf tersebut adalah ....',o:['Jenis daun muda','Kelompok hewan','Cara khusus tubuh folivora mencerna daun','Pelestarian hutan'],k:2,b:'Cara khusus tubuh folivora mencerna daun (C).'}
+];
+let BANK=JSON.parse(localStorage.getItem('gno_bank_tka'))||[...DEFAULT_SOAL];
+if(localStorage.getItem('gno_bank_tka'))document.getElementById('infoBank').textContent='Status: Menggunakan '+BANK.length+' Soal Kustom Guru.';
+
+function muatSoalGuru(){
+  const raw=document.getElementById('csvSoal').value.trim();
+  if(!raw){alert('Tempelkan baris soal terlebih dahulu.');return;}
+  const baru=[];
+  raw.split('\n').forEach((ln,ix)=>{
+    const p=ln.split('|');
+    if(p.length>=5){
+      const tp=p[1].trim().toLowerCase()==='mcma'?'mcma':'pg';
+      const op=p[3].split(';').map(x=>x.trim());
+      const kn=tp==='mcma'?p[4].split(',').map(n=>parseInt(n.trim())):parseInt(p[4].trim());
+      baru.push({id:'G'+(ix+1),m:p[0].trim().toLowerCase(),l:p[0].trim()+' • Soal Guru',t:tp,s:'',q:p[2].trim(),o:op,k:kn,b:p[5]||'Sesuai kunci jawaban guru.'});
+    }
+  });
+  if(!baru.length){alert('Format baris belum sesuai contoh.');return;}
+  BANK=baru;localStorage.setItem('gno_bank_tka',JSON.stringify(BANK));
+  document.getElementById('infoBank').textContent='✅ Berhasil memuat '+BANK.length+' Soal Baru dari Guru!';
+}
+function resetSoalBawaan(){localStorage.removeItem('gno_bank_tka');BANK=[...DEFAULT_SOAL];document.getElementById('infoBank').textContent='Status: Kembali ke 10 Soal Standar.';}
+
+let aktif=[],jwb=[],ragu=[],idx=0,fs=16,detik=75*60,tmr=null,att=1,t0=0;
 function mulai(){
-  const n=document.getElementById('pNama').value.trim();
-  if(!n){alert('Isi Nama Lengkap Siswa dulu.');return;}
-  const nisn=document.getElementById('pNisn').value.trim();
-  const sek=document.getElementById('pSek').value.trim();
-  const pkt=document.getElementById('pPaket').value;
-  aktif=pkt==='semua'?[...SOAL]:SOAL.filter(x=>x.m===pkt);
-  jwb=new Array(aktif.length).fill(null);
-  ragu=new Array(aktif.length).fill(false);
-  document.getElementById('iPes').textContent=n+(nisn?' ('+nisn+')':'');
+  const n=document.getElementById('pNama').value.trim();if(!n){alert('Isi Nama Siswa.');return;}
+  const pkt=document.getElementById('pPkt').value;
+  const key='att_'+n.toLowerCase().replace(/\s+/g,'')+'_'+pkt;
+  att=(parseInt(localStorage.getItem(key))||0)+1;localStorage.setItem(key,att);t0=Date.now();
+  const src=pkt==='semua'?BANK:BANK.filter(x=>x.m.includes(pkt));
+  aktif=[...src].sort(()=>Math.random()-0.5);
+  jwb=new Array(aktif.length).fill(null);ragu=new Array(aktif.length).fill(false);
+  document.getElementById('iPes').textContent=n+' (Ke-'+att+')';
   document.getElementById('rNama').textContent=n;
-  document.getElementById('rSek').textContent=sek+' • NISN/Kelas: '+(nisn||'-');
-  document.getElementById('vLogin').style.display='none';
-  document.getElementById('vExam').style.display='grid';
-  document.getElementById('tBox').style.display='block';
+  document.getElementById('rSek').textContent=document.getElementById('pSek').value+' • '+document.getElementById('pNisn').value;
+  document.getElementById('vLog').style.display='none';document.getElementById('vEx').style.display='grid';document.getElementById('tBox').style.display='block';
   tampil(0);
-  tmr=setInterval(()=>{detik--;if(detik<=0){clearInterval(tmr);selesai();return;}
-    document.getElementById('tTxt').textContent=String(Math.floor(detik/60)).padStart(2,'0')+':'+String(detik%60).padStart(2,'0');
-  },1000);
+  tmr=setInterval(()=>{detik--;if(detik<=0){clearInterval(tmr);selesai();}document.getElementById('tTxt').textContent=String(Math.floor(detik/60)).padStart(2,'0')+':'+String(detik%60).padStart(2,'0');},1000);
 }
 function nav(){
   const g=document.getElementById('nGrid');g.innerHTML='';
   aktif.forEach((_,i)=>{
     const b=document.createElement('button');
-    b.className='nnum'+(i===idx?' active':'')+(ragu[i]?' ragu':(cekJwb(i)?' ans':''));
-    b.textContent=i+1;b.onclick=()=>tampil(i);g.appendChild(b);
+    const ok=jwb[i]!==null&&(!Array.isArray(jwb[i])||(jwb[i].length>0&&jwb[i].every(v=>v!==null)));
+    b.className='nn'+(i===idx?' act':'')+(ragu[i]?' rag':(ok?' ans':''));b.textContent=i+1;b.onclick=()=>tampil(i);g.appendChild(b);
   });
 }
-function cekJwb(i){const j=jwb[i];if(j===null)return false;if(Array.isArray(j))return j.length>0&&j.every(v=>v!==null);return true;}
 function tampil(i){
-  idx=i;const s=aktif[i];
-  document.getElementById('qNo').textContent=i+1;
-  document.getElementById('qLbl').textContent=s.l;
-  let h=(s.s?'<div class="stim">'+s.s+'</div>':'')+'<div class="q-text">'+s.q+'</div>';
-  if(s.t==='pg'){
-    ['A','B','C','D'].forEach((hr,oi)=>{
-      h+='<label class="opt"><input type="radio" name="o'+i+'" '+(jwb[i]===oi?'checked':'')+' onchange="jPG('+i+','+oi+')"><div><b>'+hr+'.</b> '+s.o[oi]+'</div></label>';
-    });
-  }else if(s.t==='mcma'){
-    const a=Array.isArray(jwb[i])?jwb[i]:[];
-    s.o.forEach((op,oi)=>{
-      h+='<label class="opt"><input type="checkbox" '+(a.includes(oi)?'checked':'')+' onchange="jMC('+i+','+oi+',this.checked)"><div>'+op+'</div></label>';
-    });
-  }else{
-    if(!Array.isArray(jwb[i]))jwb[i]=new Array(s.p.length).fill(null);
-    h+='<table class="ktbl"><tr><th>Pernyataan</th><th class="c">'+s.kol[0]+'</th><th class="c">'+s.kol[1]+'</th></tr>';
-    s.p.forEach((pr,pi)=>{
-      h+='<tr><td>'+pr+'</td><td class="c"><input type="radio" name="k'+i+'_'+pi+'" '+(jwb[i][pi]===0?'checked':'')+' onchange="jKt('+i+','+pi+',0)"></td><td class="c"><input type="radio" name="k'+i+'_'+pi+'" '+(jwb[i][pi]===1?'checked':'')+' onchange="jKt('+i+','+pi+',1)"></td></tr>';
-    });
-    h+='</table>';
-  }
+  idx=i;const s=aktif[i];document.getElementById('qNo').textContent=i+1;document.getElementById('qLbl').textContent=s.l;
+  let h=(s.s?'<div class="stim">'+s.s+'</div>':'')+'<div style="font-weight:600;margin-bottom:12px">'+s.q+'</div>';
+  if(s.t==='pg'){s.o.forEach((op,oi)=>{h+='<label class="opt"><input type="radio" name="o'+i+'" '+(jwb[i]===oi?'checked':'')+' onchange="jwb['+i+']='+oi+';nav()"><div><b>'+['A','B','C','D'][oi]+'.</b> '+op+'</div></label>';});}
+  else if(s.t==='mcma'){const a=Array.isArray(jwb[i])?jwb[i]:[];s.o.forEach((op,oi)=>{h+='<label class="opt"><input type="checkbox" '+(a.includes(oi)?'checked':'')+' onchange="tglMC('+i+','+oi+',this.checked)"><div>'+op+'</div></label>';});}
+  else{if(!Array.isArray(jwb[i]))jwb[i]=new Array(s.p.length).fill(null);h+='<table><tr><th>Pernyataan</th><th class="c">'+s.kol[0]+'</th><th class="c">'+s.kol[1]+'</th></tr>';s.p.forEach((pr,pi)=>{h+='<tr><td>'+pr+'</td><td class="c"><input type="radio" name="k'+i+'_'+pi+'" '+(jwb[i][pi]===0?'checked':'')+' onchange="jwb['+i+']['+pi+']=0;nav()"></td><td class="c"><input type="radio" name="k'+i+'_'+pi+'" '+(jwb[i][pi]===1?'checked':'')+' onchange="jwb['+i+']['+pi+']=1;nav()"></td></tr>';});h+='</table>';}
   document.getElementById('qBody').innerHTML=h;
   document.getElementById('bPrev').style.visibility=i===0?'hidden':'visible';
   document.getElementById('bNext').style.display=i===aktif.length-1?'none':'inline-flex';
-  document.getElementById('bEnd').style.display=i===aktif.length-1?'inline-flex':'none';
-  nav();
+  document.getElementById('bEnd').style.display=i===aktif.length-1?'inline-flex':'none';nav();
 }
-function jPG(i,v){jwb[i]=v;nav();}
-function jMC(i,v,c){let a=Array.isArray(jwb[i])?[...jwb[i]]:[];if(c&&!a.includes(v))a.push(v);if(!c)a=a.filter(x=>x!==v);a.sort();jwb[i]=a;nav();}
-function jKt(i,r,v){jwb[i][r]=v;nav();}
-function togRagu(){ragu[idx]=!ragu[idx];nav();}
+function tglMC(i,v,c){let a=Array.isArray(jwb[i])?[...jwb[i]]:[];if(c&&!a.includes(v))a.push(v);if(!c)a=a.filter(x=>x!==v);a.sort();jwb[i]=a;nav();}
 function go(d){if(idx+d>=0&&idx+d<aktif.length)tampil(idx+d);}
-function sz(d){fs=d===0?16:Math.min(22,Math.max(13,fs+d*2));document.getElementById('qBody').style.fontSize=fs+'px';}
-function cekSelesai(){if(confirm('Yakin akhiri simulasi dan lihat skor TKA?')){clearInterval(tmr);selesai();}}
+function sz(d){fs=Math.min(22,Math.max(13,fs+d*2));document.getElementById('qBody').style.fontSize=fs+'px';}
 function selesai(){
-  let ok=0;const rl=document.getElementById('rList');rl.innerHTML='';
+  let ok=0,salah=[];const md=document.getElementById('pMode').value,rl=document.getElementById('rList');rl.innerHTML='';
   aktif.forEach((s,i)=>{
-    const j=jwb[i];
-    const b=s.t==='pg'?(j===s.k):(Array.isArray(j)&&j.length===s.k.length&&j.every((v,x)=>v===s.k[x]));
-    if(b)ok++;
-    rl.innerHTML+='<div class="rev '+(b?'ok':'no')+'"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>Soal '+(i+1)+' ('+s.l+')</b><b style="color:'+(b?'var(--green)':'var(--red)')+'">'+(b?'✅ BENAR':'❌ KURANG TEPAT')+'</b></div><div style="font-size:.9rem">'+s.q+'</div><div class="bahas"><b>Pembahasan:</b> '+s.b+'</div></div>';
+    const j=jwb[i],b=s.t==='pg'?(j===s.k):(Array.isArray(j)&&j.length===s.k.length&&j.every((v,x)=>v===s.k[x]));
+    if(b)ok++;else salah.push(s.id);
+    const bh=md==='latihan'?'<div class="bhs"><b>Pembahasan:</b> '+s.b+'</div>':'<div style="font-size:.8rem;color:#64748b;margin-top:5px">🔒 Mode PR Evaluasi: Pembahasan dikunci hingga siswa menyetor nilai murni ke guru.</div>';
+    rl.innerHTML+='<div class="rev '+(b?'ok':'no')+'"><b>Soal '+(i+1)+' ['+s.id+'] — '+(b?'✅ BENAR':'❌ SALAH')+'</b><div>'+s.q+'</div>'+bh+'</div>';
   });
-  const n=(ok/aktif.length)*100;
-  let pr='Kurang',wr='#ef4444';
-  if(n>=95){pr='🏆 ISTIMEWA (≥ 95,00)';wr='#10b981';}
-  else if(n>=75){pr='✅ BAIK';wr='#0284c7';}
-  else if(n>=60){pr='📘 MEMADAI';wr='#f59e0b';}
-  document.getElementById('rSkor').textContent=n.toFixed(2).replace('.',',');
-  const pb=document.getElementById('rPred');pb.textContent=pr;pb.style.background=wr;
-  document.getElementById('vExam').style.display='none';
-  document.getElementById('tBox').style.display='none';
-  document.getElementById('vRes').style.display='block';
-  window.scrollTo(0,0);
+  const n=(ok/aktif.length)*100,sk=n.toFixed(2).replace('.',',');
+  const pr=n>=95?'🏆 ISTIMEWA':(n>=75?'✅ BAIK':(n>=60?'📘 MEMADAI':'⚠️ KURANG'));
+  const mn=Math.max(1,Math.round((Date.now()-t0)/60000));
+  const stAtt=att===1?'✅ PERCOBAAN KE-1 (NILAI MURNI)':'⚠️ PERCOBAAN KE-'+att+' (ULANG)';
+  document.getElementById('rSkor').textContent=sk;document.getElementById('rPred').textContent=pr;
+  document.getElementById('rPred').style.background=n>=75?'#10b981':'#f59e0b';
+  document.getElementById('rAtt').textContent=stAtt+' • Durasi: ±'+mn+' Menit';
+  const wa=document.getElementById('pWa').value.replace(/\D/g,'');
+  const num=wa.startsWith('0')?'62'+wa.slice(1):wa;
+  const txt=`*HASIL PR SIMULASI TKA SD*\nNama: ${document.getElementById('rNama').textContent}\nKelas/Sekolah: ${document.getElementById('rSek').textContent}\nStatus: *${stAtt}*\nDurasi: ±${mn} Menit\nNilai: *${sk}* (${pr})\nBenar: ${ok}/${aktif.length}\nEvaluasi Nomor: ${salah.length?salah.join(', '):'Tuntas Semua'}`;
+  document.getElementById('btnWa').href='https://wa.'+'me/'+(num||'')+'?text='+encodeURIComponent(txt);
+document.getElementById('vEx').style.display='none';document.getElementById('tBox').style.display='none';document.getElementById('vRes').style.display='block';
 }
 </script>
 </body>
