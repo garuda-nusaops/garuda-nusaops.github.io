@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Pemetaan 9 Box Matrix Manajemen Talenta ASN &amp; Guru | Garuda NusaOps Digital</title>
+<style>
+  :root{--navy:#0b2545;--blue:#1d4ed8;--gold:#f59e0b;--green:#10b981;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.5}
+  .top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .badge{background:var(--gold);color:var(--navy);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:6px}
+  .wrap{max-width:1080px;margin:20px auto;padding:0 16px}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+  @media(max-width:850px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:16px}
+  h2{font-size:1.08rem;color:var(--navy);margin-bottom:10px}
+  .fg{margin-bottom:12px}
+  .fg label{display:block;font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .fg input,.fg select{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:.88rem;border:none;cursor:pointer}
+  .b-blue{background:var(--blue);color:#fff}.b-green{background:var(--green);color:#fff}.b-gold{background:var(--gold);color:var(--navy)}
+  .matrix-wrap{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;margin-top:8px}
+  .y-label{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:800;font-size:.8rem;color:var(--navy)}
+  .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .box{border:2px solid #cbd5e1;border-radius:10px;padding:10px 8px;text-align:center;background:#f8fafc;transition:all .25s;min-height:86px;display:flex;flex-direction:column;justify-content:center}
+  .box b{font-size:.8rem;display:block;margin-bottom:2px}
+  .box span{font-size:.73rem;color:#475569;line-height:1.25}
+  .box.active{transform:scale(1.04);border-width:3px;box-shadow:0 6px 18px rgba(11,37,69,.2)}
+  .b-low{background:#fef2f2;border-color:#fca5a5}.b-mid{background:#fefce8;border-color:#fde047}.b-high{background:#ecfdf5;border-color:#6ee7b7}.b-top{background:#eff6ff;border-color:#60a5fa}
+  .box.active.b-top{background:#1d4ed8;color:#fff;border-color:var(--gold)}.box.active.b-top span{color:#e0f2fe}
+  .box.active.b-high{background:#047857;color:#fff;border-color:var(--gold)}.box.active.b-high span{color:#d1fae5}
+  .box.active.b-mid{background:#d97706;color:#fff;border-color:var(--navy)}.box.active.b-mid span{color:#fef3c7}
+  .box.active.b-low{background:#dc2626;color:#fff;border-color:var(--navy)}.box.active.b-low span{color:#fee2e2}
+  .x-label{text-align:center;font-weight:800;font-size:.8rem;color:var(--navy);margin-top:6px;padding-left:42px}
+  .res-card{background:#f8fafc;border-left:5px solid var(--blue);border-radius:10px;padding:14px;margin-top:14px}
+  @media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #94a3b8}}
+</style>
+</head>
+<body>
+<div class="top no-print">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="badge">MANAJEMEN TALENTA ASN</span>
+    <div>
+      <div style="font-weight:800;font-size:1rem">SIMULASI PEMETAAN 9 BOX MATRIX ASN, GURU &amp; TENDIK</div>
+      <div style="font-size:.75rem;color:#cbd5e1">Referensi Pemetaan Potensi &amp; Kinerja (MyASN BKN / Ruang GTK) • Garuda NusaOps Digital</div>
+    </div>
+  </div>
+  <button class="btn b-gold" onclick="window.print()">🖨️ Cetak Laporan Pemetaan</button>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+    <div class="card no-print">
+      <h2>📋 1. Data &amp; Indikator Penilaian Pegawai</h2>
+      <div class="fg"><label>Nama Lengkap &amp; Gelar</label><input id="pNama" value="Contoh: Ahmad Fauzi, S.Pd." oninput="hitung9Box()"></div>
+      <div class="fg"><label>Status / Jabatan</label>
+        <select id="pJab" onchange="hitung9Box()">
+          <option>Guru Ahli Pertama / Muda (PNS / PPPK)</option>
+          <option>Kepala Sekolah</option>
+          <option>Tenaga Kependidikan / Operator Sekolah</option>
+        </select>
+      </div>
+      <div class="fg"><label>Unit Kerja / Sekolah</label><input id="pSek" value="SD Negeri Mitra Digital" oninput="hitung9Box()"></div>
+      <div class="fg"><label>Sumbu Y — Predikat Kinerja Tahunan (SKP Ruang GTK / e-Kinerja)</label>
+        <select id="sKinerja" onchange="hitung9Box()">
+          <option value="3">Diatas Ekspektasi (Predikat: Sangat Baik)</option>
+          <option value="2" selected>Sesuai Ekspektasi (Predikat: Baik)</option>
+          <option value="1">Dibawah Ekspektasi (Butuh Perbaikan / Kurang)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Sumbu X — Kategori Potensi &amp; Kompetensi (Uji Kompetensi / Rekam Jejak)</label>
+        <select id="sPotensi" onchange="hitung9Box()">
+          <option value="3" selected>Tinggi (Inovatif, Adaptif TIK &amp; Kepemimpinan Kuat)</option>
+          <option value="2">Menengah (Kompetensi Teknis &amp; Manajerial Terpenuhi)</option>
+          <option value="1">Rendah (Perlu Penguatan Kompetensi Dasar)</option>
+        </select>
+      </div>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px;font-size:.8rem;color:#1e3a8a">
+        <b>ℹ️ Catatan Simulasi:</b> Alat ini merupakan simulasi edukatif mandiri untuk membantu Guru &amp; Tendik merencanakan pengembangan kompetensi individu (IDP) dan refleksi SKP akhir tahun.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📊 2. Peta 9 Box Matrix &amp; Rekomendasi Karier</h2>
+      <div id="identitasCetak" style="font-size:.85rem;color:#334155;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #cbd5e1"></div>
+      <div class="matrix-wrap">
+        <div class="y-label">KINERJA (SKP) ➔</div>
+        <div class="matrix">
+          <div class="box b-mid" id="box4"><b>Kotak 4</b><span>Kinerja Tinggi, Potensi Rendah</span></div>
+          <div class="box b-high" id="box7"><b>Kotak 7</b><span>Kinerja Tinggi, Potensi Menengah</span></div>
+          <div class="box b-top" id="box9"><b>Kotak 9 ⭐</b><span>Kinerja Tinggi, Potensi Tinggi (Top Talent)</span></div>
+
+          <div class="box b-low" id="box2"><b>Kotak 2</b><span>Kinerja Sesuai, Potensi Rendah</span></div>
+          <div class="box b-mid" id="box5"><b>Kotak 5</b><span>Kinerja Sesuai, Potensi Menengah</span></div>
+          <div class="box b-high" id="box8"><b>Kotak 8</b><span>Kinerja Sesuai, Potensi Tinggi</span></div>
+
+          <div class="box b-low" id="box1"><b>Kotak 1</b><span>Kinerja Rendah, Potensi Rendah</span></div>
+          <div class="box b-low" id="box3"><b>Kotak 3</b><span>Kinerja Rendah, Potensi Menengah</span></div>
+          <div class="box b-mid" id="box6"><b>Kotak 6</b><span>Kinerja Rendah, Potensi Tinggi</span></div>
+        </div>
+      </div>
+      <div class="x-label">POTENSI &amp; KOMPETENSI ➔</div>
+
+      <div class="res-card" id="hasilBox"></div>
+      <button class="btn b-blue no-print" style="margin-top:10px;width:100%" onclick="salinRefleksi()">📋 Salin Narasi Rekomendasi untuk Refleksi SKP Ruang GTK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA_BOX={
+  '3-3':{no:9,nama:'Kotak 9 — Top Talent (Kinerja Diatas Ekspektasi & Potensi Tinggi)',aksi:'Siap diproyeksikan ke dalam Kelompok Rencana Suksesi (Talent Pool), penugasan strategis, kandidat Kepala Sekolah/Pengawas, atau mentor inovasi pembelajaran tingkat kabupaten/provinsi.',refleksi:'Mempertahankan kinerja unggul melalui berbagi praktik baik inovasi pembelajaran digital, membimbing rekan sejawat dalam komunitas belajar (Kombel), serta mengikuti pelatihan kepemimpinan pendidikan.'},
+  '3-2':{no:7,nama:'Kotak 7 — High Performer (Kinerja Diatas Ekspektasi & Potensi Menengah)',aksi:'Dipertahankan pada posisi strategis dengan perluasan cakupan tugas, peningkatan kompetensi manajerial/kepemimpinan melalui diklat berjenjang, dan pengayaan portofolio karya inovatif.',refleksi:'Meningkatkan kompetensi manajerial dan pemanfaatan teknologi pembelajaran melalui pelatihan terstruktur serta mendokumentasikan praktik baik hasil kerja nyata di kelas/sekolah.'},
+  '3-1':{no:4,nama:'Kotak 4 — Solid Contributor (Kinerja Diatas Ekspektasi & Potensi Rendah)',aksi:'Dioptimalkan pada peran spesialis/teknis sesuai keunggulan saat ini sambil diberikan pelatihan peningkatan kompetensi dasar dan literasi digital secara bertahap.',refleksi:'Mengikuti bimbingan teknis peningkatan kompetensi profesional dan literasi digital untuk menyelaraskan potensi diri dengan capaian kinerja yang sudah baik.'},
+  '2-3':{no:8,nama:'Kotak 8 — High Potential (Kinerja Sesuai Ekspektasi & Potensi Tinggi)',aksi:'Diberikan tantangan proyek inovasi baru, rotasi/pengayaan peran kerja, dan pendampingan target kinerja agar potensi besarnya terkonversi menjadi capaian kinerja diatas ekspektasi.',refleksi:'Mengoptimalkan potensi inovasi dan kompetensi digital yang dimiliki ke dalam target kinerja harian yang terukur serta berdampak langsung pada peningkatan kualitas layanan siswa.'},
+  '2-2':{no:5,nama:'Kotak 5 — Core Player (Kinerja Sesuai Ekspektasi & Potensi Menengah)',aksi:'Kelompok tulang punggung organisasi; diberikan pengembangan kompetensi berkelanjutan (workshop, webinar, sertifikasi teknis) untuk mendorong lompatan ke Kotak 7 atau Kotak 8.',refleksi:'Mengikuti pengembangan kompetensi melalui pelatihan mandiri Ruang GTK, diskusi komunitas belajar sekolah, dan penerapan metode kerja baru yang lebih efektif.'},
+  '2-1':{no:2,nama:'Kotak 2 — Effective Performer (Kinerja Sesuai Ekspektasi & Potensi Rendah)',aksi:'Diberikan pembinaan teknis terfokus (coaching & mentoring) pada aspek kompetensi jabatan yang masih perlu ditingkatkan.',refleksi:'Mengikuti pendampingan intensif bersama pimpinan/rekan sejawat untuk memperkuat kompetensi teknis utama sesuai standar jabatan.'},
+  '1-3':{no:6,nama:'Kotak 6 — Inconsistent / Emerging Talent (Kinerja Dibawah Ekspektasi & Potensi Tinggi)',aksi:'Dilakukan dialog kinerja untuk mengidentifikasi hambatan kerja/motivasi, penyesuaian penugasan agar sesuai minat kompetensi, serta pemantauan target berkala.',refleksi:'Melakukan evaluasi hambatan pelaksanaan tugas bersama atasan langsung dan menyusun rencana aksi perbaikan target kinerja secara bertahap.'},
+  '1-2':{no:3,nama:'Kotak 3 — Underperformer (Kinerja Dibawah Ekspektasi & Potensi Menengah)',aksi:'Diberikan bimbingan kinerja intensif, penetapan target jangka pendek yang terukur, dan evaluasi berkala setiap triwulan.',refleksi:'Melaksanakan rencana tindak lanjut perbaikan kinerja sesuai umpan balik pimpinan serta meningkatkan kedisiplinan pemenuhan bukti kerja.'},
+  '1-1':{no:1,nama:'Kotak 1 — Butuh Pembinaan Khusus (Kinerja Dibawah Ekspektasi & Potensi Rendah)',aksi:'Diberikan pembinaan khusus, pelatihan kompetensi dasar, dan evaluasi kinerja ketat sesuai ketentuan pembinaan kepegawaian.',refleksi:'Mengikuti program pembinaan dasar dan pendampingan terstruktur untuk memenuhi standar minimal kinerja dan kompetensi jabatan.'}
+};
+
+let teksSalin='';
+function hitung9Box(){
+  const nama=document.getElementById('pNama').value;
+  const jab=document.getElementById('pJab').value;
+  const sek=document.getElementById('pSek').value;
+  const y=document.getElementById('sKinerja').value;
+  const x=document.getElementById('sPotensi').value;
+  const d=DATA_BOX[y+'-'+x];
+
+  for(let i=1;i<=9;i++){
+    const el=document.getElementById('box'+i);
+    if(el) el.classList.remove('active');
+  }
+  const aktif=document.getElementById('box'+d.no);
+  if(aktif) aktif.classList.add('active');
+
+  document.getElementById('identitasCetak').innerHTML=`<b>Pegawai:</b> ${nama} &bull; <b>Jabatan:</b> ${jab} &bull; <b>Unit Kerja:</b> ${sek}`;
+  document.getElementById('hasilBox').innerHTML=`
+    <div style="font-weight:800;color:#0b2545;font-size:.96rem;margin-bottom:6px">📍 Posisi Anda: ${d.nama}</div>
+    <p style="font-size:.85rem;margin-bottom:8px"><b>🎯 Arah Pengembangan Talenta:</b> ${d.aksi}</p>
+    <p style="font-size:.85rem;background:#fff;padding:10px;border-radius:8px;border:1px solid #cbd5e1"><b>✍️ Draf Refleksi SKP / Rencana Pengembangan Kompetensi:</b><br/>"${d.refleksi}"</p>`;
+  teksSalin=`Posisi Pemetaan 9 Box: ${d.nama}\nRencana Pengembangan & Refleksi Kompetensi:\n${d.refleksi}`;
+}
+
+function salinRefleksi(){
+  navigator.clipboard.writeText(teksSalin).then(()=>alert('✅ Draf narasi refleksi berhasil disalin! Siap ditempel ke form Refleksi SKP Ruang GTK.'));
+}
+hitung9Box();
+</script>
+</body>
+</html>
