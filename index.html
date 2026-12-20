@@ -69,7 +69,51 @@
         .bank-card { background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.82rem; }
         .wa-float { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: white; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; text-decoration: none; box-shadow: 0 8px 20px rgba(22,163,74,0.35); z-index: 99; }
         footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 0.84rem; line-height: 1.6; }
-    </style>
+    
+   .hero-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 8px;
+    max-width: 530px;
+    margin-top: 12px;
+  }
+  @media (max-width: 560px) { .hero-tools { grid-template-columns: 1fr; } }
+  .pill-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.81rem !important;
+    text-decoration: none !important;
+    color: #e2e8f0 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.2s ease;
+  }
+
+    .pill-btn:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: #f59e0b !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+  .pill-btn .ico-badge {
+    background: transparent !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 0.95rem !important;
+    margin-left: 6px;
+  }
+  .pill-btn.gold-accent {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border: 1px solid rgba(245, 158, 11, 0.55) !important;
+    color: #fde68a !important;
+  }
+
+</style>
+
 </head>
 <body>
 
@@ -100,23 +144,25 @@
             <div class="pill">EKOSISTEM DIGITALISASI TATA KELOLA SEKOLAH &amp; PERANGKAT GURU</div>
             <h1>Transformasi Administrasi Sekolah &amp; Perangkat Ajar Guru yang Tertib Regulasi, Cepat &amp; Siap Audit</h1>
             <p>19+ Modul terpadu (8 Modul Manajemen Kantor &amp; Audit BOSP + 7 Aplikasi Praktis Guru &amp; Wali Kelas) yang lahir langsung dari pengalaman praktisi operator sekolah sesuai Permendagri No. 83/2022, Permendikdasmen No. 2/2026, &amp; e-Rapor 2026.</p>
-            <div class="hero-cta">
-                <a href="#harga" class="btn btn-gold">🔑 Pilih Paket Sekolah / Guru</a>
-                <a href="https://github.io" target="_blank" class="btn btn-outline">🚀 Coba Portal Guru Live</a> <a href="label-rapor.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#10b981;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(16,185,129,0.3);">🎁 Generator Label Rapor Gratis</a>
-<a href="skp-ekinerja.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#f59e0b;color:#0b2545;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(245,158,11,0.3);">📋 Generator SKP e-Kinerja</a>
+                    <div class="hero-tools" style="margin-top:20px;">
+          <a href="#harga" class="pill-btn" style="background:#f59e0b !important;color:#0b2545 !important;font-weight:800 !important;border:none !important;"><span>Pilih Paket Sekolah / Guru</span><span class="ico-badge">🔑</span></a>
+          <a href="https://github.io" target="_blank" class="pill-btn" style="border:1.5px solid #ffffff !important;font-weight:700 !important;"><span>Coba Portal Guru Live</span><span class="ico-badge">🚀</span></a>
+          <a href="label-rapor.html" target="_blank" class="pill-btn gold-accent"><span>Generator Label Rapor</span><span class="ico-badge">📄</span></a>
+          <a href="skp-ekinerja.html" target="_blank" class="pill-btn gold-accent"><span>Generator SKP e-Kinerja</span><span class="ico-badge">📊</span></a>
+          <a href="simulasi-cbt-tka-sd.html" target="_blank" class="pill-btn"><span>Demo CBT TKA SD</span><span class="ico-badge">🖥️</span></a>
+          <a href="ebook-tka-sd.html" target="_blank" class="pill-btn"><span>E-Book Soal TKA SD</span><span class="ico-badge">📘</span></a>
+          <a href="jadwal-jtm.html" target="_blank" class="pill-btn"><span>Jadwal &amp; JTM Guru</span><span class="ico-badge">🗓️</span></a>
+          <a href="kalender-rpe.html" target="_blank" class="pill-btn"><span>Kalender &amp; RPE</span><span class="ico-badge">📅</span></a>
+                    <a href="mapel-baru-2027.html" target="_blank" class="pill-btn"><span>B. Inggris (1–6) &amp; Coding AI</span><span class="ico-badge">🚀</span></a>
+          <a href="epub3-generator.html" target="_blank" class="pill-btn gold-accent"><span>Generator EPUB 3.0 Offline</span><span class="ico-badge">📚</span></a>
 
-<a href="simulasi-cbt-tka-sd.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#0284c7;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(2,132,199,0.3);">🖥️ Demo CBT TKA SD</a>
-<a href="ebook-tka-sd.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#3b82f6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(59,130,246,0.3);">📘 E-Book Soal TKA SD</a>
-<a href="jadwal-jtm.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#1e293b;color:#fde68a;border:1px solid #f59e0b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;">🗓️ Jadwal &amp; JTM Guru</a>
-<a href="kalender-rpe.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#1e293b;color:#fde68a;border:1px solid #f59e0b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;">📅 Kalender &amp; RPE</a><a href="mapel-baru-2027.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#10b981;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(16,185,129,0.3);">🇬🇧 Bahasa Inggris &amp; Coding AI SD</a>
-
-
-            </div>
+                            </div>
+</div>
+        <div class="hero-img-box" style="align-self:stretch;display:flex;align-items:center;">
+          <img src="hero-garuda.jpg" style="width:100%;height:auto;object-fit:contain;border-radius:16px;" onerror="this.src='hero-garuda.png'" alt="Sebelum dan Sesudah Bersama Garuda NusaOps Digital">
         </div>
-        <div class="hero-img-box">
-            <img src="hero-garuda.jpg" onerror="this.src='hero-garuda.png'" alt="Sebelum dan Sesudah Bersama Garuda NusaOps Digital">
-        </div>
-    </div>
+      </div>
+
 </header>
 
 <div style="background:#ffffff;padding:22px 16px;text-align:center;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.03);">
