@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,7 +9,8 @@
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:40px}
   .hero{background:#0a0a0a;padding:0 0 18px 0;text-align:center;border-bottom:4px solid var(--gold);position:relative}
-  .gear-btn{position:absolute;top:10px;right:12px;z-index:20;background:rgba(17,24,39,.82);color:#f59e0b;border:1px solid rgba(245,158,11,.55);border-radius:50%;width:35px;height:35px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .gear-btn{position:absolute;top:10px;right:12px;z-index:20;background:rgba(17,24,39,.85);color:#f59e0b;border:1px solid rgba(245,158,11,.6);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .logo-top{position:absolute;top:10px;left:12px;z-index:20;height:52px;width:52px;object-fit:cover;border-radius:50%;border:2px solid #f59e0b;background:#111827;box-shadow:0 3px 10px rgba(0,0,0,.5)}
   .plat-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:8px;padding:0 12px}
   .plat-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;font-size:.77rem;font-weight:700;text-decoration:none;color:#fff;border:none;cursor:pointer}
   .wrap{max-width:1180px;margin:18px auto;padding:0 16px}
@@ -26,7 +26,7 @@
   .p-desc{font-size:.77rem;color:#6b7280;margin-bottom:8px}
   .p-price{font-weight:900;font-size:1rem;color:#d97706;margin-bottom:8px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:9px;font-weight:700;font-size:.81rem;border:none;cursor:pointer}
-  .b-amber{background:var(--amber);color:#fff}.b-green{background:var(--green);color:#fff}.b-dark{background:var(--dark);color:#fff}.b-gold{background:var(--gold);color:#111827}.b-red{background:var(--red);color:#fff}.b-out{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+  .b-amber{background:var(--amber);color:#fff}.b-green{background:var(--green);color:#fff}.b-dark{background:var(--dark);color:#fff}.b-gold{background:var(--gold);color:#111827}.b-red{background:var(--red);color:#fff}.b-blue{background:#2563eb;color:#fff}.b-out{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
   .fg{margin-bottom:8px}.fg label{display:block;font-size:.76rem;font-weight:700;color:#111827;margin-bottom:3px}
   .fg input,.fg select{width:100%;padding:8px 10px;border:1.5px solid #d1d5db;border-radius:8px;font-size:.84rem}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -45,19 +45,20 @@
   @media print{
     body *{visibility:hidden}
     #printArea, #printArea *{visibility:visible}
-    #printArea{display:block!important;position:fixed;left:0;top:0;width:190mm;padding:6mm;font-family:'Segoe UI',sans-serif;color:#000;background:#fff}
+    #printArea{display:block!important;position:fixed;left:0;top:0;padding:4mm;color:#000;background:#fff}
   }
 </style>
 </head>
 <body>
 <div class="hero">
+  <img src="logo-bosque.png" alt="Logo Kedai Bosque" class="logo-top" onerror="this.style.display='none'">
   <button class="gear-btn" onclick="toggleAdmin()" title="Pengaturan Pemilik">&#9881;&#65039;</button>
   <div style="max-width:1180px;margin:0 auto 12px">
     <img src="header-bosque.jpeg" alt="Kedai Bosque - Spesialis Masakan Koki" style="width:100%;max-height:320px;object-fit:cover;display:block;border-bottom:2px solid #262626">
   </div>
   <h1 id="vNama" style="display:none">KEDAI BOSQUE</h1>
   <div class="plat-bar">
-    <a id="lkWaTop" target="_blank" class="plat-btn" style="background:#16a34a">&#128242; Chat Koki / Kasir WA</a>
+    <a id="lkWaTop" target="_blank" class="plat-btn" style="background:#16a34a">&#128242; Chat Chef / Kasir WA</a>
     <a id="lkGofood" target="_blank" class="plat-btn" style="background:#dc2626">&#128757; GoFood</a>
     <a id="lkGrab" target="_blank" class="plat-btn" style="background:#059669">&#129377; GrabFood</a>
     <a id="lkShopee" target="_blank" class="plat-btn" style="background:#ea580c">&#128717;&#65039; ShopeeFood</a>
@@ -69,8 +70,9 @@
 <div class="wrap">
   <div id="panelAdmin" class="card" style="display:none;border:2px solid var(--gold)">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #fde68a">
-      <b style="color:#78350f;font-size:1rem">&#128736;&#65039; Panel Pemilik Kedai Bosque — Pengaturan, Menu &amp; Buku Kas</b>
+      <b style="color:#78350f;font-size:1rem">&#128736;&#65039; Panel Pemilik Kedai Bosque — Pengaturan, Ongkir GPS, Menu &amp; Buku Kas</b>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn b-blue" onclick="kirimMenuKeAdmin()">&#128228; Kirim Daftar Menu ke Admin WA</button>
         <button class="btn b-green" onclick="exportExcelKas()">&#128202; Unduh Excel (.CSV)</button>
         <button class="btn b-gold" onclick="cetakKas()">&#128424;&#65039; Cetak Buku Kas A4 / PDF</button>
         <button class="btn b-out" onclick="toggleAdmin()">Tutup &amp; Kunci</button>
@@ -118,10 +120,20 @@
       </div>
     </div>
 
-    <div style="font-weight:800;color:#78350f;margin-bottom:6px;font-size:.9rem">&#9881;&#65039; Identitas Kedai, Keamanan PIN 6 Digit &amp; Tambah Menu</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px">
+    <div style="font-weight:800;color:#78350f;margin-bottom:6px;font-size:.9rem">&#9881;&#65039; Identitas Kedai, Tarif Ongkir GPS &amp; Keamanan PIN 6 Digit</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:10px">
       <div class="fg"><label>Nama Kedai</label><input id="cfgNama" value="KEDAI BOSQUE" oninput="saveCfg()"></div>
-      <div class="fg"><label>No. WA Kasir (08...)</label><input id="cfgWa" value="081234567890" oninput="saveCfg()"></div>
+      <div class="fg"><label>No. WA Kasir (08...)</label><input id="cfgWa" value="081383392599" oninput="saveCfg()"></div>
+      <div class="fg"><label>No. WA Admin Developer</label><input id="cfgWaAdmin" value="085888915557" oninput="saveCfg()"></div>
+      <div class="fg"><label>Tarif Ongkir Kurir / Km (Rp)</label><input type="number" id="cfgOngkirKm" value="3000" oninput="saveCfg()"></div>
+      <div class="fg"><label>Ongkir Minimal (Rp)</label><input type="number" id="cfgOngkirMin" value="5000" oninput="saveCfg()"></div>
+      <div class="fg"><label>Koordinat Kedai (Lat, Lon)</label>
+        <div style="display:flex;gap:4px">
+          <input id="cfgLat" value="-6.1650" style="width:40%" oninput="saveCfg()">
+          <input id="cfgLon" value="107.2950" style="width:40%" oninput="saveCfg()">
+          <button class="btn b-blue" style="width:20%;padding:4px" title="Ambil Lokasi Kedai Sekarang" onclick="setLokasiKedai()">&#128205;</button>
+        </div>
+      </div>
       <div class="fg"><label>Link GoFood</label><input id="cfgGofood" placeholder="https://gofood.co.id..." oninput="saveCfg()"></div>
       <div class="fg"><label>Link GrabFood</label><input id="cfgGrab" placeholder="https://grab.com..." oninput="saveCfg()"></div>
       <div class="fg"><label>Link Instagram</label><input id="cfgIg" placeholder="https://instagram.com..." oninput="saveCfg()"></div>
@@ -133,6 +145,8 @@
         </div>
       </div>
     </div>
+
+    <div style="font-weight:800;color:#78350f;margin:10px 0 6px;font-size:.9rem">&#10133; Tambah Menu Baru (+ Upload Foto Asli)</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
       <div class="fg"><label>Nama Menu Baru</label><input id="pNama" placeholder="Contoh: Kepiting Saus Padang"></div>
       <div class="fg"><label>Kategori Menu</label>
@@ -145,7 +159,7 @@
       </div>
       <div class="fg"><label>Harga (Rp)</label><input type="number" id="pHarga" value="25000"></div>
       <div class="fg"><label>Foto Asli Masakan (Opsional)</label><input type="file" id="pFile" accept="image/*" style="padding:5px;background:#fff"></div>
-      <div class="fg"><label>Deskripsi Menu</label><input id="pDesc" placeholder="Bumbu rempah khas koki Bosque"></div>
+      <div class="fg"><label>Deskripsi Menu</label><input id="pDesc" placeholder="Bumbu rempah khas Chef Bosque"></div>
       <div class="fg" style="display:flex;align-items:flex-end"><button class="btn b-amber" style="width:100%" onclick="tambahProduk()">&#10133; Tambah Menu</button></div>
     </div>
   </div>
@@ -169,26 +183,36 @@
 
       <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px dashed #d97706">
         <b style="color:#78350f;font-size:.95rem">&#128104;&#8205;&#127859; Punya Request Masakan Khusus di Luar Daftar Menu?</b>
-        <p style="font-size:.82rem;color:#92400e;margin:4px 0 10px">Koki Kedai Bosque siap memasakkan menu spesial sesuai selera Anda (tulis pada kolom catatan keranjang atau chat langsung ke Koki).</p>
-        <button class="btn b-amber" onclick="requestKoki()">&#128172; Chat Request Menu Khusus ke Koki Bosque</button>
+        <p style="font-size:.82rem;color:#92400e;margin:4px 0 10px">Chef Kedai Bosque siap memasakkan menu spesial sesuai selera Anda (tulis pada kolom catatan keranjang atau chat langsung ke Chef).</p>
+        <button class="btn b-amber" onclick="requestChef()">&#128172; Chat Request Menu Khusus ke Chef Bosque</button>
       </div>
     </div>
 
     <div>
       <div class="card" style="position:sticky;top:14px;border:2px solid var(--amber)">
         <div style="font-weight:800;color:#78350f;font-size:1.02rem;margin-bottom:10px">&#128722; Keranjang Pesanan (<span id="jmlItem">0</span>)</div>
-        <div id="listCart" style="margin-bottom:12px"></div>
+        <div id="listCart" style="margin-bottom:10px"></div>
+
+        <div id="boxOngkirInfo" style="display:none;background:#eff6ff;border:1px solid #93c5fd;padding:8px 10px;border-radius:8px;margin-bottom:8px;font-size:.8rem;color:#1e3a8a">
+          <div>&#128757; <b>Ongkir Delivery (<span id="vJarak">0</span> km):</b> <b id="vOngkir">Rp 0</b></div>
+          <div style="font-size:.72rem;color:#2563eb" id="vGpsStatus">Klik tombol deteksi GPS di bawah untuk hitung ongkir otomatis</div>
+        </div>
+
         <div style="background:#fef3c7;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <span style="font-weight:700;font-size:.88rem;color:#78350f">Total Estimasi:</span>
+          <span style="font-weight:700;font-size:.88rem;color:#78350f">Total Pembayaran:</span>
           <b id="totBayar" style="font-size:1.2rem;color:#b45309">Rp 0</b>
         </div>
         <div class="fg"><label>Nama Pemesan</label><input id="cNama" placeholder="Nama Anda"></div>
         <div class="fg"><label>Jenis Pesanan</label>
-          <select id="cLayanan">
+
+          <select id="cLayanan" onchange="cekLayanan()">
             <option value="Makan di Tempat (Dine-In)">Makan di Tempat (Dine-In)</option>
             <option value="Bungkus / Ambil Sendiri">Bungkus / Ambil Sendiri</option>
-            <option value="Antar ke Alamat (Delivery)">Antar ke Alamat (Delivery)</option>
+            <option value="Antar ke Alamat (Delivery Kurir)">Antar ke Alamat (Delivery Kurir)</option>
           </select>
+        </div>
+        <div id="btnGpsBox" style="display:none;margin-bottom:8px">
+          <button class="btn b-blue" style="width:100%" onclick="deteksiOngkirGps()">&#128205; Deteksi Lokasi GPS &amp; Hitung Ongkir Otomatis</button>
         </div>
         <div class="fg"><label>No. Meja / Alamat Pengiriman</label><input id="cAlamat" placeholder="Contoh: Meja 03 atau Jl. Raya No. 15"></div>
         <div class="fg"><label>Metode Pembayaran</label>
@@ -198,7 +222,8 @@
           </select>
         </div>
         <div class="fg"><label>Request Masakan / Tingkat Pedas</label><input id="cCat" placeholder="Contoh: Pedas sedang, tanpa daun bawang"></div>
-        <button class="btn b-green" style="width:100%;padding:11px;font-size:.92rem" onclick="kirimOrderWa()">&#128242; Kirim Pesanan ke WA Kedai Bosque</button>
+        <button class="btn b-green" style="width:100%;padding:11px;font-size:.92rem;margin-bottom:6px" onclick="kirimOrderWa()">&#128242; Kirim Pesanan ke WA Kedai Bosque</button>
+        <button class="btn b-out" style="width:100%;padding:8px;font-size:.82rem" onclick="cetakStrukOrder()">&#128424;&#65039; Cetak Struk Pesanan (58mm)</button>
       </div>
     </div>
   </div>
@@ -206,15 +231,14 @@
 
 <div style="max-width:1180px;margin:20px auto 0;padding:14px 16px;text-align:center;border-top:1px solid #262626;color:#9ca3af;font-size:.78rem">
   Sistem Menu Digital, Order WhatsApp &amp; Buku Kas &bull; Dikembangkan oleh <a id="lkBrand1" target="_blank" style="color:#f59e0b;font-weight:700;text-decoration:none">Garuda NusaOps Digital</a>
-
   <div style="margin-top:4px;font-size:.73rem;color:#6b7280">Ingin kedai, laundry, atau toko Anda punya aplikasi kasir &amp; menu digital seperti ini? <a id="lkBrand2" target="_blank" style="color:#fb923c;text-decoration:underline">Lihat Katalog &amp; Demo Gratis &rarr;</a></div>
 </div>
 
 <div id="printArea"></div>
 
 <script>
-const K_CFG='gno_bq_cfg5', K_PRD='gno_bq_prd5', K_KAS='gno_bq_kas5', K_PIN='gno_bq_pin6';
-let curKat='Semua', adminMode=false, cart={};
+const K_CFG='gno_bq_cfg6', K_PRD='gno_bq_prd6', K_KAS='gno_bq_kas6', K_PIN='gno_bq_pin6';
+let curKat='Semua', adminMode=false, cart={}, ongkirVal=0, jarakKm=0, custMapsLink='';
 
 const PORTAL_URL=Array.of('https://garuda-nusaops','github','io/').join('.');
 document.getElementById('lkBrand1').href=PORTAL_URL;
@@ -229,9 +253,9 @@ function mkPic(bg,emo,lbl){
 }
 
 let products=Array.of(
-  {id:1,nama:'Nasi Goreng Seafood Spesial Bosque',kat:'Nasi Goreng & Mie',harga:25000,img:mkPic('#b45309','🍤','NASI GORENG SEAFOOD'),desc:'Nasi goreng bumbu rempah koki dengan udang, cumi segar, & telur'},
+  {id:1,nama:'Nasi Goreng Seafood Spesial Bosque',kat:'Nasi Goreng & Mie',harga:25000,img:mkPic('#b45309','🍤','NASI GORENG SEAFOOD'),desc:'Nasi goreng bumbu rempah Chef dengan udang, cumi segar, & telur'},
   {id:2,nama:'Udang & Cumi Saus Padang Pedas',kat:'Aneka Seafood',harga:38000,img:mkPic('#991b1b','🦀','SEAFOOD SAUS PADANG'),desc:'Seafood segar dimasak saus padang kental gurih pedas menggugah selera'},
-  {id:3,nama:'Kwetiau / Mie Goreng Tek-Tek Koki',kat:'Nasi Goreng & Mie',harga:22000,img:mkPic('#78350f','🍜','KWETIAU & MIE KOKI'),desc:'Aroma smokey khas wajan koki dengan isian ayam, bakso, & sayuran'},
+  {id:3,nama:'Kwetiau / Mie Goreng Tek-Tek Chef',kat:'Nasi Goreng & Mie',harga:22000,img:mkPic('#78350f','🍜','KWETIAU & MIE CHEF'),desc:'Aroma smokey khas wajan dengan isian ayam, bakso, & sayuran segar'},
   {id:4,nama:'Ayam Bakar / Geprek Sambal Korek',kat:'Ayam & Lauk Spesial',harga:20000,img:mkPic('#c2410c','🍗','AYAM SPESIAL BOSQUE'),desc:'Nasi hangat + ayam empuk bumbu meresap + lalapan & sambal dadak'},
   {id:5,nama:'Cumi Goreng Tepung Crispy Saus Asam Manis',kat:'Aneka Seafood',harga:35000,img:mkPic('#d97706','🦑','CUMI CRISPY BOSQUE'),desc:'Cumi ring renyah di luar lembut di dalam lengkap dengan cocolan saus'},
   {id:6,nama:'Es Kopi Susu & Minuman Segar Bosque',kat:'Minuman Segar',harga:12000,img:mkPic('#065f46','🧋','MINUMAN SEGAR'),desc:'Pilihan Es Kopi Susu Gula Aren, Es Jeruk Peras, & Es Teh Manis'}
@@ -261,10 +285,10 @@ function toggleAdmin(){
     if(pin!==getPin()){
       if(confirm('PIN salah! Apakah Anda pemilik dan ingin mereset PIN ke awal?')){
         const ver=prompt('Masukkan 4 digit terakhir Nomor WA Kasir yang terdaftar untuk reset PIN:');
-        const waNow=(document.getElementById('cfgWa').value||'081234567890').replace(/[^0-9]/g,'');
+        const waNow=(document.getElementById('cfgWa').value||'081383392599').replace(/[^0-9]/g,'');
         if(ver && ver.length===4 && waNow.endsWith(ver)){
           localStorage.setItem(K_PIN,'123456');
-          alert('PIN berhasil direset ke 123456! Silakan klik ikon pengaturan lagi dan segera ganti PIN baru.');
+          alert('PIN berhasil direset ke 123456! Silakan klik ikon pengaturan lagi.');
         }else{
           alert('Verifikasi 4 digit terakhir nomor WA tidak cocok. Reset PIN dibatalkan.');
         }
@@ -279,7 +303,7 @@ function toggleAdmin(){
 
 function init(){
   const c=JSON.parse(localStorage.getItem(K_CFG)||'null');
-  if(c){Array.of('cfgNama','cfgWa','cfgGofood','cfgGrab','cfgIg','cfgMaps').forEach(id=>{if(c[id])document.getElementById(id).value=c[id];});}
+  if(c){Array.of('cfgNama','cfgWa','cfgWaAdmin','cfgOngkirKm','cfgOngkirMin','cfgLat','cfgLon','cfgGofood','cfgGrab','cfgIg','cfgMaps').forEach(id=>{if(c[id])document.getElementById(id).value=c[id];});}
   const p=JSON.parse(localStorage.getItem(K_PRD)||'null');
   if(p && Array.isArray(p) && p.length) products=p;
   const k=JSON.parse(localStorage.getItem(K_KAS)||'null');
@@ -289,18 +313,73 @@ function init(){
 
 function saveCfg(){
   const c={};
-  Array.of('cfgNama','cfgWa','cfgGofood','cfgGrab','cfgIg','cfgMaps').forEach(id=>c[id]=document.getElementById(id).value);
+  Array.of('cfgNama','cfgWa','cfgWaAdmin','cfgOngkirKm','cfgOngkirMin','cfgLat','cfgLon','cfgGofood','cfgGrab','cfgIg','cfgMaps').forEach(id=>c[id]=document.getElementById(id).value);
   localStorage.setItem(K_CFG,JSON.stringify(c));
   document.getElementById('vNama').textContent=c.cfgNama||'KEDAI BOSQUE';
-  let hp=(c.cfgWa||'081234567890').replace(/[^0-9]/g,'');
+  let hp=(c.cfgWa||'081383392599').replace(/[^0-9]/g,'');
   if(hp.startsWith('0')) hp='62'+hp.slice(1);
   const waBase=Array.of('https://api','whatsapp','com/send?phone='+hp).join('.');
-  document.getElementById('lkWaTop').href=waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, saya mau tanya menu / pesan makanan.');
+  document.getElementById('lkWaTop').href=waBase+'&text='+encodeURIComponent('Halo Chef Kedai Bosque, saya mau tanya menu / pesan makanan.');
   document.getElementById('lkGofood').href=c.cfgGofood||waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order GoFood-nya ya.');
   document.getElementById('lkGrab').href=c.cfgGrab||waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order GrabFood-nya ya.');
   document.getElementById('lkShopee').href=waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order ShopeeFood-nya ya.');
   document.getElementById('lkIg').href=c.cfgIg||'https://instagram.com';
   document.getElementById('lkMaps').href=c.cfgMaps||'https://google.com';
+}
+
+function setLokasiKedai(){
+  if(!navigator.geolocation) return alert('Browser tidak mendukung GPS.');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    document.getElementById('cfgLat').value=pos.coords.latitude.toFixed(6);
+    document.getElementById('cfgLon').value=pos.coords.longitude.toFixed(6);
+    saveCfg();
+    alert('Koordinat lokasi Kedai Bosque berhasil diperbarui!');
+  },()=>alert('Gagal membaca GPS. Pastikan izin lokasi di HP/browser aktif.'));
+}
+
+function cekLayanan(){
+  const lay=document.getElementById('cLayanan').value;
+  const isDeliv=lay.includes('Delivery');
+  document.getElementById('btnGpsBox').style.display=isDeliv?'block':'none';
+  document.getElementById('boxOngkirInfo').style.display=isDeliv?'block':'none';
+  if(!isDeliv){ongkirVal=0;jarakKm=0;custMapsLink='';}
+  else if(ongkirVal===0){ongkirVal=Number(document.getElementById('cfgOngkirMin').value)||5000;document.getElementById('vOngkir').textContent=rp(ongkirVal);}
+  renderCart();
+}
+
+function deteksiOngkirGps(){
+  if(!navigator.geolocation) return alert('Browser HP Anda tidak mendukung deteksi GPS.');
+  document.getElementById('vGpsStatus').textContent='Sedang mendeteksi koordinat lokasi Anda...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat1=parseFloat(document.getElementById('cfgLat').value)||-6.1650;
+    const lon1=parseFloat(document.getElementById('cfgLon').value)||107.2950;
+    const lat2=pos.coords.latitude, lon2=pos.coords.longitude;
+    const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+    const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    const lurus=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    jarakKm=Math.max(0.5,Number((lurus*1.3).toFixed(1)));
+    const tarifKm=Number(document.getElementById('cfgOngkirKm').value)||3000;
+    const minOngkir=Number(document.getElementById('cfgOngkirMin').value)||5000;
+    ongkirVal=Math.max(minOngkir,Math.round((jarakKm*tarifKm)/1000)*1000);
+
+    custMapsLink=Array.of('https://maps','google','com/?q='+lat2+','+lon2).join('.');
+    document.getElementById('vJarak').textContent=jarakKm;
+    document.getElementById('vOngkir').textContent=rp(ongkirVal);
+    document.getElementById('vGpsStatus').textContent='Lokasi terkunci ('+jarakKm+' km dari Kedai Bosque)';
+    renderCart();
+  },()=>{
+    document.getElementById('vGpsStatus').textContent='Izin GPS ditolak. Ongkir standar diterapkan.';
+    alert('Mohon izinkan akses Lokasi (GPS) di browser HP Anda agar jarak pengiriman terhitung otomatis.');
+  });
+}
+
+function kirimMenuKeAdmin(){
+  let hpAdm=(document.getElementById('cfgWaAdmin').value||'085888915557').replace(/[^0-9]/g,'');
+  if(hpAdm.startsWith('0')) hpAdm='62'+hpAdm.slice(1);
+  let txt='Halo Admin Garuda NusaOps, ini update daftar menu terbaru *KEDAI BOSQUE*:\n\n';
+  products.forEach((p,i)=>{txt+=(i+1)+'. ['+p.kat+'] *'+p.nama+'* — '+rp(p.harga)+'\n   Ket: '+p.desc+'\n';});
+  txt+='\nMohon dibantu update permanen ke website ya!';
+  window.open(Array.of('https://api','whatsapp','com/send?phone='+hpAdm+'&text='+encodeURIComponent(txt)).join('.'),'_blank');
 }
 
 function ubahKategoriKas(){
@@ -347,12 +426,11 @@ function renderKas(){
 }
 
 function setKat(k,btn){curKat=k;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderProduk();}
-
 function tambahProduk(){
   const nama=document.getElementById('pNama').value.trim();
   const kat=document.getElementById('pKat').value;
   const harga=Number(document.getElementById('pHarga').value)||0;
-  const desc=document.getElementById('pDesc').value.trim()||'Masakan spesial racikan Koki Kedai Bosque';
+  const desc=document.getElementById('pDesc').value.trim()||'Masakan spesial racikan Chef Kedai Bosque';
   const fileIn=document.getElementById('pFile');
   if(!nama || harga<=0) return alert('Isi nama masakan dan harga yang valid!');
 
@@ -411,7 +489,7 @@ function renderCart(){
   let tot=0,qtyTot=0;
   if(!ids.length){
     el.innerHTML='<div style="font-size:.83rem;color:#6b7280;text-align:center;padding:12px 0">Belum ada menu dipilih. Klik <b>+ Pesan</b> pada kartu menu.</div>';
-    document.getElementById('jmlItem').textContent='0'; document.getElementById('totBayar').textContent='Rp 0'; return;
+    document.getElementById('jmlItem').textContent='0'; document.getElementById('totBayar').textContent=rp(ongkirVal); return;
   }
   el.innerHTML='';
   ids.forEach(id=>{
@@ -421,13 +499,14 @@ function renderCart(){
     row.innerHTML='<div><b>'+p.nama+'</b><br><span style="font-size:.75rem;color:#6b7280">'+rp(p.harga)+' x '+q+' = <b>'+rp(sub)+'</b></span></div><div style="display:flex;align-items:center;gap:6px"><button class="btn b-out" style="padding:3px 9px" onclick="minCart('+p.id+')">-</button><b>'+q+'</b><button class="btn b-out" style="padding:3px 9px" onclick="addCart('+p.id+')">+</button></div>';
     el.appendChild(row);
   });
-  document.getElementById('jmlItem').textContent=qtyTot; document.getElementById('totBayar').textContent=rp(tot);
+  document.getElementById('jmlItem').textContent=qtyTot;
+  document.getElementById('totBayar').textContent=rp(tot+ongkirVal);
 }
 
-function requestKoki(){
-  let hp=(document.getElementById('cfgWa').value||'081234567890').replace(/[^0-9]/g,'');
+function requestChef(){
+  let hp=(document.getElementById('cfgWa').value||'081383392599').replace(/[^0-9]/g,'');
   if(hp.startsWith('0')) hp='62'+hp.slice(1);
-  const teks='Halo Koki *Kedai Bosque*, saya mau *Request Masakan Khusus* di luar daftar menu. Bisa dimasakkan menu: ...';
+  const teks='Halo Chef *Kedai Bosque*, saya mau *Request Masakan Khusus* di luar daftar menu. Bisa dimasakkan menu: ...';
   window.open(Array.of('https://api','whatsapp','com/send?phone='+hp+'&text='+encodeURIComponent(teks)).join('.'),'_blank');
 }
 
@@ -435,15 +514,33 @@ function kirimOrderWa(){
   const ids=Object.keys(cart); if(!ids.length) return alert('Pilih minimal 1 menu masakan terlebih dahulu!');
   const nama=document.getElementById('cNama').value.trim(); if(!nama) return alert('Isi Nama Pemesan terlebih dahulu!');
   const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
-  let hpWa=(document.getElementById('cfgWa').value||'081234567890').replace(/[^0-9]/g,'');
+  let hpWa=(document.getElementById('cfgWa').value||'081383392599').replace(/[^0-9]/g,'');
   if(hpWa.startsWith('0')) hpWa='62'+hpWa.slice(1);
   const lay=document.getElementById('cLayanan').value, alm=document.getElementById('cAlamat').value.trim()||'-', byr=document.getElementById('cBayar').value, cat=document.getElementById('cCat').value.trim()||'-';
-  let rincian='',tot=0;
-  ids.forEach((id,idx)=>{const p=products.find(x=>x.id==id); if(!p) return; const q=cart[id], sub=p.harga*q; tot+=sub; rincian+=(idx+1)+'. '+p.nama+' ('+q+' porsi) = '+rp(sub)+'\n';});
-  kasList.unshift({tgl:new Date().toLocaleDateString('id-ID'),jenis:'Pemasukan',kat:'Order Online (GoFood/Grab/WA)',ket:'Order WA a.n. '+nama,akun:byr,nom:tot});
+  let rincian='',subTot=0;
+  ids.forEach((id,idx)=>{const p=products.find(x=>x.id==id); if(!p) return; const q=cart[id], sub=p.harga*q; subTot+=sub; rincian+=(idx+1)+'. '+p.nama+' ('+q+' porsi) = '+rp(sub)+'\n';});
+  const grandTot=subTot+ongkirVal;
+  kasList.unshift({tgl:new Date().toLocaleDateString('id-ID'),jenis:'Pemasukan',kat:'Order Online (GoFood/Grab/WA)',ket:'Order WA a.n. '+nama,akun:byr,nom:grandTot});
   localStorage.setItem(K_KAS,JSON.stringify(kasList)); renderKas();
-  const teks='Halo *'+toko+'*, saya mau pesan masakan:\n\n*DETAIL PESANAN:*\n'+rincian+'\n*Total Estimasi: '+rp(tot)+'*\n\n*DATA PEMESAN:*\nNama: '+nama+'\nLayanan: '+lay+'\nMeja/Alamat: '+alm+'\nPembayaran: '+byr+'\nRequest/Catatan: '+cat+'\n\nMohon segera dimasak. Terima kasih Koki!';
+  const ongkirInfo=ongkirVal>0?('\nOngkir Kurir ('+jarakKm+' km): '+rp(ongkirVal)):'';
+  const gpsInfo=custMapsLink?('\nTitik GPS Pemesan: '+custMapsLink):'';
+  const teks='Halo *'+toko+'*, saya mau pesan masakan:\n\n*DETAIL PESANAN:*\n'+rincian+ongkirInfo+'\n*Total Bayar: '+rp(grandTot)+'*\n\n*DATA PEMESAN:*\nNama: '+nama+'\nLayanan: '+lay+'\nMeja/Alamat: '+alm+gpsInfo+'\nPembayaran: '+byr+'\nRequest/Catatan: '+cat+'\n\nMohon segera dimasak. Terima kasih Chef!';
   window.open(Array.of('https://api','whatsapp','com/send?phone='+hpWa+'&text='+encodeURIComponent(teks)).join('.'),'_blank');
+}
+
+function cetakStrukOrder(){
+  const ids=Object.keys(cart); if(!ids.length) return alert('Keranjang masih kosong!');
+  const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
+  const nama=document.getElementById('cNama').value.trim()||'Pelanggan';
+  const lay=document.getElementById('cLayanan').value;
+  const alm=document.getElementById('cAlamat').value.trim()||'-';
+  const cat=document.getElementById('cCat').value.trim()||'-';
+  let rows='',subTot=0;
+  ids.forEach(id=>{const p=products.find(x=>x.id==id); if(!p) return; const q=cart[id], sub=p.harga*q; subTot+=sub; rows+='<div>'+p.nama+'<br>'+q+' x '+rp(p.harga)+' = <b>'+rp(sub)+'</b></div>';});
+  const el=document.getElementById('printArea');
+  el.style.width='58mm'; el.style.fontFamily="'Courier New',monospace";
+  el.innerHTML='<div style="text-align:center"><b>'+toko+'</b><br><small>'+new Date().toLocaleString('id-ID')+'</small></div><hr><div>Cust: <b>'+nama+'</b><br>Jenis: '+lay+'<br>Meja/Alm: '+alm+'<br>Ket: '+cat+'</div><hr>'+rows+'<hr>'+(ongkirVal>0?'<div>Ongkir ('+jarakKm+'km): '+rp(ongkirVal)+'</div>':'')+'<div><b>TOTAL: '+rp(subTot+ongkirVal)+'</b></div><hr><div style="text-align:center"><small>Terima kasih Chef!</small></div>';
+  setTimeout(()=>window.print(),100);
 }
 
 function exportExcelKas(){
@@ -454,9 +551,10 @@ function exportExcelKas(){
 
 function cetakKas(){
   const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
-
   const rows=kasList.map(k=>'<tr><td style="border:1px solid #000;padding:5px">'+k.tgl+'</td><td style="border:1px solid #000;padding:5px">'+k.jenis+'</td><td style="border:1px solid #000;padding:5px">'+k.kat+'</td><td style="border:1px solid #000;padding:5px">'+k.ket+'</td><td style="border:1px solid #000;padding:5px">'+k.akun+'</td><td style="border:1px solid #000;padding:5px;text-align:right">'+(k.jenis==='Pemasukan'?'+ ':'- ')+rp(k.nom)+'</td></tr>').join('');
-  document.getElementById('printArea').innerHTML='<h2 style="margin:0;text-align:center">'+toko+'</h2><h4 style="margin:4px 0 10px;text-align:center">LAPORAN BUKU KAS PEMASUKAN &amp; PENGELUARAN</h4><table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Jenis</th><th style="border:1px solid #000;padding:5px">Kategori</th><th style="border:1px solid #000;padding:5px">Keterangan</th><th style="border:1px solid #000;padding:5px">Akun</th><th style="border:1px solid #000;padding:5px">Nominal</th></tr>'+rows+'</table>';
+  const el=document.getElementById('printArea');
+  el.style.width='190mm'; el.style.fontFamily="'Segoe UI',sans-serif";
+  el.innerHTML='<h2 style="margin:0;text-align:center">'+toko+'</h2><h4 style="margin:4px 0 10px;text-align:center">LAPORAN BUKU KAS PEMASUKAN &amp; PENGELUARAN</h4><table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Jenis</th><th style="border:1px solid #000;padding:5px">Kategori</th><th style="border:1px solid #000;padding:5px">Keterangan</th><th style="border:1px solid #000;padding:5px">Akun</th><th style="border:1px solid #000;padding:5px">Nominal</th></tr>'+rows+'</table>';
   setTimeout(()=>window.print(),100);
 }
 init();
