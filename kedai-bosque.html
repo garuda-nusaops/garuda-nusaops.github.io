@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,7 +8,7 @@
 <style>
   :root{--dark:#111827;--amber:#ea580c;--gold:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#141414;--text:#1f2937;--border:#f59e0b}
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-  body{background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:60px}
+  body{background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:40px}
   .hero{background:#0a0a0a;padding:0 0 18px 0;text-align:center;border-bottom:4px solid var(--gold);position:relative}
   .gear-btn{position:absolute;top:10px;right:12px;z-index:20;background:rgba(17,24,39,.82);color:#f59e0b;border:1px solid rgba(245,158,11,.55);border-radius:50%;width:35px;height:35px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .plat-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:8px;padding:0 12px}
@@ -203,11 +204,21 @@
   </div>
 </div>
 
+<div style="max-width:1180px;margin:20px auto 0;padding:14px 16px;text-align:center;border-top:1px solid #262626;color:#9ca3af;font-size:.78rem">
+  Sistem Menu Digital, Order WhatsApp &amp; Buku Kas &bull; Dikembangkan oleh <a id="lkBrand1" target="_blank" style="color:#f59e0b;font-weight:700;text-decoration:none">Garuda NusaOps Digital</a>
+
+  <div style="margin-top:4px;font-size:.73rem;color:#6b7280">Ingin kedai, laundry, atau toko Anda punya aplikasi kasir &amp; menu digital seperti ini? <a id="lkBrand2" target="_blank" style="color:#fb923c;text-decoration:underline">Lihat Katalog &amp; Demo Gratis &rarr;</a></div>
+</div>
+
 <div id="printArea"></div>
 
 <script>
-const K_CFG='gno_bq_cfg4', K_PRD='gno_bq_prd4', K_KAS='gno_bq_kas4', K_PIN='gno_bq_pin6';
+const K_CFG='gno_bq_cfg5', K_PRD='gno_bq_prd5', K_KAS='gno_bq_kas5', K_PIN='gno_bq_pin6';
 let curKat='Semua', adminMode=false, cart={};
+
+const PORTAL_URL=Array.of('https://garuda-nusaops','github','io/').join('.');
+document.getElementById('lkBrand1').href=PORTAL_URL;
+document.getElementById('lkBrand2').href=PORTAL_URL;
 
 function mkPic(bg,emo,lbl){
   const cv=document.createElement('canvas'); cv.width=400; cv.height=220;
@@ -443,6 +454,7 @@ function exportExcelKas(){
 
 function cetakKas(){
   const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
+
   const rows=kasList.map(k=>'<tr><td style="border:1px solid #000;padding:5px">'+k.tgl+'</td><td style="border:1px solid #000;padding:5px">'+k.jenis+'</td><td style="border:1px solid #000;padding:5px">'+k.kat+'</td><td style="border:1px solid #000;padding:5px">'+k.ket+'</td><td style="border:1px solid #000;padding:5px">'+k.akun+'</td><td style="border:1px solid #000;padding:5px;text-align:right">'+(k.jenis==='Pemasukan'?'+ ':'- ')+rp(k.nom)+'</td></tr>').join('');
   document.getElementById('printArea').innerHTML='<h2 style="margin:0;text-align:center">'+toko+'</h2><h4 style="margin:4px 0 10px;text-align:center">LAPORAN BUKU KAS PEMASUKAN &amp; PENGELUARAN</h4><table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Jenis</th><th style="border:1px solid #000;padding:5px">Kategori</th><th style="border:1px solid #000;padding:5px">Keterangan</th><th style="border:1px solid #000;padding:5px">Akun</th><th style="border:1px solid #000;padding:5px">Nominal</th></tr>'+rows+'</table>';
   setTimeout(()=>window.print(),100);
