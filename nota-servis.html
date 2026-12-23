@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Nota Servis HP &amp; Kasir Konter | Garuda NusaOps Digital</title>
+<style>
+  :root{--navy:#0f172a;--blue:#2563eb;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.45}
+  .top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .badge{background:var(--gold);color:var(--navy);font-weight:800;font-size:.74rem;padding:4px 10px;border-radius:6px}
+  .wrap{max-width:1180px;margin:18px auto;padding:0 16px}
+  .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:16px}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:850px){.stat-row,.grid4{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border-radius:12px;padding:12px;border:1px solid #e2e8f0;text-align:center}
+  .stat b{display:block;font-size:1.25rem;color:var(--navy)}.stat span{font-size:.75rem;color:#64748b;font-weight:700}
+  .fg label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+  .fg input,.fg select{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.86rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;border:none;cursor:pointer}
+  .b-blue{background:var(--blue);color:#fff}.b-green{background:var(--green);color:#fff}.b-gold{background:var(--gold);color:var(--navy)}.b-red{background:var(--red);color:#fff}.b-out{background:#f8fafc;color:var(--navy);border:1.5px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th,td{border:1px solid #cbd5e1;padding:8px;vertical-align:middle}
+  th{background:#e2e8f0;color:#0f172a;text-align:left}
+  .pill{padding:3px 8px;border-radius:99px;font-size:.72rem;font-weight:700;display:inline-block}
+  .p-proses{background:#fef3c7;color:#92400e}.p-selesai{background:#dbeafe;color:#1e40af}.p-diambil{background:#dcfce7;color:#166534}
+  #strukArea{display:none}
+  @media print{
+    body *{visibility:hidden}
+    #strukArea, #strukArea *{visibility:visible}
+    #strukArea{display:block!important;position:fixed;left:0;top:0;width:58mm;padding:4mm;font-family:'Courier New',monospace;font-size:10pt;color:#000;background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="badge">POS &amp; SERVIS HP</span>
+    <div>
+      <div style="font-weight:800;font-size:1.02rem" id="judulKonter">APLIKASI NOTA SERVIS HP &amp; KASIR KONTER</div>
+      <div style="font-size:.74rem;color:#cbd5e1">Nota Servis &bull; Kasir Aksesoris &bull; Notifikasi WA Pelanggan &bull; Cetak Struk 58mm</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn b-out" onclick="exportBackup()">&#128190; Backup Data</button>
+    <button class="btn b-gold" onclick="resetDemo()">&#128465;&#65039; Bersihkan Data</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div style="font-weight:800;color:var(--navy);margin-bottom:8px;font-size:.92rem">&#127978; Pengaturan Nama Konter / Toko (Otomatis Muncul di Struk &amp; Pesan WA)</div>
+    <div class="grid4">
+      <div class="fg"><label>Nama Konter / Usaha</label><input id="cNama" value="BANDUNG CELL &amp; SERVICE" oninput="saveCfg()"></div>
+      <div class="fg"><label>Alamat Kios</label><input id="cAlm" value="Kios Servis HP, Kota Bandung" oninput="saveCfg()"></div>
+      <div class="fg"><label>No. WhatsApp Konter</label><input id="cWa" value="0812-3456-7890" oninput="saveCfg()"></div>
+      <div class="fg"><label>Catatan Garansi Struk</label><input id="cGar" value="Garansi servis 7 hari (segel utuh)" oninput="saveCfg()"></div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><b id="stTotal">0</b><span>Total Transaksi</span></div>
+    <div class="stat" style="border-bottom:4px solid #f59e0b"><b id="stProses">0</b><span>Sedang Dikerjakan</span></div>
+    <div class="stat" style="border-bottom:4px solid #10b981"><b id="stOmzet">Rp 0</b><span>Uang Masuk (DP + Lunas)</span></div>
+    <div class="stat" style="border-bottom:4px solid #2563eb"><b id="stSisa">Rp 0</b><span>Sisa Tagihan Belum Lunas</span></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;color:var(--navy);margin-bottom:10px;font-size:.96rem">&#10133; Input Nota Servis Baru / Transaksi Kasir</div>
+    <div class="grid4">
+      <div class="fg"><label>Nama Pelanggan</label><input id="inNama" placeholder="Contoh: Kang Dedi"></div>
+      <div class="fg"><label>No. WA Pelanggan (08...)</label><input id="inWa" placeholder="0812xxxxxxxx"></div>
+      <div class="fg"><label>Tipe HP / Barang</label><input id="inHp" placeholder="Contoh: Redmi Note 11 / Kabel Data"></div>
+      <div class="fg"><label>Keluhan / Keterangan</label><input id="inKel" placeholder="Contoh: Ganti LCD + Baterai"></div>
+      <div class="fg"><label>Total Biaya (Rp)</label><input type="number" id="inBiaya" value="0"></div>
+      <div class="fg"><label>Uang Muka / DP (Rp)</label><input type="number" id="inDp" value="0"></div>
+      <div class="fg"><label>Status Awal</label>
+        <select id="inStatus">
+          <option value="Proses">Proses Servis</option>
+          <option value="Selesai">Selesai (Siap Ambil)</option>
+          <option value="Diambil">Lunas / Diambil</option>
+        </select>
+      </div>
+      <div class="fg" style="display:flex;align-items:flex-end">
+        <button class="btn b-blue" style="width:100%;padding:9px" onclick="tambahNota()">&#9989; Simpan Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div style="font-weight:800;color:var(--navy);font-size:.96rem">&#128203; Daftar Nota Servis &amp; Penjualan</div>
+      <input id="cariNota" placeholder="&#128269; Cari nama, kode nota, atau tipe HP..." style="padding:7px 11px;border:1.5px solid #cbd5e1;border-radius:8px;min-width:240px" oninput="render()">
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode &amp; Tgl</th>
+            <th>Pelanggan &amp; WA</th>
+            <th>Unit &amp; Kerusakan</th>
+            <th>Biaya / DP / Sisa</th>
+            <th>Status</th>
+            <th>Aksi Cepat</th>
+          </tr>
+        </thead>
+        <tbody id="tbNota"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="strukArea"></div>
+
+<script>
+const K_CFG='gno_konter_cfg', K_DAT='gno_konter_dat';
+let daftar=[
+  {kode:'SRV-1001',tgl:'21/12/2026',nama:'Kang Asep',wa:'08123456789',hp:'Samsung A52',kel:'Ganti Konektor Cas',biaya:150000,dp:50000,status:'Selesai'},
+  {kode:'SRV-1002',tgl:'21/12/2026',nama:'Teh Rina',wa:'08571234567',hp:'iPhone 11',kel:'Ganti Baterai Original',biaya:450000,dp:450000,status:'Diambil'}
+];
+
+function rp(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID');}
+
+function init(){
+  const c=JSON.parse(localStorage.getItem(K_CFG)||'null');
+  if(c){['cNama','cAlm','cWa','cGar'].forEach(id=>{if(c[id])document.getElementById(id).value=c[id];});}
+  const d=JSON.parse(localStorage.getItem(K_DAT)||'null');
+  if(d && Array.isArray(d)) daftar=d;
+  saveCfg(); render();
+}
+
+function saveCfg(){
+  const c={};
+  ['cNama','cAlm','cWa','cGar'].forEach(id=>c[id]=document.getElementById(id).value);
+  localStorage.setItem(K_CFG,JSON.stringify(c));
+  document.getElementById('judulKonter').textContent=c.cNama+' — NOTA SERVIS & KASIR';
+}
+
+function saveDat(){localStorage.setItem(K_DAT,JSON.stringify(daftar));render();}
+
+function tambahNota(){
+  const nama=document.getElementById('inNama').value.trim();
+  const hp=document.getElementById('inHp').value.trim();
+  if(!nama || !hp) return alert('Isi minimal Nama Pelanggan dan Tipe HP/Barang!');
+  const kode='SRV-'+(1001+daftar.length);
+  const tgl=new Date().toLocaleDateString('id-ID');
+  const wa=document.getElementById('inWa').value.trim();
+  const kel=document.getElementById('inKel').value.trim()||'-';
+  const biaya=Number(document.getElementById('inBiaya').value)||0;
+  const dp=Number(document.getElementById('inDp').value)||0;
+  const status=document.getElementById('inStatus').value;
+  daftar.unshift({kode,tgl,nama,wa,hp,kel,biaya,dp,status});
+  ['inNama','inWa','inHp','inKel'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('inBiaya').value=0; document.getElementById('inDp').value=0;
+  saveDat();
+}
+
+function ubahStatus(i,st){
+  daftar[i].status=st;
+  if(st==='Diambil') daftar[i].dp=daftar[i].biaya;
+  saveDat();
+}
+
+function hapusNota(i){if(confirm('Hapus nota ini?')){daftar.splice(i,1);saveDat();}}
+function resetDemo(){if(confirm('Kosongkan seluruh data transaksi?')){daftar=[];saveDat();}}
+
+function kirimWa(i){
+  const n=daftar[i];
+  const konter=document.getElementById('cNama').value;
+  const sisa=Math.max(0,n.biaya-n.dp);
+  let hpWa=n.wa.replace(/[^0-9]/g,'');
+  if(hpWa.startsWith('0')) hpWa='62'+hpWa.slice(1);
+  const teks='Halo *'+n.nama+'*,\nInfo dari *'+konter+'*:\n\nKode Nota: *'+n.kode+'*\nUnit: *'+n.hp+'*\nKerusakan: '+n.kel+'\nStatus: *'+n.status.toUpperCase()+'*\nTotal Biaya: '+rp(n.biaya)+'\nDP/Bayar: '+rp(n.dp)+'\nSisa Bayar: *'+rp(sisa)+'*\n\nTerima kasih telah mempercayakan servis kepada kami.';
+    window.open(['https://api', 'whatsapp', 'com/send?phone=' + hpWa + '&text=' + encodeURIComponent(teks)].join('.'), '_blank');
+
+function cetakStruk(i){
+  const n=daftar[i];
+  const konter=document.getElementById('cNama').value;
+  const alm=document.getElementById('cAlm').value;
+  const waK=document.getElementById('cWa').value;
+  const gar=document.getElementById('cGar').value;
+  const sisa=Math.max(0,n.biaya-n.dp);
+  document.getElementById('strukArea').innerHTML='<div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px"><b>'+konter+'</b><br><span style="font-size:8pt">'+alm+'<br>WA: '+waK+'</span></div><div style="font-size:8.5pt;line-height:1.4">Nota : <b>'+n.kode+'</b><br>Tgl  : '+n.tgl+'<br>Cust : '+n.nama+'<br>Unit : '+n.hp+'<br>Ket  : '+n.kel+'<br>Stat : <b>'+n.status.toUpperCase()+'</b></div><div style="border-top:1px dashed #000;border-bottom:1px dashed #000;margin:6px 0;padding:5px 0;font-size:9pt">Total : <b>'+rp(n.biaya)+'</b><br>Bayar : '+rp(n.dp)+'<br>Sisa  : <b>'+rp(sisa)+'</b></div><div style="text-align:center;font-size:7.5pt">'+gar+'<br>Terima Kasih</div>';
+  setTimeout(()=>window.print(),100);
+}
+
+function render(){
+  const q=(document.getElementById('cariNota').value||'').toLowerCase();
+  const tb=document.getElementById('tbNota'); tb.innerHTML='';
+  let proses=0,omzet=0,sisaTot=0;
+
+  daftar.forEach((n,i)=>{
+    const sisa=Math.max(0,n.biaya-n.dp);
+    if(n.status==='Proses') proses++;
+    omzet+=Number(n.dp)||0;
+    if(n.status!=='Diambil') sisaTot+=sisa;
+
+    if(q && !n.nama.toLowerCase().includes(q) && !n.kode.toLowerCase().includes(q) && !n.hp.toLowerCase().includes(q)) return;
+
+    const pCls=n.status==='Proses'?'p-proses':(n.status==='Selesai'?'p-selesai':'p-diambil');
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+n.kode+'</b><br><span style="font-size:.74rem;color:#64748b">'+n.tgl+'</span></td><td><b>'+n.nama+'</b><br><span style="font-size:.75rem;color:#475569">'+(n.wa||'-')+'</span></td><td><b>'+n.hp+'</b><br><span style="font-size:.75rem">'+n.kel+'</span></td><td>Total: <b>'+rp(n.biaya)+'</b><br>DP: '+rp(n.dp)+' &bull; Sisa: <b style="color:'+(sisa>0?'#dc2626':'#16a34a')+'">'+rp(sisa)+'</b></td><td><span class="pill '+pCls+'">'+n.status+'</span><br><select style="margin-top:4px;font-size:.74rem;padding:2px" onchange="ubahStatus('+i+',this.value)"><option value="Proses" '+(n.status==='Proses'?'selected':'')+'>Proses</option><option value="Selesai" '+(n.status==='Selesai'?'selected':'')+'>Selesai</option><option value="Diambil" '+(n.status==='Diambil'?'selected':'')+'>Diambil/Lunas</option></select></td><td style="white-space:nowrap"><button class="btn b-gold" style="padding:5px 8px;font-size:.74rem" onclick="cetakStruk('+i+')">&#128424;&#65039; Struk</button> <button class="btn b-green" style="padding:5px 8px;font-size:.74rem" onclick="kirimWa('+i+')">&#128242; WA</button> <button class="btn b-red" style="padding:5px 8px;font-size:.74rem" onclick="hapusNota('+i+')">&#10005;</button></td>';
+    tb.appendChild(tr);
+  });
+
+  document.getElementById('stTotal').textContent=daftar.length;
+  document.getElementById('stProses').textContent=proses;
+  document.getElementById('stOmzet').textContent=rp(omzet);
+  document.getElementById('stSisa').textContent=rp(sisaTot);
+}
+
+function exportBackup(){
+  const b=new Blob([JSON.stringify(daftar,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-nota-servis.json';a.click();
+}
+init();
+</script>
+</body>
+</html>

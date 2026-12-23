@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Kasir Laundry &amp; Laporan Keuangan | Garuda NusaOps Digital</title>
+<style>
+  :root{--navy:#0f172a;--blue:#0284c7;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f0f9ff;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.45}
+  .top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .badge{background:#38bdf8;color:var(--navy);font-weight:800;font-size:.74rem;padding:4px 10px;border-radius:6px}
+  .wrap{max-width:1200px;margin:18px auto;padding:0 16px}
+  .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:16px}
+  .stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:900px){.stat-row,.grid4{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border-radius:12px;padding:12px;border:1px solid #e2e8f0;text-align:center}
+  .stat b{display:block;font-size:1.15rem;color:var(--navy)}.stat span{font-size:.73rem;color:#64748b;font-weight:700}
+  .fg label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+  .fg input,.fg select{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.86rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;border:none;cursor:pointer}
+  .b-blue{background:var(--blue);color:#fff}.b-green{background:var(--green);color:#fff}.b-gold{background:var(--gold);color:var(--navy)}.b-red{background:var(--red);color:#fff}.b-out{background:#f8fafc;color:var(--navy);border:1.5px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:.81rem}
+  th,td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:middle}
+  th{background:#e0f2fe;color:#0f172a;text-align:left}
+  .pill{padding:3px 8px;border-radius:99px;font-size:.71rem;font-weight:700;display:inline-block}
+  .p-proses{background:#fef3c7;color:#92400e}.p-selesai{background:#dbeafe;color:#1e40af}.p-diambil{background:#dcfce7;color:#166534}
+  #strukArea{display:none}
+  @media print{
+    body *{visibility:hidden}
+    #strukArea, #strukArea *{visibility:visible}
+    #strukArea{display:block!important;position:fixed;left:0;top:0;width:58mm;padding:4mm;font-family:'Courier New',monospace;font-size:10pt;color:#000;background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="badge">POS &amp; KEUANGAN LAUNDRY</span>
+    <div>
+      <div style="font-weight:800;font-size:1.02rem" id="judulToko">KASIR LAUNDRY &amp; LAPORAN KEUANGAN</div>
+      <div style="font-size:.74rem;color:#cbd5e1">Nota Kiloan/Satuan &bull; Tunai &amp; Bank/E-Wallet &bull; Pengeluaran &amp; Laba Bersih</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn b-green" onclick="exportExcel()">&#128202; Unduh Laporan Excel (.CSV)</button>
+    <button class="btn b-gold" onclick="cetakLaporan()">&#128424;&#65039; Cetak Laporan A4 / PDF</button>
+    <button class="btn b-out"
+" onclick="exportBackup()">&#128190; Backup JSON</button>
+    <button class="btn b-gold" onclick="resetDemo()">&#128465;&#65039; Reset Data</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div style="font-weight:800;color:var(--navy);margin-bottom:8px;font-size:.92rem">&#129530; Identitas Outlet Laundry (Otomatis Muncul di Struk &amp; Pesan WA)</div>
+    <div class="grid4">
+      <div class="fg"><label>Nama Outlet Laundry</label><input id="lNama" value="BERKAH EXPRESS LAUNDRY" oninput="saveCfg()"></div>
+      <div class="fg"><label>Alamat Outlet</label><input id="lAlm" value="Jl. Raya Utama No. 12" oninput="saveCfg()"></div>
+      <div class="fg"><label>No. WhatsApp Laundry</label><input id="lWa" value="0812-3456-7890" oninput="saveCfg()"></div>
+      <div class="fg"><label>Catatan Struk</label><input id="lCat" value="Pengambilan wajib membawa nota / sebut kode" oninput="saveCfg()"></div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat" style="border-bottom:4px solid #10b981"><b id="stTunai">Rp 0</b><span>Sisa Kas Tunai (Laci)</span></div>
+    <div class="stat" style="border-bottom:4px solid #0284c7"><b id="stDigital">Rp 0</b><span>Sisa Saldo Bank / E-Wallet</span></div>
+    <div class="stat" style="border-bottom:4px solid #ef4444"><b id="stKeluar">Rp 0</b><span>Total Pengeluaran</span></div>
+    <div class="stat" style="border-bottom:4px solid #f59e0b"><b id="stLaba">Rp 0</b><span>Total Laba Bersih</span></div>
+    <div class="stat" style="border-bottom:4px solid #6366f1"><b id="stPiutang">Rp 0</b><span>Piutang / Belum Lunas</span></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;color:var(--navy);margin-bottom:10px;font-size:.96rem">&#10133; Input Order Cucian Baru (Pemasukan)</div>
+    <div class="grid4">
+      <div class="fg"><label>Nama Pelanggan</label><input id="inNama" placeholder="Contoh: Ibu Siti"></div>
+      <div class="fg"><label>No. WA Pelanggan (08...)</label><input id="inWa" placeholder="0812xxxxxxxx"></div>
+      <div class="fg"><label>Paket Layanan</label>
+        <select id="inPaket" onchange="setHargaDefault()">
+          <option value="Cuci Komplit Reguler (2 Hari)" data-hrg="7000">Cuci Komplit Reguler (Rp 7.000/Kg)</option>
+          <option value="Cuci Komplit Express (1 Hari)" data-hrg="10000">Cuci Komplit Express (Rp 10.000/Kg)</option>
+          <option value="Cuci Kilat 6 Jam" data-hrg="15000">Cuci Kilat 6 Jam (Rp 15.000/Kg)</option>
+          <option value="Setrika Saja" data-hrg="5000">Setrika Saja (Rp 5.000/Kg)</option>
+          <option value="Bedcover / Selimut (Satuan)" data-hrg="25000">Bedcover / Selimut (Rp 25.000/Pcs)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Aroma Parfum &amp; Catatan</label><input id="inParfum" placeholder="Contoh: Sakura / 15 potong"></div>
+      <div class="fg"><label>Berat (Kg) / Jumlah (Pcs)</label><input type="number" step="0.1" id="inBerat" value="1" oninput="hitungTotal()"></div>
+      <div class="fg"><label>Harga Satuan (Rp)</label><input type="number" id="inHarga" value="7000" oninput="hitungTotal()"></div>
+      <div class="fg"><label>Total Tagihan (Rp)</label><input type="number" id="inTotal" value="7000" style="background:#f1f5f9;font-weight:800"></div>
+      <div class="fg"><label>Bayar / DP Awal (Rp)</label><input type="number" id="inBayar" value="0"></div>
+      <div class="fg"><label>Metode Pembayaran Masuk</label>
+        <select id="inMetode">
+          <option value="Tunai">Uang Cash / Tunai (Laci)</option>
+          <option value="Bank/E-Wallet">Transfer Bank / E-Wallet (QRIS)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Estimasi Selesai</label><input id="inEst" placeholder="Contoh: Besok Sore 17.00"></div>
+      <div class="fg"><label>Status Cucian</label>
+        <select id="inStatus">
+          <option value="Proses">Proses Cuci / Setrika</option>
+          <option value="Selesai">Selesai (Siap Ambil)</option>
+          <option value="Diambil">Sudah Diambil / Lunas</option>
+        </select>
+      </div>
+      <div class="fg" style="display:flex;align-items:flex-end">
+        <button class="btn b-blue" style="width:100%;padding:9px" onclick="tambahOrder()">&#9989; Simpan Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div style="font-weight:800;color:var(--navy);font-size:.96rem">&#128203; Daftar Order &amp; Pemasukan Cucian</div>
+      <input id="cariOrder" placeholder="&#128269; Cari nama pelanggan atau kode nota..." style="padding:7px 11px;border:1.5px solid #cbd5e1;border-radius:8px;min-width:240px" oninput="render()">
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode &amp; Tgl</th>
+            <th>Pelanggan &amp; WA</th>
+            <th>Layanan &amp; Berat</th>
+            <th>Keuangan &amp; Akun</th>
+            <th>Status</th>
+            <th>Aksi Cepat</th>
+          </tr>
+        </thead>
+        <tbody id="tbOrder"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;color:#991b1b;margin-bottom:10px;font-size:.96rem">&#128184; Buku Catatan Pengeluaran Operasional Laundry</div>
+    <div class="grid4" style="margin-bottom:12px">
+      <div class="fg"><label>Kategori Pengeluaran</label>
+        <select id="exKat">
+          <option value="1. Deterjen, Parfum & Chemical">1. Deterjen, Parfum &amp; Chemical</option>
+          <option value="2. Token Listrik & Gas LPG">2. Token Listrik &amp; Gas LPG</option>
+          <option value="3. Air Bersih / PDAM & Filter">3. Air Bersih / PDAM &amp; Filter</option>
+          <option value="4. Plastik Packing, Hanger & Nota">4. Plastik Packing, Hanger &amp; Nota</option>
+          <option value="5. Gaji, Uang Makan & Kasbon">5. Gaji, Uang Makan &amp; Kasbon</option>
+          <option value="6. Bensin Kurir & Kuota WA">6. Bensin Kurir &amp; Kuota WA</option>
+          <option value="7. Perawatan Mesin & Peralatan">7. Perawatan Mesin &amp; Peralatan</option>
+          <option value="8. Sewa Kios & Iuran Lingkungan">8. Sewa Kios &amp; Iuran Lingkungan</option>
+          <option value="9. Promosi & Ganti Rugi Cucian">9. Promosi &amp; Ganti Rugi Cucian</option>
+        </select>
+      </div>
+      <div class="fg"><label>Keterangan Belanja</label><input id="exKet" placeholder="Contoh: Beli Token Listrik / Deterjen"></div>
+      <div class="fg"><label>Sumber Dana &amp; Nominal (Rp)</label>
+        <div style="display:flex;gap:6px">
+          <select id="exMetode" style="width:48%">
+            <option value="Tunai">Cash / Laci</option>
+            <option value="Bank/E-Wallet">Bank / E-Wallet</option>
+          </select>
+          <input type="number" id="exNom" value="0" style="width:52%">
+        </div>
+      </div>
+      <div class="fg" style="display:flex;align-items:flex-end">
+        <button class="btn b-red" style="width:100%;padding:9px" onclick="tambahKeluar()">&#10134; Catat Pengeluaran</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Sumber Dana</th><th>Nominal Keluar</th><th>Hapus</th></tr>
+        </thead>
+        <tbody id="tbKeluar"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<div id="strukArea"></div>
+
+<script>
+const K_CFG='gno_laundry_cfg', K_DAT='gno_laundry_dat', K_EXP='gno_laundry_exp';
+let orders=[
+  {kode:'LDR-1001',tgl:'22/12/2026',nama:'Ibu Nengsih',wa:'08123456789',paket:'Cuci Komplit Reguler (2 Hari)',parfum:'Lavender • 18 pcs',berat:3.5,harga:7000,total:24500,bayar:24500,metode:'Bank/E-Wallet',est:'24/12/2026 Sore',status:'Selesai'},
+  {kode:'LDR-1002',tgl:'22/12/2026',nama:'Pak Budi',wa:'08571234567',paket:'Bedcover / Selimut (Satuan)',parfum:'Ocean Fresh',berat:2,harga:25000,total:50000,bayar:20000,metode:'Tunai',est:'23/12/2026 17.00',status:'Proses'}
+];
+let expenses=[
+  {tgl:'22/12/2026',kat:'1. Deterjen, Parfum & Chemical',ket:'Deterjen cair 5 liter + pewangi sakura',metode:'Tunai',nom:15000}
+];
+
+function rp(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID');}
+
+function setHargaDefault(){
+  const sel=document.getElementById('inPaket');
+  document.getElementById('inHarga').value=sel.options[sel.selectedIndex].getAttribute('data-hrg')||7000;
+  hitungTotal();
+}
+
+function hitungTotal(){
+  const b=parseFloat(document.getElementById('inBerat').value)||0;
+  const h=Number(document.getElementById('inHarga').value)||0;
+  document.getElementById('inTotal').value=Math.round(b*h);
+}
+
+function init(){
+  const c=JSON.parse(localStorage.getItem(K_CFG)||'null');
+  if(c){['lNama','lAlm','lWa','lCat'].forEach(id=>{if(c[id])document.getElementById(id).value=c[id];});}
+  const d=JSON.parse(localStorage.getItem(K_DAT)||'null');
+  if(d && Array.isArray(d)) orders=d;
+  const e=JSON.parse(localStorage.getItem(K_EXP)||'null');
+  if(e && Array.isArray(e)) expenses=e;
+  saveCfg(); render();
+}
+
+function saveCfg(){
+  const c={};
+  ['lNama','lAlm','lWa','lCat'].forEach(id=>c[id]=document.getElementById(id).value);
+  localStorage.setItem(K_CFG,JSON.stringify(c));
+  document.getElementById('judulToko').textContent=c.lNama+' — KASIR & LAPORAN KEUANGAN';
+}
+
+function saveAll(){
+  localStorage.setItem(K_DAT,JSON.stringify(orders));
+  localStorage.setItem(K_EXP,JSON.stringify(expenses));
+  render();
+}
+
+function tambahOrder(){
+  const nama=document.getElementById('inNama').value.trim();
+  if(!nama) return alert('Isi minimal Nama Pelanggan!');
+  const kode='LDR-'+(1001+orders.length);
+  const tgl=new Date().toLocaleDateString('id-ID');
+  const wa=document.getElementById('inWa').value.trim();
+  const paket=document.getElementById('inPaket').value;
+  const parfum=document.getElementById('inParfum').value.trim()||'-';
+  const berat=parseFloat(document.getElementById('inBerat').value)||1;
+  const harga=Number(document.getElementById('inHarga').value)||0;
+  const total=Number(document.getElementById('inTotal').value)||0;
+  const bayar=Number(document.getElementById('inBayar').value)||0;
+  const metode=document.getElementById('inMetode').value;
+  const est=document.getElementById('inEst').value.trim()||'Sesuai paket';
+  const status=document.getElementById('inStatus').value;
+  orders.unshift({kode,tgl,nama,wa,paket,parfum,berat,harga,total,bayar,metode,est,status});
+  ['inNama','inWa','inParfum','inEst'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('inBerat').value=1; hitungTotal(); document.getElementById('inBayar').value=0;
+  saveAll();
+}
+
+function tambahKeluar(){
+  const kat=document.getElementById('exKat').value;
+  const ket=document.getElementById('exKet').value.trim();
+  const metode=document.getElementById('exMetode').value;
+  const nom=Number(document.getElementById('exNom').value)||0;
+  if(!ket || nom<=0) return alert('Isi Keterangan Belanja dan Nominal Keluar!');
+  expenses.unshift({tgl:new Date().toLocaleDateString('id-ID'),kat,ket,metode,nom});
+  document.getElementById('exKet').value=''; document.getElementById('exNom').value=0;
+  saveAll();
+}
+
+function ubahStatus(i,st){
+  orders[i].status=st;
+  if(st==='Diambil') orders[i].bayar=orders[i].total;
+  saveAll();
+}
+
+function hapusOrder(i){if(confirm('Hapus nota laundry ini?')){orders.splice(i,1);saveAll();}}
+function hapusKeluar(i){if(confirm('Hapus catatan pengeluaran ini?')){expenses.splice(i,1);saveAll();}}
+function resetDemo(){if(confirm('Kosongkan seluruh data transaksi & pengeluaran?')){orders=[];expenses=[];saveAll();}}
+
+function kirimWa(i){
+  const n=orders[i];
+  const toko=document.getElementById('lNama').value;
+  const sisa=Math.max(0,n.total-n.bayar);
+  let hpWa=n.wa.replace(/[^0-9]/g,'');
+  if(hpWa.startsWith('0')) hpWa='62'+hpWa.slice(1);
+  const teks='Halo *'+n.nama+'*,\nInfo dari *'+toko+'*:\n\nKode Nota: *'+n.kode+'*\nLayanan: *'+n.paket+'* ('+n.berat+' Kg/Pcs)\nStatus Cucian: *'+n.status.toUpperCase()+'*\nTotal Tagihan: '+rp(n.total)+'\nSudah Bayar: '+rp(n.bayar)+' ('+(n.metode||'Tunai')+')\nSisa Bayar: *'+rp(sisa)+'*\n\nTerima kasih telah mempercayakan cucian Anda kepada kami.';
+  window.open(['https://api','whatsapp','com/send?phone='+hpWa+'&text='+encodeURIComponent(teks)].join('.'),'_blank');
+}
+
+function cetakStruk(i){
+  const n=orders[i];
+  const toko=document.getElementById('lNama').value;
+  const alm=document.getElementById('lAlm').value;
+  const waK=document.getElementById('lWa').value;
+  const cat=document.getElementById('lCat').value;
+  const sisa=Math.max(0,n.total-n.bayar);
+  document.getElementById('strukArea').innerHTML='<div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px"><b>'+toko+'</b><br><span style="font-size:8pt">'+alm+'<br>WA: '+waK+'</span></div><div style="font-size:8.5pt;line-height:1.4">Nota : <b>'+n.kode+'</b><br>Tgl  : '+n.tgl+'<br>Cust : '+n.nama+'<br>Paket: '+n.paket+'<br>Qty  : '+n.berat+' x '+rp(n.harga)+'<br>Ket  : '+n.parfum+'<br>Stat : <b>'+n.status.toUpperCase()+'</b></div><div style="border-top:1px dashed #000;border-bottom:1px dashed #000;margin:6px 0;padding:5px 0;font-size:9pt">Total : <b>'+rp(n.total)+'</b><br>Bayar : '+rp(n.bayar)+' ('+(n.metode||'Tunai')+')<br>Sisa  : <b>'+rp(sisa)+'</b></div><div style="text-align:center;font-size:7.5pt">'+cat+'<br>Terima Kasih</div>';
+  setTimeout(()=>window.print(),100);
+}
+
+function render(){
+  const q=(document.getElementById('cariOrder').value||'').toLowerCase();
+  const tb=document.getElementById('tbOrder'); tb.innerHTML='';
+  let inTunai=0,inDigital=0,outTunai=0,outDigital=0,piutang=0;
+
+  orders.forEach((n,i)=>{
+    const sisa=Math.max(0,n.total-n.bayar);
+    const byr=Number(n.bayar)||0;
+    const m=n.metode||'Tunai';
+    if(m==='Tunai') inTunai+=byr; else inDigital+=byr;
+    if(n.status!=='Diambil') piutang+=sisa;
+
+    if(q && !n.nama.toLowerCase().includes(q) && !n.kode.toLowerCase().includes(q)) return;
+
+    const pCls=n.status==='Proses'?'p-proses':(n.status==='Selesai'?'p-selesai':'p-diambil');
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+n.kode+'</b><br><span style="font-size:.73rem;color:#64748b">'+n.tgl+'</span></td><td><b>'+n.nama+'</b><br><span style="font-size:.74rem;color:#475569">'+(n.wa||'-')+'</span></td><td><b>'+n.paket+'</b> ('+n.berat+')<br><span style="font-size:.74rem;color:#64748b">'+n.parfum+'</span></td><td>Total: <b>'+rp(n.total)+'</b><br>Bayar: '+rp(byr)+' <span style="background:'+(m==='Tunai'?'#dcfce7':'#e0f2fe')+';color:'+(m==='Tunai'?'#166534':'#0369a1')+';padding:1px 6px;border-radius:4px;font-size:.7rem;font-weight:700">'+m+'</span><br>Sisa: <b style="color:'+(sisa>0?'#dc2626':'#16a34a')+'">'+rp(sisa)+'</b></td><td><span class="pill '+pCls+'">'+n.status+'</span><br><select style="margin-top:4px;font-size:.73rem;padding:2px" onchange="ubahStatus('+i+',this.value)"><option value="Proses" '+(n.status==='Proses'?'selected':'')+'>Proses</option><option value="Selesai" '+(n.status==='Selesai'?'selected':'')+'>Selesai</option><option value="Diambil" '+(n.status==='Diambil'?'selected':'')+'>Diambil/Lunas</option></select></td><td style="white-space:nowrap"><button class="btn b-gold" style="padding:5px 8px;font-size:.73rem" onclick="cetakStruk('+i+')">&#128424;&#65039; Struk</button> <button class="btn b-green" style="padding:5px 8px;font-size:.73rem" onclick="kirimWa('+i+')">&#128242; WA</button> <button class="btn b-red" style="padding:5px 8px;font-size:.73rem" onclick="hapusOrder('+i+')">&#10005;</button></td>';
+    tb.appendChild(tr);
+  });
+
+  const tbK=document.getElementById('tbKeluar'); tbK.innerHTML='';
+  expenses.forEach((e,i)=>{
+    const nom=Number(e.nom)||0;
+    const m=e.metode||'Tunai';
+    if(m==='Tunai') outTunai+=nom; else outDigital+=nom;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+e.tgl+'</td><td><b>'+e.kat+'</b></td><td>'+e.ket+'</td><td><span style="background:'+(m==='Tunai'?'#dcfce7':'#e0f2fe')+';color:'+(m==='Tunai'?'#166534':'#0369a1')+';padding:2px 7px;border-radius:4px;font-size:.72rem;font-weight:700">'+m+'</span></td><td style="color:#dc2626;font-weight:700">- '+rp(nom)+'</td><td><button class="btn b-red" style="padding:4px 8px;font-size:.72rem" onclick="hapusKeluar('+i+')">&#10005;</button></td>';
+    tbK.appendChild(tr);
+  });
+
+  const totKeluar=outTunai+outDigital;
+  const totMasuk=inTunai+inDigital;
+  document.getElementById('stTunai').textContent=rp(inTunai-outTunai);
+  document.getElementById('stDigital').textContent=rp(inDigital-outDigital);
+  document.getElementById('stKeluar').textContent=rp(totKeluar);
+  document.getElementById('stLaba').textContent=rp(totMasuk-totKeluar);
+  document.getElementById('stPiutang').textContent=rp(piutang);
+}
+
+function exportExcel(){
+  let csv='JENIS,TANGGAL,KODE/KATEGORI,NAMA/KETERANGAN,AKUN DANA,MASUK (RP),KELUAR (RP)\n';
+  orders.forEach(o=>{csv+='PEMASUKAN,'+o.tgl+','+o.kode+',"'+o.nama+' ('+o.paket+')",'+(o.metode||'Tunai')+','+o.bayar+',0\n';});
+  expenses.forEach(e=>{csv+='PENGELUARAN,'+e.tgl+',"'+e.kat+'","'+e.ket+'",'+(e.metode||'Tunai')+',0,'+e.nom+'\n';});
+  const b=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Laporan-Keuangan-Laundry.csv';a.click();
+}
+
+function exportBackup(){
+  const b=new Blob([JSON.stringify({orders,expenses},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-kasir-laundry.json';a.click();
+}
+function cetakLaporan(){
+  const toko=document.getElementById('lNama').value;
+  const alm=document.getElementById('lAlm').value;
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const sTunai=document.getElementById('stTunai').textContent;
+  const sDig=document.getElementById('stDigital').textContent;
+  const sKel=document.getElementById('stKeluar').textContent;
+  const sLab=document.getElementById('stLaba').textContent;
+  const sPiu=document.getElementById('stPiutang').textContent;
+
+  let rowsIn=orders.map(o=>'<tr><td>'+o.tgl+'</td><td>'+o.kode+'</td><td>'+o.nama+' ('+o.paket+')</td><td>'+(o.metode||'Tunai')+'</td><td style="text-align:right">'+rp(o.bayar)+'</td></tr>').join('');
+  let rowsOut=expenses.map(e=>'<tr><td>'+e.tgl+'</td><td>'+e.kat+'</td><td>'+e.ket+'</td><td>'+(e.metode||'Tunai')+'</td><td style="text-align:right">'+rp(e.nom)+'</td></tr>').join('');
+
+  const el=document.getElementById('strukArea');
+  el.style.width='190mm';
+  el.style.fontFamily="'Segoe UI',sans-serif";
+  el.innerHTML='<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px"><h2 style="margin:0">'+toko+'</h2><div style="font-size:10pt">'+alm+' | Dicetak: '+tgl+'</div><h3 style="margin:6px 0 0">LAPORAN REKAPITULASI KEUANGAN LAUNDRY</h3></div>'
+    +'<table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:9.5pt"><tr><th style="border:1px solid #000;padding:6px">Kas Tunai</th><th style="border:1px solid #000;padding:6px">Bank / E-Wallet</th><th style="border:1px solid #000;padding:6px">Pengeluaran</th><th style="border:1px solid #000;padding:6px">Laba Bersih</th><th style="border:1px solid #000;padding:6px">Piutang</th></tr>'
+    +'<tr><td style="border:1px solid #000;padding:6px;text-align:center"><b>'+sTunai+'</b></td><td style="border:1px solid #000;padding:6px;text-align:center"><b>'+sDig+'</b></td><td style="border:1px solid #000;padding:6px;text-align:center"><b>'+sKel+'</b></td><td style="border:1px solid #000;padding:6px;text-align:center"><b>'+sLab+'</b></td><td style="border:1px solid #000;padding:6px;text-align:center"><b>'+sPiu+'</b></td></tr></table>'
+    +'<h4 style="margin:8px 0 4px">A. Rincian Pemasukan (Order Cucian)</h4><table style="width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:12px"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Kode</th><th style="border:1px solid #000;padding:5px">Pelanggan &amp; Layanan</th><th style="border:1px solid #000;padding:5px">Akun</th><th style="border:1px solid #000;padding:5px">Masuk</th></tr>'+rowsIn+'</table>'
+    +'<h4 style="margin:8px 0 4px">B. Rincian Pengeluaran Operasional</h4><table style="width:100%;border-collapse:collapse;font-size:9pt"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Kategori</th><th style="border:1px solid #000;padding:5px">Keterangan</th><th style="border:1px solid #000;padding:5px">Sumber</th><th style="border:1px solid #000;padding:5px">Keluar</th></tr>'+rowsOut+'</table>';
+  setTimeout(()=>{window.print();el.style.width='58mm';el.style.fontFamily="'Courier New',monospace";},120);
+}
+
+init();
+</script>
+</body>
+</html>
+
