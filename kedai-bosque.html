@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kedai Bosque — Katalog Menu Online, Order WA &amp; Buku Kas</title>
+<style>
+    :root{--dark:#111827;--amber:#ea580c;--gold:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#141414;--text:#1f2937;--border:#f59e0b}
+
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:60px}
+  .hero{background:linear-gradient(135deg,#111827 0%,#78350f 100%);color:#fff;padding:24px 18px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+  .chef-badge{background:var(--gold);color:#111827;font-weight:800;font-size:.74rem;padding:5px 14px;border-radius:99px;display:inline-block;margin-bottom:8px}
+  .hero h1{font-size:1.8rem;font-weight:900;margin-bottom:4px;color:#fef3c7}
+  .hero p{font-size:.87rem;color:#fde68a;max-width:650px;margin:0 auto 12px}
+  .plat-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .plat-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;font-size:.77rem;font-weight:700;text-decoration:none;color:#fff;border:none;cursor:pointer}
+  .wrap{max-width:1180px;margin:18px auto;padding:0 16px}
+  .layout{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(120,53,15,.08);border:1px solid var(--border);margin-bottom:16px}
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .p-item{border:1.5px solid #fef3c7;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
+  .p-img{width:100%;height:140px;object-fit:cover;background:#fef3c7;display:block}
+  .p-body{padding:12px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+  .p-kat{font-size:.69rem;font-weight:800;color:#92400e;background:#fef3c7;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:5px}
+  .p-title{font-weight:800;font-size:.95rem;color:#111827;margin-bottom:4px}
+  .p-desc{font-size:.77rem;color:#6b7280;margin-bottom:8px}
+  .p-price{font-weight:900;font-size:1rem;color:#d97706;margin-bottom:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:9px;font-weight:700;font-size:.81rem;border:none;cursor:pointer}
+  .b-amber{background:var(--amber);color:#fff}.b-green{background:var(--green);color:#fff}.b-dark{background:var(--dark);color:#fff}.b-gold{background:var(--gold);color:#111827}.b-red{background:var(--red);color:#fff}.b-out{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+  .fg{margin-bottom:8px}.fg label{display:block;font-size:.76rem;font-weight:700;color:#111827;margin-bottom:3px}
+  .fg input,.fg select{width:100%;padding:8px 10px;border:1.5px solid #d1d5db;border-radius:8px;font-size:.84rem}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:6px 12px;border-radius:99px;font-size:.77rem;font-weight:700;border:1.5px solid #fde68a;background:#fff;cursor:pointer;color:#78350f}
+  .tab.active{background:#78350f;color:#fff;border-color:#78350f}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #fde68a;font-size:.83rem}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:850px){.stat-row,.grid4{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fffbeb;border-radius:10px;padding:10px;border:1px solid #fde68a;text-align:center}
+  .stat b{display:block;font-size:1.1rem;color:#78350f}.stat span{font-size:.72rem;color:#92400e;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:.8rem}
+  th,td{border:1px solid #fde68a;padding:7px;vertical-align:middle}
+  th{background:#fef3c7;color:#78350f;text-align:left}
+  #printArea{display:none}
+  @media print{
+    body *{visibility:hidden}
+    #printArea, #printArea *{visibility:visible}
+    #printArea{display:block!important;position:fixed;left:0;top:0;width:190mm;padding:6mm;font-family:'Segoe UI',sans-serif;color:#000;background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="hero" style="background:#0a0a0a;padding:0 0 18px 0;border-bottom:4px solid var(--gold);">
+  <div style="max-width:1180px;margin:0 auto 12px;">
+    <img src="header-bosque.jpeg" alt="Kedai Bosque - Spesialis Masakan Koki" style="width:100%;max-height:320px;object-fit:cover;display:block;border-bottom:2px solid #262626;">
+  </div>
+  <h1 id="vNama" style="display:none">KEDAI BOSQUE</h1>
+  <div class="plat-bar">
+    <a id="lkWaTop" target="_blank" class="plat-btn" style="background:#16a34a">&#128242; Chat Koki / Kasir WA</a>
+    <a id="lkGofood" target="_blank" class="plat-btn" style="background:#dc2626">&#128757; GoFood</a>
+    <a id="lkGrab" target="_blank" class="plat-btn" style="background:#059669">&#129377; GrabFood</a>
+    <a id="lkShopee" target="_blank" class="plat-btn" style="background:#ea580c">&#128717;&#65039; ShopeeFood</a>
+    <a id="lkIg" target="_blank" class="plat-btn" style="background:#db2777">&#128248; Instagram</a>
+    <a id="lkMaps" target="_blank" class="plat-btn" style="background:#2563eb">&#128205; Lokasi Maps</a>
+    <button class="plat-btn" style="background:#f59e0b;color:#111827" onclick="toggleAdmin()">&#128274; Mode Pemilik (Menu &amp; Buku Kas)</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="panelAdmin" class="card" style="display:none;border:2px solid var(--gold)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #fde68a">
+      <b style="color:#78350f;font-size:1rem">&#128736;&#65039; Panel Pemilik Kedai Bosque — Pengaturan, Tambah Menu &amp; Buku Kas</b>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn b-green" onclick="exportExcelKas()">&#128202; Unduh Excel (.CSV)</button>
+        <button class="btn b-gold" onclick="cetakKas()">&#128424;&#65039; Cetak Buku Kas A4 / PDF</button>
+        <button class="btn b-out" onclick="toggleAdmin()">Tutup &amp; Kunci</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat" style="border-bottom:4px solid #10b981"><b id="stTunai">Rp 0</b><span>Saldo Kas Tunai (Laci)</span></div>
+      <div class="stat" style="border-bottom:4px solid #2563eb"><b id="stBank">Rp 0</b><span>Saldo Bank / E-Wallet</span></div>
+      <div class="stat" style="border-bottom:4px solid #dc2626"><b id="stKeluar">Rp 0</b><span>Total Pengeluaran Dapur</span></div>
+      <div class="stat" style="border-bottom:4px solid #f59e0b"><b id="stLaba">Rp 0</b><span>Laba Bersih Kedai</span></div>
+    </div>
+
+    <div style="background:#fffbeb;padding:12px;border-radius:12px;border:1px solid #fde68a;margin-bottom:14px">
+      <div style="font-weight:800;color:#78350f;margin-bottom:8px;font-size:.9rem">&#128176; Catat Transaksi Buku Kas (Pemasukan Kasir / Belanja Bahan Dapur)</div>
+      <div class="grid4">
+        <div class="fg"><label>Jenis Transaksi</label>
+          <select id="kasJenis" onchange="ubahKategoriKas()">
+            <option value="Pemasukan">Pemasukan (+)</option>
+            <option value="Pengeluaran">Pengeluaran (-)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Kategori</label>
+          <select id="kasKat">
+            <option value="Penjualan Menu / Makan di Tempat">Penjualan Menu / Makan di Tempat</option>
+            <option value="Order Online (GoFood/Grab/WA)">Order Online (GoFood/Grab/WA)</option>
+            <option value="Pesanan Katering / Acara">Pesanan Katering / Acara</option>
+          </select>
+        </div>
+        <div class="fg"><label>Keterangan Transaksi</label><input id="kasKet" placeholder="Contoh: Belanja udang & cumi / Omzet siang"></div>
+        <div class="fg"><label>Akun Dana &amp; Nominal (Rp)</label>
+          <div style="display:flex;gap:5px">
+            <select id="kasAkun" style="width:48%"><option value="Tunai">Cash / Laci</option><option value="Bank/E-Wallet">Bank / QRIS</option></select>
+            <input type="number" id="kasNom" value="0" style="width:52%">
+          </div>
+        </div>
+      </div>
+      <button class="btn b-dark" style="margin-top:4px" onclick="tambahKas()">&#9989; Simpan ke Buku Kas</button>
+
+      <div style="overflow-x:auto;margin-top:10px">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Akun</th><th>Nominal</th><th>Hapus</th></tr></thead>
+          <tbody id="tbKas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="font-weight:800;color:#78350f;margin-bottom:6px;font-size:.9rem">&#9881;&#65039; Identitas Kedai &amp; Tambah Menu Baru (+ Upload Foto)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px">
+      <div class="fg"><label>Nama Kedai</label><input id="cfgNama" value="KEDAI BOSQUE" oninput="saveCfg()"></div>
+      <div class="fg"><label>No. WA Kasir (08...)</label><input id="cfgWa" value="081234567890" oninput="saveCfg()"></div>
+      <div class="fg"><label>Link GoFood</label><input id="cfgGofood" placeholder="https://gofood.co.id..." oninput="saveCfg()"></div>
+      <div class="fg"><label>Link GrabFood</label><input id="cfgGrab" placeholder="https://grab.com..." oninput="saveCfg()"></div>
+      <div class="fg"><label>Link Instagram</label><input id="cfgIg" placeholder="https://instagram.com..." oninput="saveCfg()"></div>
+      <div class="fg"><label>Link Google Maps</label><input id="cfgMaps" placeholder="https://google.com..." oninput="saveCfg()"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+      <div class="fg"><label>Nama Menu Baru</label><input id="pNama" placeholder="Contoh: Kepiting Saus Padang"></div>
+      <div class="fg"><label>Kategori Menu</label>
+        <select id="pKat">
+          <option value="Nasi Goreng & Mie">Nasi Goreng &amp; Mie</option>
+          <option value="Aneka Seafood">Aneka Seafood</option>
+          <option value="Ayam & Lauk Spesial">Ayam &amp; Lauk Spesial</option>
+          <option value="Minuman Segar">Minuman Segar</option>
+        </select>
+      </div>
+      <div class="fg"><label>Harga (Rp)</label><input type="number" id="pHarga" value="25000"></div>
+      <div class="fg"><label>Foto Asli Masakan (Opsional)</label><input type="file" id="pFile" accept="image/*" style="padding:5px;background:#fff"></div>
+      <div class="fg"><label>Deskripsi Menu</label><input id="pDesc" placeholder="Bumbu rempah khas koki Bosque"></div>
+      <div class="fg" style="display:flex;align-items:flex-end"><button class="btn b-amber" style="width:100%" onclick="tambahProduk()">&#10133; Tambah Menu</button></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <b style="color:#78350f;font-size:1.02rem">&#127869;&#65039; Daftar Menu Andalan Kedai Bosque</b>
+          <input id="cariProd" placeholder="&#128269; Cari nasi goreng, seafood, dll..." style="padding:7px 11px;border:1.5px solid #fde68a;border-radius:8px" oninput="renderProduk()">
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="setKat('Semua',this)">Semua Menu</button>
+          <button class="tab" onclick="setKat('Nasi Goreng & Mie',this)">Nasi Goreng &amp; Mie</button>
+          <button class="tab" onclick="setKat('Aneka Seafood',this)">Aneka Seafood</button>
+          <button class="tab" onclick="setKat('Ayam & Lauk Spesial',this)">Ayam &amp; Lauk Spesial</button>
+          <button class="tab" onclick="setKat('Minuman Segar',this)">Minuman Segar</button>
+        </div>
+        <div class="prod-grid" id="gridProduk"></div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px dashed #d97706">
+        <b style="color:#78350f;font-size:.95rem">&#128104;&#8205;&#127859; Punya Request Masakan Khusus di Luar Daftar Menu?</b>
+        <p style="font-size:.82rem;color:#92400e;margin:4px 0 10px">Koki Kedai Bosque siap memasakkan menu spesial sesuai selera Anda (tulis pada kolom catatan keranjang atau chat langsung ke Koki).</p>
+        <button class="btn b-amber" onclick="requestKoki()">&#128172; Chat Request Menu Khusus ke Koki Bosque</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="position:sticky;top:14px;border:2px solid var(--amber)">
+        <div style="font-weight:800;color:#78350f;font-size:1.02rem;margin-bottom:10px">&#128722; Keranjang Pesanan (<span id="jmlItem">0</span>)</div>
+        <div id="listCart" style="margin-bottom:12px"></div>
+        <div style="background:#fef3c7;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="font-weight:700;font-size:.88rem;color:#78350f">Total Estimasi:</span>
+          <b id="totBayar" style="font-size:1.2rem;color:#b45309">Rp 0</b>
+        </div>
+        <div class="fg"><label>Nama Pemesan</label><input id="cNama" placeholder="Nama Anda"></div>
+        <div class="fg"><label>Jenis Pesanan</label>
+          <select id="cLayanan">
+            <option value="Makan di Tempat (Dine-In)">Makan di Tempat (Dine-In)</option>
+            <option value="Bungkus / Ambil Sendiri">Bungkus / Ambil Sendiri</option>
+            <option value="Antar ke Alamat (Delivery)">Antar ke Alamat (Delivery)</option>
+          </select>
+        </div>
+        <div class="fg"><label>No. Meja / Alamat Pengiriman</label><input id="cAlamat" placeholder="Contoh: Meja 03 atau Jl. Raya No. 15"></div>
+        <div class="fg"><label>Metode Pembayaran</label>
+          <select id="cBayar">
+            <option value="Tunai">Uang Cash / Tunai</option>
+            <option value="Bank/E-Wallet">Transfer Bank / QRIS</option>
+          </select>
+        </div>
+        <div class="fg"><label>Request Masakan / Tingkat Pedas</label><input id="cCat" placeholder="Contoh: Pedas sedang, tanpa daun bawang"></div>
+        <button class="btn b-green" style="width:100%;padding:11px;font-size:.92rem" onclick="kirimOrderWa()">&#128242; Kirim Pesanan ke WA Kedai Bosque</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+const K_CFG='gno_bq_cfg3', K_PRD='gno_bq_prd3', K_KAS='gno_bq_kas3';
+let curKat='Semua', adminMode=false, cart={};
+
+function mkPic(bg,emo,lbl){
+  const cv=document.createElement('canvas'); cv.width=400; cv.height=220;
+  const ctx=cv.getContext('2d'); ctx.fillStyle=bg; ctx.fillRect(0,0,400,220);
+  ctx.font='64px sans-serif'; ctx.textAlign='center'; ctx.fillText(emo,200,105);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 16px sans-serif'; ctx.fillText(lbl,200,165);
+  return cv.toDataURL('image/png');
+}
+
+let products=[
+  {id:1,nama:'Nasi Goreng Seafood Spesial Bosque',kat:'Nasi Goreng & Mie',harga:25000,img:mkPic('#b45309','🍤','NASI GORENG SEAFOOD'),desc:'Nasi goreng bumbu rempah koki dengan udang, cumi segar, & telur'},
+  {id:2,nama:'Udang & Cumi Saus Padang Pedas',kat:'Aneka Seafood',harga:38000,img:mkPic('#991b1b','🦀','SEAFOOD SAUS PADANG'),desc:'Seafood segar dimasak saus padang kental gurih pedas menggugah selera'},
+  {id:3,nama:'Kwetiau / Mie Goreng Tek-Tek Koki',kat:'Nasi Goreng & Mie',harga:22000,img:mkPic('#78350f','🍜','KWETIAU & MIE KOKI'),desc:'Aroma smokey khas wajan koki dengan isian ayam, bakso, & sayuran'},
+  {id:4,nama:'Ayam Bakar / Geprek Sambal Korek',kat:'Ayam & Lauk Spesial',harga:20000,img:mkPic('#c2410c','🍗','AYAM SPESIAL BOSQUE'),desc:'Nasi hangat + ayam empuk bumbu meresap + lalapan & sambal dadak'},
+  {id:5,nama:'Cumi Goreng Tepung Crispy Saus Asam Manis',kat:'Aneka Seafood',harga:35000,img:mkPic('#d97706','🦑','CUMI CRISPY BOSQUE'),desc:'Cumi ring renyah di luar lembut di dalam lengkap dengan cocolan saus'},
+  {id:6,nama:'Es Kopi Susu & Minuman Segar Bosque',kat:'Minuman Segar',harga:12000,img:mkPic('#065f46','🧋','MINUMAN SEGAR'),desc:'Pilihan Es Kopi Susu Gula Aren, Es Jeruk Peras, & Es Teh Manis'}
+];
+
+let kasList=[
+  {tgl:'23/12/2026',jenis:'Pemasukan',kat:'Penjualan Menu / Makan di Tempat',ket:'Omzet makan siang (Nasi Goreng & Seafood)',akun:'Tunai',nom:185000},
+  {tgl:'23/12/2026',jenis:'Pemasukan',kat:'Order Online (GoFood/Grab/WA)',ket:'Pesanan WA & QRIS sore',akun:'Bank/E-Wallet',nom:120000},
+  {tgl:'23/12/2026',jenis:'Pengeluaran',kat:'1. Bahan Baku Segar (Seafood, Ayam, Sayur)',ket:'Belanja udang, cumi & ayam segar pagi',akun:'Tunai',nom:95000}
+];
+
+function rp(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID');}
+
+function init(){
+  const c=JSON.parse(localStorage.getItem(K_CFG)||'null');
+  if(c){['cfgNama','cfgWa','cfgGofood','cfgGrab','cfgIg','cfgMaps'].forEach(id=>{if(c[id])document.getElementById(id).value=c[id];});}
+  const p=JSON.parse(localStorage.getItem(K_PRD)||'null');
+  if(p && Array.isArray(p) && p.length) products=p;
+  const k=JSON.parse(localStorage.getItem(K_KAS)||'null');
+  if(k && Array.isArray(k)) kasList=k;
+  saveCfg(); renderProduk(); renderCart(); renderKas();
+}
+
+function saveCfg(){
+  const c={};
+  ['cfgNama','cfgWa','cfgGofood','cfgGrab','cfgIg','cfgMaps'].forEach(id=>c[id]=document.getElementById(id).value);
+  localStorage.setItem(K_CFG,JSON.stringify(c));
+  document.getElementById('vNama').textContent=c.cfgNama||'KEDAI BOSQUE';
+  let hp=(c.cfgWa||'081234567890').replace(/[^0-9]/g,'');
+  if(hp.startsWith('0')) hp='62'+hp.slice(1);
+  const waBase=['https://api','whatsapp','com/send?phone='+hp].join('.');
+  document.getElementById('lkWaTop').href=waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, saya mau tanya menu / pesan makanan.');
+  document.getElementById('lkGofood').href=c.cfgGofood||waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order GoFood-nya ya.');
+  document.getElementById('lkGrab').href=c.cfgGrab||waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order GrabFood-nya ya.');
+  document.getElementById('lkShopee').href=waBase+'&text='+encodeURIComponent('Halo Kedai Bosque, minta link order ShopeeFood-nya ya.');
+  document.getElementById('lkIg').href=c.cfgIg||'https://instagram.com';
+  document.getElementById('lkMaps').href=c.cfgMaps||'https://google.com';
+}
+
+function toggleAdmin(){
+  if(!adminMode){
+    const pin=prompt('Masukkan PIN Pemilik Kedai Bosque (Default: 1234):');
+    if(pin!=='1234') return alert('PIN salah! Halaman Buku Kas khusus pemilik kedai.');
+  }
+  adminMode=!adminMode;
+  document.getElementById('panelAdmin').style.display=adminMode?'block':'none';
+  renderProduk();
+}
+
+function ubahKategoriKas(){
+  const j=document.getElementById('kasJenis').value;
+  const sel=document.getElementById('kasKat');
+  if(j==='Pemasukan'){
+    sel.innerHTML='<option value="Penjualan Menu / Makan di Tempat">Penjualan Menu / Makan di Tempat</option><option value="Order Online (GoFood/Grab/WA)">Order Online (GoFood/Grab/WA)</option><option value="Pesanan Katering / Acara">Pesanan Katering / Acara</option>';
+  }else{
+    sel.innerHTML='<option value="1. Bahan Baku Segar (Seafood, Ayam, Sayur)">1. Bahan Baku Segar (Seafood, Ayam, Sayur)</option><option value="2. Beras, Mie, Minyak & Bumbu Dapur">2. Beras, Mie, Minyak &amp; Bumbu Dapur</option><option value="3. Gas LPG, Token Listrik & Air">3. Gas LPG, Token Listrik &amp; Air</option><option value="4. Kemasan Box, Cup & Plastik">4. Kemasan Box, Cup &amp; Plastik</option><option value="5. Gaji / Uang Makan Karyawan">5. Gaji / Uang Makan Karyawan</option><option value="6. Sewa Tempat, Kebersihan & Lainnya">6. Sewa Tempat, Kebersihan &amp; Lainnya</option>';
+  }
+}
+
+function tambahKas(){
+  const jenis=document.getElementById('kasJenis').value;
+  const kat=document.getElementById('kasKat').value;
+  const ket=document.getElementById('kasKet').value.trim();
+  const akun=document.getElementById('kasAkun').value;
+  const nom=Number(document.getElementById('kasNom').value)||0;
+  if(!ket || nom<=0) return alert('Isi Keterangan Transaksi dan Nominal!');
+  kasList.unshift({tgl:new Date().toLocaleDateString('id-ID'),jenis,kat,ket,akun,nom});
+  localStorage.setItem(K_KAS,JSON.stringify(kasList));
+  document.getElementById('kasKet').value=''; document.getElementById('kasNom').value=0;
+  renderKas();
+}
+
+function hapusKas(i){if(confirm('Hapus catatan transaksi kas ini?')){kasList.splice(i,1);localStorage.setItem(K_KAS,JSON.stringify(kasList));renderKas();}}
+
+function renderKas(){
+  const tb=document.getElementById('tbKas'); tb.innerHTML='';
+  let inT=0,inB=0,outT=0,outB=0;
+  kasList.forEach((k,i)=>{
+    const nom=Number(k.nom)||0;
+    if(k.jenis==='Pemasukan'){if(k.akun==='Tunai')inT+=nom;else inB+=nom;}
+    else{if(k.akun==='Tunai')outT+=nom;else outB+=nom;}
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+k.tgl+'</td><td><b style="color:'+(k.jenis==='Pemasukan'?'#059669':'#dc2626')+'">'+k.jenis+'</b></td><td>'+k.kat+'</td><td>'+k.ket+'</td><td>'+k.akun+'</td><td style="font-weight:700;color:'+(k.jenis==='Pemasukan'?'#059669':'#dc2626')+'">'+(k.jenis==='Pemasukan'?'+ ':'- ')+rp(nom)+'</td><td><button class="btn b-red" style="padding:3px 8px;font-size:.72rem" onclick="hapusKas('+i+')">&#10005;</button></td>';
+    tb.appendChild(tr);
+  });
+  const totKeluar=outT+outB, totMasuk=inT+inB;
+  document.getElementById('stTunai').textContent=rp(inT-outT);
+  document.getElementById('stBank').textContent=rp(inB-outB);
+  document.getElementById('stKeluar').textContent=rp(totKeluar);
+  document.getElementById('stLaba').textContent=rp(totMasuk-totKeluar);
+}
+
+function setKat(k,btn){curKat=k;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderProduk();}
+
+function tambahProduk(){
+  const nama=document.getElementById('pNama').value.trim();
+  const kat=document.getElementById('pKat').value;
+  const harga=Number(document.getElementById('pHarga').value)||0;
+  const desc=document.getElementById('pDesc').value.trim()||'Masakan spesial racikan Koki Kedai Bosque';
+  const fileIn=document.getElementById('pFile');
+  if(!nama || harga<=0) return alert('Isi nama masakan dan harga yang valid!');
+
+  const simpan=(imgData)=>{
+    products.unshift({id:Date.now(),nama,kat,harga,img:imgData,desc});
+    localStorage.setItem(K_PRD,JSON.stringify(products));
+    document.getElementById('pNama').value=''; document.getElementById('pDesc').value=''; fileIn.value='';
+    renderProduk();
+  };
+
+  if(fileIn.files && fileIn.files[0]){
+    const reader=new FileReader();
+    reader.onload=function(e){
+      const im=new Image();
+      im.onload=function(){
+        const cv=document.createElement('canvas');
+        const maxW=420, scale=Math.min(1,maxW/im.width);
+        cv.width=im.width*scale; cv.height=im.height*scale;
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        simpan(cv.toDataURL('image/jpeg',0.78));
+      };
+      im.src=e.target.result;
+    };
+    reader.readAsDataURL(fileIn.files[0]);
+  }else{
+    simpan(mkPic('#b45309','🍽️',nama.toUpperCase().slice(0,18)));
+  }
+}
+
+function hapusProduk(id){
+  if(!confirm('Hapus menu ini?')) return;
+  products=products.filter(x=>x.id!==id); delete cart[id];
+  localStorage.setItem(K_PRD,JSON.stringify(products));
+  renderProduk(); renderCart();
+}
+
+function addCart(id){cart[id]=(cart[id]||0)+1;renderCart();}
+function minCart(id){if(cart[id]>1)cart[id]--;else delete cart[id];renderCart();}
+
+function renderProduk(){
+  const q=(document.getElementById('cariProd').value||'').toLowerCase();
+  const g=document.getElementById('gridProduk'); g.innerHTML='';
+  products.forEach(p=>{
+    if(curKat!=='Semua' && p.kat!==curKat) return;
+    if(q && !p.nama.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return;
+    const div=document.createElement('div');
+    div.className='p-item';
+
+    div.innerHTML='<img class="p-img" src="'+p.img+'" alt="'+p.nama+'"><div class="p-body"><div><span class="p-kat">'+p.kat+'</span><div class="p-title">'+p.nama+'</div><div class="p-desc">'+p.desc+'</div></div><div><div class="p-price">'+rp(p.harga)+'</div><div style="display:flex;gap:6px"><button class="btn b-amber" style="flex:1" onclick="addCart('+p.id+')">+ Pesan</button>'+(adminMode?'<button class="btn b-red" style="padding:8px" onclick="hapusProduk('+p.id+')">&#10005;</button>':'')+'</div></div></div>';
+    g.appendChild(div);
+  });
+}
+
+function renderCart(){
+  const el=document.getElementById('listCart');
+  const ids=Object.keys(cart);
+  let tot=0,qtyTot=0;
+  if(!ids.length){
+    el.innerHTML='<div style="font-size:.83rem;color:#6b7280;text-align:center;padding:12px 0">Belum ada menu dipilih. Klik <b>+ Pesan</b> pada kartu menu.</div>';
+    document.getElementById('jmlItem').textContent='0'; document.getElementById('totBayar').textContent='Rp 0'; return;
+  }
+  el.innerHTML='';
+  ids.forEach(id=>{
+    const p=products.find(x=>x.id==id); if(!p) return;
+    const q=cart[id], sub=p.harga*q; tot+=sub; qtyTot+=q;
+    const row=document.createElement('div'); row.className='cart-row';
+    row.innerHTML='<div><b>'+p.nama+'</b><br><span style="font-size:.75rem;color:#6b7280">'+rp(p.harga)+' x '+q+' = <b>'+rp(sub)+'</b></span></div><div style="display:flex;align-items:center;gap:6px"><button class="btn b-out" style="padding:3px 9px" onclick="minCart('+p.id+')">-</button><b>'+q+'</b><button class="btn b-out" style="padding:3px 9px" onclick="addCart('+p.id+')">+</button></div>';
+    el.appendChild(row);
+  });
+  document.getElementById('jmlItem').textContent=qtyTot; document.getElementById('totBayar').textContent=rp(tot);
+}
+
+function requestKoki(){
+  let hp=(document.getElementById('cfgWa').value||'081234567890').replace(/[^0-9]/g,'');
+  if(hp.startsWith('0')) hp='62'+hp.slice(1);
+  const teks='Halo Koki *Kedai Bosque*, saya mau *Request Masakan Khusus* di luar daftar menu. Bisa dimasakkan menu: ...';
+  window.open(['https://api','whatsapp','com/send?phone='+hp+'&text='+encodeURIComponent(teks)].join('.'),'_blank');
+}
+
+function kirimOrderWa(){
+  const ids=Object.keys(cart); if(!ids.length) return alert('Pilih minimal 1 menu masakan terlebih dahulu!');
+  const nama=document.getElementById('cNama').value.trim(); if(!nama) return alert('Isi Nama Pemesan terlebih dahulu!');
+  const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
+  let hpWa=(document.getElementById('cfgWa').value||'081234567890').replace(/[^0-9]/g,'');
+  if(hpWa.startsWith('0')) hpWa='62'+hpWa.slice(1);
+  const lay=document.getElementById('cLayanan').value, alm=document.getElementById('cAlamat').value.trim()||'-', byr=document.getElementById('cBayar').value, cat=document.getElementById('cCat').value.trim()||'-';
+  let rincian='',tot=0;
+  ids.forEach((id,idx)=>{const p=products.find(x=>x.id==id); if(!p) return; const q=cart[id], sub=p.harga*q; tot+=sub; rincian+=(idx+1)+'. '+p.nama+' ('+q+' porsi) = '+rp(sub)+'\n';});
+  kasList.unshift({tgl:new Date().toLocaleDateString('id-ID'),jenis:'Pemasukan',kat:'Order Online (GoFood/Grab/WA)',ket:'Order WA a.n. '+nama,akun:byr,nom:tot});
+  localStorage.setItem(K_KAS,JSON.stringify(kasList)); renderKas();
+  const teks='Halo *'+toko+'*, saya mau pesan masakan:\n\n*DETAIL PESANAN:*\n'+rincian+'\n*Total Estimasi: '+rp(tot)+'*\n\n*DATA PEMESAN:*\nNama: '+nama+'\nLayanan: '+lay+'\nMeja/Alamat: '+alm+'\nPembayaran: '+byr+'\nRequest/Catatan: '+cat+'\n\nMohon segera dimasak. Terima kasih Koki!';
+  window.open(['https://api','whatsapp','com/send?phone='+hpWa+'&text='+encodeURIComponent(teks)].join('.'),'_blank');
+}
+
+function exportExcelKas(){
+  let csv='TANGGAL,JENIS,KATEGORI,KETERANGAN,AKUN,MASUK (RP),KELUAR (RP)\n';
+  kasList.forEach(k=>{csv+=k.tgl+','+k.jenis+',"'+k.kat+'","'+k.ket+'",'+k.akun+','+(k.jenis==='Pemasukan'?k.nom:0)+','+(k.jenis==='Pengeluaran'?k.nom:0)+'\n';});
+  const b=new Blob([csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Buku-Kas-Kedai-Bosque.csv'; a.click();
+}
+
+function cetakKas(){
+  const toko=document.getElementById('cfgNama').value||'KEDAI BOSQUE';
+  const rows=kasList.map(k=>'<tr><td style="border:1px solid #000;padding:5px">'+k.tgl+'</td><td style="border:1px solid #000;padding:5px">'+k.jenis+'</td><td style="border:1px solid #000;padding:5px">'+k.kat+'</td><td style="border:1px solid #000;padding:5px">'+k.ket+'</td><td style="border:1px solid #000;padding:5px">'+k.akun+'</td><td style="border:1px solid #000;padding:5px;text-align:right">'+(k.jenis==='Pemasukan'?'+ ':'- ')+rp(k.nom)+'</td></tr>').join('');
+  document.getElementById('printArea').innerHTML='<h2 style="margin:0;text-align:center">'+toko+'</h2><h4 style="margin:4px 0 10px;text-align:center">LAPORAN BUKU KAS PEMASUKAN &amp; PENGELUARAN</h4><table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="border:1px solid #000;padding:5px">Tanggal</th><th style="border:1px solid #000;padding:5px">Jenis</th><th style="border:1px solid #000;padding:5px">Kategori</th><th style="border:1px solid #000;padding:5px">Keterangan</th><th style="border:1px solid #000;padding:5px">Akun</th><th style="border:1px solid #000;padding:5px">Nominal</th></tr>'+rows+'</table>';
+  setTimeout(()=>window.print(),100);
+}
+init();
+</script>
+</body>
+</html>
