@@ -129,8 +129,8 @@
       <div class="fg"><label>Ongkir Minimal (Rp)</label><input type="number" id="cfgOngkirMin" value="5000" oninput="saveCfg()"></div>
       <div class="fg"><label>Koordinat Kedai (Lat, Lon)</label>
         <div style="display:flex;gap:4px">
-          <input id="cfgLat" value="-6.1650" style="width:40%" oninput="saveCfg()">
-          <input id="cfgLon" value="107.2950" style="width:40%" oninput="saveCfg()">
+          <input id="cfgLat" value="-6.166605" style="width:40%" oninput="saveCfg()">
+          <input id="cfgLon" value="107.300202" style="width:40%" oninput="saveCfg()">
           <button class="btn b-blue" style="width:20%;padding:4px" title="Ambil Lokasi Kedai Sekarang" onclick="setLokasiKedai()">&#128205;</button>
         </div>
       </div>
@@ -351,8 +351,8 @@ function deteksiOngkirGps(){
   if(!navigator.geolocation) return alert('Browser HP Anda tidak mendukung deteksi GPS.');
   document.getElementById('vGpsStatus').textContent='Sedang mendeteksi koordinat lokasi Anda...';
   navigator.geolocation.getCurrentPosition(pos=>{
-    const lat1=parseFloat(document.getElementById('cfgLat').value)||-6.1650;
-    const lon1=parseFloat(document.getElementById('cfgLon').value)||107.2950;
+    const lat1=parseFloat(document.getElementById('cfgLat').value)||-6.166605;
+    const lon1=parseFloat(document.getElementById('cfgLon').value)||107.300202;
     const lat2=pos.coords.latitude, lon2=pos.coords.longitude;
     const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
     const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
